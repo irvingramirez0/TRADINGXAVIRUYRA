@@ -21,12 +21,16 @@ El sitio se construye **directamente** desde `12_VAULT/`; no hay copia intermedi
 
 | Sección | Qué es |
 |---|---|
-| `/bootcamp/` | Las 21 clases en orden. Cada día tiene su página con los conceptos que introduce, las reglas que salen de él, sus fotogramas y la navegación anterior/siguiente. |
+| `/00-empieza-aqui` | Entrada principal: ruta de aprendizaje en cuatro niveles. |
+| `/bootcamp/` | Las 29 clases en orden. Cada día tiene su página con los conceptos que introduce, las reglas que salen de él, sus fotogramas y la navegación anterior/siguiente. |
 | `/conceptos/` | Índice por categoría (CORE / CONTEXTUAL / …) con tarjetas. |
+| `/conceptos/ruta` | Ruta por dependencia: cuatro niveles, de liquidez a psicología. |
 | `/reglas/` | Índice de reglas, separando vigentes y obsoletas. |
 | `/operaciones/` | Índice con el aviso de P&L autodeclarado. |
 | `/cambios/` | Índice cronológico de cambios de criterio. |
 | `/preguntas/` | Índice agrupado por estado real de cada pregunta. |
+| `/contradicciones` | Versiones vigente e histórica de cada criterio que cambió. |
+| `/reels/` | Reels citados, con enlace a Instagram y al minuto; nunca alimentan el catálogo de vídeos. |
 | `/comprobador/` | Página de auditoría: qué no tiene respaldo, dicho en voz alta. |
 
 Cada nota lleva además:

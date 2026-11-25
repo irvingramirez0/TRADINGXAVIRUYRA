@@ -4,28 +4,28 @@ Documento de referencia. Explica el camino completo desde que aparece un vídeo
 en el canal hasta que su contenido está en el sitio publicado, **quién hace cada
 paso** y **qué puede fallar sin que nadie se entere**.
 
-Estado a 2026-11-15.
+Estado a 2026-11-25. El texto literal que se entrega a Claude Desktop está en
+[`10_REPORTS/prompt-ciclo-diario.md`](../10_REPORTS/prompt-ciclo-diario.md).
 
 ---
 
 ## 1. El camino, paso a paso
 
-| # | Paso | Quién | Automático |
-|---|---|---|---|
-| 1 | Detecta el vídeo nuevo | Tarea programada de Claude Desktop → `sync_bootcamp.py` | sí |
-| 2 | Descarga subtítulos `es-orig` + `info.json` | el mismo script, con `yt-dlp` | sí |
-| 3 | Limpia el VTT a `.txt` + `.segments.json` | `build_transcripts.py` | sí |
-| 4 | Indexa vídeo y segmentos en SQLite | `init_db.py` | sí |
-| 5 | **Lee la transcripción y extrae conceptos, reglas, evidencia y cambios** | el agente de Claude Desktop, leyendo el texto | **no** |
-| 6 | Añade lo extraído a `populate_kb.py` y hace `--merge` | el agente | **no** |
-| 7 | Regenera el vault | `regenerar_vault.py` | **no** |
-| 8 | Revisa que el vault esté completo y compila | `publicar_sitio.py` | **no** |
-| 9 | Publica | el mismo script, con `git push` | **no** |
-| 10 | Compila y despliega | GitHub Actions, al recibir el push | sí (pero lo dispara el push) |
+Un único prompt encadena seis fases; `ciclo_estado.py` registra `rc` y líneas
+significativas de cada una en `.work/ciclo/estado.json`:
 
-Los pasos 1–4 los ejecuta la tarea programada sola. **Los pasos 5–9 los hace el
-agente de Claude Desktop**: leer, extraer, añadir a `populate_kb.py` y lanzar la
-publicación. Sin ellos el sitio no cambia.
+| Fase | Qué hace |Cuándo |
+|---|---|---|
+| PREFLIGHT | Toma lock con `lote_id` de la fecha local, detecta conflictos de merge y conserva el journal ante `disk I/O error`. | siempre |
+| BOOTCAMP | `sync_bootcamp.py --download --process`, máximo una clase nueva; sin clase no se ejecuta `populate_kb.py`. | siempre |
+| REELS | Solo posteriores a `DfrZdVCMVWC`; dudosos y sin cita se descartan; máximo cuatro; tablas propias, nunca `videos`/`evidence`. | siempre |
+| AUDITORÍA CONDICIONAL | `verificar_vault.py`, `auditar_fotogramas.py --detalle`, `revisar_capturas.py --tanda` y QA con Chrome si existe. | si hubo clase o reels aceptados |
+| PUBLICACIÓN | `publicar_sitio.py`, interpretando rc **y** línea; rc 5 es commit local, no deploy. | siempre |
+| CIERRE | `finish()` escribe el reporte con hora exacta y modo (`programada` / `al abrir la app`). | siempre |
+
+Un vídeo nuevo puede estar transcrito y todavía invisible mientras llega la
+fase de análisis. La página lo dice explícitamente hasta que haya evidencia
+citada: *«Transcrita, pero aún sin trabajar»*.
 
 ### La consecuencia práctica
 
@@ -125,7 +125,9 @@ GROUP BY cu.order_num
 HAVING evidencias = 0;
 ```
 
-Hoy devuelve los días **1, 3 y 21**.
+A 2026-11-25 la consulta no devuelve ningún día: el Día 21 quedó analizado con
+11 filas de evidencia. Si vuelve a aparecer un día, el reporte debe nombrarlo
+sin rellenar huecos.
 
 ---
 
