@@ -28,7 +28,9 @@ DB = os.path.join(BASE, "07_KNOWLEDGE_BASE", "xavi_ruyra.db")
 def connect():
     con = sqlite3.connect(DB)
     con.execute("PRAGMA journal_mode=DELETE")
-    con.execute("PRAGMA locking_mode=EXCLUSIVE")
+    # NORMAL: el montaje FUSE del proyecto no tolera el bloqueo exclusivo
+    # persistente; deja journals huérfanos y "disk I/O error".
+    con.execute("PRAGMA locking_mode=NORMAL")
     con.execute("PRAGMA synchronous=OFF")
     return con
 
@@ -148,6 +150,12 @@ def main():
     print("\n== ÚLTIMA PUBLICACIÓN CATALOGADA ==")
     row = cur.execute("SELECT id, upload_date, title FROM videos ORDER BY upload_date DESC LIMIT 1").fetchone()
     print(row)
+
+    print("\n== REELS ==")
+    for row in cur.execute("SELECT r.code, r.clasificacion, COUNT(e.id) n FROM reel_items r LEFT JOIN reel_evidence e ON e.reel_code=r.code GROUP BY r.code"):
+        if row[1] == "RELEVANTE" and row[2] == 0:
+            failures.append(f"Reel {row[0]} relevante sin cita")
+    print(f"Reels citados: {scalar(cur, 'SELECT COUNT(DISTINCT reel_code) FROM reel_evidence')}")
 
     con.close()
 

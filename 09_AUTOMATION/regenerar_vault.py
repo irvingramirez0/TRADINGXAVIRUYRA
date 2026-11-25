@@ -1291,6 +1291,7 @@ def main():
             paginas_sitio.generar_indices(con, slugs_concepto, slugs_regla_todos)
             paginas_sitio.generar_ruta_conceptos(con, slugs_concepto)
             paginas_sitio.generar_indice_preguntas(con)
+            paginas_sitio.generar_reels(con)
             generar_contradciones()
         except Exception as e:  # una página de navegación no debe tumbar el vault
             print(f"FALLO: páginas de navegación: {e}")

@@ -47,6 +47,11 @@ function aSegundos(ts) {
 function urlYoutube(video, ts) {
   if (!video) return null
   const seg = aSegundos(ts)
+  if (String(video).startsWith("IG:")) {
+    const code = String(video).slice(3)
+    const base = `https://www.instagram.com/reel/${encodeURIComponent(code)}/`
+    return seg === null ? base : `${base}?t=${seg}s`
+  }
   const base = `https://www.youtube.com/watch?v=${encodeURIComponent(video)}`
   return seg === null ? base : `${base}&t=${seg}s`
 }
@@ -60,6 +65,7 @@ const TIPOS = {
   bootcamp: "Clase del bootcamp",
   portada: "Portada",
   indice: "Índice",
+  reel: "Reel",
 }
 
 function etiquetaTipo(t) {

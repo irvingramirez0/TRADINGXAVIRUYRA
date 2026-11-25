@@ -138,6 +138,72 @@ def lista_tarjetas(items):
     return '<div class="xr-tarjetas">\n' + "\n".join(items) + "\n</div>"
 
 
+def generar_reels(con):
+    """Publica solo los reels con cita enlazada a una nota existente.
+
+    Los reels viven en `reel_items`/`reel_evidence`, nunca en `videos` ni en
+    `evidence`: mezclarlos convertiría una cita de Instagram en una fuente
+    de vídeo de YouTube.
+    """
+    filas = con.execute(
+        "SELECT r.code, r.url, r.date_utc, r.clasificacion, r.certainty, r.motivo "
+        "FROM reel_items r WHERE r.clasificacion='RELEVANTE' ORDER BY r.date_utc DESC"
+    ).fetchall()
+    citas = {}
+    for e in con.execute(
+        "SELECT e.reel_code, e.timestamp_sec, e.quote, e.entity_tipo, e.entity_id, "
+        "COALESCE(c.name, r.name) nombre FROM reel_evidence e "
+        "LEFT JOIN concepts c ON e.entity_tipo='concept' AND e.entity_id=c.id "
+        "LEFT JOIN rules r ON e.entity_tipo='rule' AND e.entity_id=r.id"
+    ):
+        citas.setdefault(e["reel_code"], []).append(e)
+    publicados = [f for f in filas if citas.get(f["code"])]
+
+    lineas = [
+        frontmatter({"tipo": "indice", "title": "Reels citados", "titulo": "Reels citados",
+                     "confianza": "explícito", "estado": "vigente", "video": "", "timestamp": ""}),
+        "", "", "# Reels citados", "",
+        f"**{len(publicados)} reels** con cita verificable. No alimentan el catálogo de vídeos: "
+        "cada uno apunta a su publicación en Instagram y al minuto citado.", "",
+        "> [!note] Jerarquía de fuentes",
+        "> Un reel nunca sustituye a una clase del bootcamp ni a una regla vigente. "
+        "Sirve para documentar cuándo Xavi reuse una idea, no para introducirla.", "",
+    ]
+    for f in publicados:
+        code = f["code"]
+        evidencias = citas[code]
+        lineas += [f"## {code}", "",
+                   f"- Fuente: {f['url']}",
+                   f"- Fecha: {f['date_utc'] or 'desconocida'}",
+                   f"- Certeza: {f['certainty']}", ""]
+        for e in evidencias:
+            minuto = reloj(e["timestamp_sec"])
+            enlace = f"[[{e['nombre']}|{e['nombre']}]]" if e["nombre"] else "nota no disponible"
+            lineas.append(f"- `{minuto}` — «{e['quote']}» → {enlace}")
+        lineas.append("")
+    escribir("reels", "index.md", "\n".join(lineas))
+
+    for f in publicados:
+        code = f["code"]
+        ev = citas[code][0]
+        minuto = reloj(ev["timestamp_sec"])
+        nota = [
+            frontmatter({
+                "tipo": "reel", "title": f"Reel {code}", "titulo": f"Reel {code}",
+                "confianza": (f["certainty"] or "no confirmado").lower(),
+                "estado": "vigente", "video": f"IG:{code}", "timestamp": minuto,
+            }),
+            "", "", f"# Reel {code}", "",
+            f"Cita observada en `{minuto}` de [{code}]({f['url']}).", "",
+        ]
+        for e in citas[code]:
+            enlace = f"[[{e['nombre']}|{e['nombre']}]]" if e["nombre"] else "nota no disponible"
+            nota.append(f"- `{reloj(e['timestamp_sec'])}` «{e['quote']}» → {enlace}")
+        nota.append("")
+        escribir("reels", f"{code}.md", "\n".join(nota))
+    return len(publicados)
+
+
 # --------------------------------------------------------------------------
 # Bootcamp
 # --------------------------------------------------------------------------
