@@ -167,7 +167,7 @@ def generar_reels(con):
         "cada uno apunta a su publicación en Instagram y al minuto citado.", "",
         "> [!note] Jerarquía de fuentes",
         "> Un reel nunca sustituye a una clase del bootcamp ni a una regla vigente. "
-        "Sirve para documentar cuándo Xavi reuse una idea, no para introducirla.", "",
+        "Sirve para documentar cuándo Xavi reutilizó una idea, no para introducirla.", "",
     ]
     for f in publicados:
         code = f["code"]
