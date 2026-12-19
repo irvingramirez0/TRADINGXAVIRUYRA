@@ -66,4 +66,6 @@ Primer día del recap; el P&L exacto no se verbaliza con claridad.
 
 - [[secuencia-del-analisis-key-levels-fvg-1h-4h-reversion-o-continuacion-fvg|Secuencia del análisis: key levels → FVG 1H/4H → reversión o continuación → FVG en equilibrium → IFVG → BSL/SSL]]
 - [[operar-solo-la-sesion-de-nueva-york-am|Operar solo la sesión de Nueva York AM]]
+- [[no-forzar-continuaciones-sin-retroceso-a-un-gap-de-5-minutos|No forzar continuaciones sin retroceso a un gap de 5 minutos]]
+- [[reversion-de-las-10-definicion-y-condiciones|Reversión de las 10: definición y condiciones]]
 

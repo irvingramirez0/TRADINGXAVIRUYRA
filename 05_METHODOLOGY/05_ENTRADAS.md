@@ -396,3 +396,113 @@ Antes de entrar, Xavi verifica (explícito o observado):
 9. Ejemplos reales.
 
 No enseñar IFVG/CISD como "estrategias" separadas del contexto. Son herramientas de ejecución dentro de un PO3.
+
+---
+
+## Anexo 2026-12-01 — bootcamp Días 31–32 (sin borrar la versión anterior)
+
+**Judas Swing (`HVfXYhjkIzw`, 2026-11-29).** Xavi lo define como PO3 de las 9:30 [01:03, EXPLÍCITO] y fija la excepción de ejecución: "en los Judas Swings no hace falta que te esperes al de la temporalidad más alta en ser invertido, porque el precio tiene tanta fuerza que muchas veces se…" [05:13]; 30s o 1m son válidos y "es el único caso en el que no nos vamos a estar esperando" [06:15, EXPLÍCITO]. El motivo es la velocidad de la apertura: esperar al inversor de la temporalidad alta llega "cuando todo el mundo ya ha ganado" [05:45, EXPLÍCITO]. El criterio para elegir 30s vs 1m sigue siendo experiencia ("1000 judas swings" [05:45]) y queda NO CONFIRMADO como regla medible. Sin inversión no hay entrada: "han sido todo mechas, ninguna entrada" [23:56] e "inverso de 30 segundos… no ha acabado dándolo" [24:28, EXPLÍCITO]. Siempre con key level y manipulación en el open [06:15–06:46, EXPLÍCITO].
+
+**Continuaciones (`nn0byvt-TEU`, 2026-11-30).** Se espera a que la tendencia se cree y al primer retroceso: "si aguantamos el FVG es que vamos a seguir subiendo. Si lo invertimos vamos a seguir bajando" [00:33–01:35, EXPLÍCITO]; es "añadirse al movimiento" una vez confirmado el objetivo [31:46, EXPLÍCITO]. A diferencia del Judas, **sí** se espera la inversión de la temporalidad más alta de la manipulation leg: "no te recomiendo en continuaciones hacer como en los Judas, entrando en un trade básicamente que no se ha invertido en la temporalidad más alta" [23:42, EXPLÍCITO]. Filtro nuevo del stop: "nunca quieres tener un FVG en tu SL" [02:36–03:08, EXPLÍCITO]; se evita la entrada si una apertura de 15m abriría un gap dentro del stop [03:08–05:13, EXPLÍCITO], y se prefiere esperar a que se cree un bajo dentro de un FVG de mayor temporalidad. No buscar continuación antes de la manipulación ni en minutos de transición como 9:42/9:59/10:14 [02:05–02:36, EXPLÍCITO]. Procedimiento: gráfico de 5m, poco ruido, condición clara y esperar; sin retroceso a gap de 5m, no operar [05:44–10:52, EXPLÍCITO]. Al tocar una condición se protege el stop [27:52, EXPLÍCITO]. "Vamos a RR cortos… el mínimo tiempo posible" [01:05, EXPLÍCITO], con 1:1 y 1:1,5 como ejemplos [08:49, 22:38, EXPLÍCITO]. Tensión conservada: en junio "nunca voy a pillar una continuación de 3 minutos" [`1C4dgloDQrY` 34:27] y en este vídeo aparecen inversores de 2m/3m como gatillo [`nn0byvt-TEU` 20:59, 33:20, EXPLÍCITO]; INFERIDO —no confirmado— que la prohibición se refería a la continuación y no al inversor.
+
+
+---
+
+## Anexo 2026-12-01 — bootcamp Día 33 (sin borrar la versión anterior)
+
+**Mech Model / MC Model (`4UNnRvOSE30`, 2026-12-01).** Xavi lo introduce como la tercera estrategia del bootcamp y lo define literalmente: "un MAC model es un sistema de entrada donde nuestro take profit es un fair value up que no se ha tocado" [00:34, EXPLÍCITO]. La razón es que "el mercado rebalancea el precio a FVGs y va en busca de liquidez" [00:34–01:07, EXPLÍCITO]. Tras tocar liquidez alineada con un key level, el precio puede revertir o seguir con un retroceso más; **no sabe cuál de las dos ocurrirá** [01:07, EXPLÍCITO]. Lo que sí da por seguro es la tendencia a rebalancear FVGs, especialmente en un key level [02:07, EXPLÍCITO]. Por eso toma solo su 1:1 en el FVG sin tocar: "A mí no me interesa un movimiento de 1000 puntos porque quiero tener un porcentaje de acierto alto" [02:38, EXPLÍCITO]. Es una forma de **targetear una condición** en lugar de adivinar el movimiento completo [03:09, EXPLÍCITO].
+
+**Estructura external → internal liquidity.** Dice que va "de EL a IL", external liquidity a internal liquidity [04:44, EXPLÍCITO]: liquidez externa son los highs/lows fuera del rango (key levels, puntos de liquidez) y liquidez interna son los FVGs dentro del rango [05:15–05:46, EXPLÍCITO]. El trade se busca desde la liquidez externa (key level tocado) hacia la interna (FVG sin tocar) [05:46, EXPLÍCITO].
+
+**Filtros explícitos del modelo.** Solo FVGs sin filear, "que significa que no se han tocado nunca" [06:16, EXPLÍCITO]; alineación con liquidez (low resistance liquidity) y con el tiempo [06:16–06:46, EXPLÍCITO]. No entrar en minutos de manipulación probables como 9:43, 9:58 o 10:13 [06:46, EXPLÍCITO]; para ventas, la vela de 15m debe abrir arriba y cerrar abajo, y al revés para compras [06:46–07:18, EXPLÍCITO]. No tomar el primer inverse tras una subida o caída agresiva sin retrocesos: "no quieres pillar el primer inverso valor" [07:48, EXPLÍCITO] porque la estructura no es buena y el precio todavía puede manipular [07:18–08:19, EXPLÍCITO]. Si el SP500 ya tocó el objetivo y el Nasdaq no, decide según el contexto (manipulación y narrativa) [08:51, EXPLÍCITO]. El key level es obligatorio: "siempre necesitas un key level" [18:21, EXPLÍCITO].
+
+**Gestión del objetivo.** Al tocar el FVG objetivo no sabe si habrá reacción o continuación: mueve stop a break-even y, si no da el TP, acepta el BE —"por dos titics... no pasa nada" [11:27–11:58, EXPLÍCITO]. Si durante el trade se crea un FVG de 15m nuevo (por ejemplo al abrir las 10), debe dejar de mirar el de 5m y llevar el take profit al de 15m [15:40–16:11, EXPLÍCITO]. Nuevamente: "tarjetear el gap de 15 y una vez toque el gap de 15, tú te olvidas" [18:52, EXPLÍCITO].
+
+**Relación con clases anteriores.** Ordena y nombra sistemas previamente sueltos: usa PO3/AMD [03:43–04:14, 09:22–11:27], IFVG de la manipulación como gatillo [10:25, 13:01], key opens de 15m [06:46–07:18], equilibrium como zona favorable [03:43, 13:33] y la regla del stop/FVG del Día 32 [17:50–18:21]. Anuncia que faltan "reversiones de las 10" y que después vendrán dos vídeos de backtesting y cuentas de fondeo [00:02–00:34, EXPLÍCITO]. No modifica la regla de sesión del alumno ni define el nombre canónico del sistema: en la clase conviven "MC Models", "MAC model" y el título "Mech Model"; la transcripción automática es dudosa en esas palabras. **NO CONFIRMADO** cuál es la grafía exacta que Xavi quiere para el sistema; se documenta como `Mech/MC Model` y se conservan las variantes literales.
+
+
+---
+
+## Anexo 2026-12-04 — bootcamp Días 34–35 (sin borrar la versión anterior)
+
+### Reversión de las 10 (Día 34, `QXdfdN2QMbI`, 2026-12-02)
+
+**Definición.** "¿Qué es una reversión? Básicamente cuando la tendencia cambia de bajista a alcista o de alcista a bajista. Cuando el precio se da la vuelta por completo" [`QXdfdN2QMbI` 01:04–01:35, EXPLÍCITO]. Las reversiones "normalmente se van a dar a las 10" y hay que tener "a favor la liquidez" [01:35, EXPLÍCITO]. No es una regla mecánica: "esto no quiere decir que las 10 sí o sí tenga que dar una reversión… muchas veces de continuación es normal" [04:09–04:42, EXPLÍCITO]. Para decidir si hay reversión o continuación exige narrativa, alineación con las temporalidades más altas, liquidez a favor o en contra, y mirar el S&P 500 por si hay SMT [04:42–05:44, EXPLÍCITO].
+
+**AR/BR: stop en alta resistencia, objetivo en baja resistencia.** "En tu stop loss quieres tener alta resistencia y en tu take profit baja resistencia" [`QXdfdN2QMbI` 03:09–03:39, EXPLÍCITO]. Baja resistencia = low resistance liquidity: "mucha liquidez alineada entre ellas, que no se hayan quitado muchos altos"; alta resistencia = altos protegidos [03:09–03:39, EXPLÍCITO]. La transcripción automática escribe "AR y B" y "BR"; la explicación inmediata del propio Xavi es la que se conserva.
+
+**Cómo se reconoce un alto protegido (precisión del Día 34).** "Un alto protegido es un alto que no queremos que el precio vuelva a revisitar" [03:39, EXPLÍCITO]. Se reconoce cuando se toca un key level; cuando hay una apertura de las 10 con open high y se espera un low close, de modo que "si este es el high de las 10, esperamos que no se visite"; y cuando son altos creados dentro de key levels que, una vez creados, tienen baja resistencia al contrario [03:39–04:09, EXPLÍCITO]. Añade que la identificación fina se afina "con muchas prácticas y muchas horas de backtesting" [04:09, EXPLÍCITO], sin dar un criterio métrico.
+
+**Ejemplos y contraejemplos (OBSERVADO en pantalla, explicación EXPLÍCITA).**
+
+- Ejemplo limpio: precio alcista con cuatro lows de 1H de low resistance liquidity; a las 10 manipula hacia arriba, quita data high, relative equal highs y toca el gap de 1H; después cae "300 puntos" hacia la sell side liquidity [06:14–10:00].
+- Ejemplo operado: a las 9:30 y 9:45 fallan las subidas; a las 10 toca el key level (gap de 1H), da inversión de 30 segundos y reversión de "4.000 pabeles" [10:33–13:08].
+- Ejemplo con objetivo corto: las 10 quitan el alto de dentro de un gap de 15m, inversión de 30s, stop sobre el alto protegido y TP en un FVG de 15m sin filear; RR 1:6, "demasiado alto para mi gusto" [13:08–14:43].
+- Contraejemplo: día super bajista; las 10 tocan un FVG de 15m pero **no** el gap de 4H (key level), así que "fallan distribuir"; la reversión llega a las 14:00, no a las 10 [14:43–16:54].
+- Contraejemplo: inversión a las 9:44 con tres problemas —no hay estructura, hay un key level en el stop y aún puede haber manipulación de las 9:45—; el trade no da el TP y las 10 sí dan la reversión limpia [16:54–17:56].
+- Contraejemplo: velas fuertes al alza y liquidez infinita pendiente; "descartad los cortos, descartad las reversiones"; las 10 son continuación y el giro llega después de tocar gaps de 15m, 1H y 4H [18:27–20:30].
+
+**Regla de contexto.** "El mercado se mueve todo el rato igual… va creando gaps, va creando tendencias y tú te unes a la tendencia"; cuando hay tendencia, se espera el toque de un gap y se busca a favor; si además coincide con el tiempo (9:30, 9:45 o 10), equilibrium y SMT, "de madre" [21:01–21:35, EXPLÍCITO].
+
+### Aplicación en backtesting (Día 35, `edF6Tay8FrY`, 2026-12-03)
+
+**Condición de las 10 y continuación.** En un día sin key level, marca una condición: que la vela de las 10 abra alcista, toque el gap de 5m y cierre bajista; la inversión de 30s confirma y el objetivo es la low resistance liquidity, "una continuación de toda la vida alineada con un power of three de las 10" [`edF6Tay8FrY` 03:07–04:08, EXPLÍCITO]. Confirma que las 10 pueden ser reversión o continuación.
+
+**No perseguir el movimiento.** En un trade válido que se adelantó a las 9:36 y acabó en stop, el movimiento completo llegó a las 10: "las 10 da el movimiento entero… se ha ido sin nosotros"; no reentra y lo acepta como parte del sistema [07:44–08:15, EXPLÍCITO/OBSERVADO].
+
+**Sin manipulación clara no hay bajo protegido.** Si las 10 no manipulan el bajo (dejan bajos iguales y abren directamente hacia arriba), "la distribución no ha sido buena" y el bajo no queda protegido; no es una buena manipulación de las 10 [12:37–13:07, EXPLÍCITO].
+
+**Gatillo de la temporalidad más alta de la leg.** Entra con la inversión de 3 minutos cuando es la temporalidad más alta de la manipulation leg, después de tocar el gap de 5m [13:38–14:09, EXPLÍCITO]. Es la misma jerarquía del Día 32 aplicada a un caso real.
+
+**True manipulation (precisión operativa).** Aunque tenga acumulación, manipulación, distribución, apertura de las 10 favorable, gap de 4H y un Mech/MC Model como objetivo, **no entra** porque "no tenemos true manipulation": el S&P 500 no ha quitado el bajo y no está dentro de nada (gap de 5m ni de 15m) para distribuir, y la caída previa es demasiado fuerte [24:10–26:36, EXPLÍCITO]. Cuando el S&P 500 quita el bajo, el trade sí funciona [26:05–26:36, OBSERVADO]. Esto convierte la definición general de true manipulation en un chequeo concreto entre NQ y ES.
+
+**Gap sin fidelar dentro del stop.** Evita un corto que parecía limpio porque el stop habría quedado dentro de un gap de 15m sin fidelar metido en un gap de 30m: "no queríais tener en vuestro stop loss un gap sin fideal" [27:37–28:09, EXPLÍCITO]. Es la regla del Día 32 aplicada a un caso donde el gap está por encima de la entrada.
+
+**Gestión cuando se busca RR alto.** Con un RR objetivo muy alto (riesgo 700 $, TP 2.340 $), asegura parciales: primero stop a +500 $, luego +1.000 $, y sale con ~1:1,5; "cuando vas a por un RR tan alto, lo mejor es irte asegurando dinero" [14:40–15:43, EXPLÍCITO].
+
+**Continuación ≈ Judas.** "Es lo mismo una continuación que un Judas Swing, si justo el Judas Swing es una continuación del Market Open" [`edF6Tay8FrY` 10:55–11:26, EXPLÍCITO]. No los fusiona como concepto, pero explica que comparten lógica de añadirse al movimiento tras la manipulación del open.
+
+**Resultados y muestra.** La sesión mostrada acaba con ~70 % de acierto en 9 trades, 3.400 $ de profit y la evaluación pasada en unos 15 días [31:18–32:18, EXPLÍCITO/OBSERVADO]. Él mismo dice que 9 trades son "superinsignificantes" para juzgar el win rate [31:18, EXPLÍCITO]. No se toma como métrica de la metodología.
+
+---
+
+## Anexo 2026-12-19 — Ejemplos de ejecución en recaps y backtesting (noviembre–diciembre 2026)
+
+Este anexo recoge lo observado en los vídeos sueltos analizados el 2026-12-19. **Los recaps son operativa real del autor, no clases**: se marcan como OBSERVADO salvo que él formule una regla. Ninguno cambia la regla del alumno de operar solo Nueva York AM (Día 28).
+
+### «No es un sistema de entrada como tal» (`xFNEtlDUpqo`, 2026-12-14)
+
+Recap de dos trades de Londres (+6.500 $) en cuentas Lucid Max:
+
+- **Primer trade (reversión):** condición previa en 4H; el open de Londres barre un alto dentro de un FVG de 4H y ese alto queda protegido [01:06]; el S&P 500 también quita altos → "tenemos true manipulation" [02:40]; NWOG del S&P sin rellenar [03:41]; espera el equilibrium del rango [04:44] y entra tras desplazarse y cerrar con un gap de 1 minuto.
+- **Segundo trade (continuación):** equal lows del S&P dentro de un gap de 1H, NWOG, altos protegidos en 15m/5m, inverso de 1 minuto y TP cuando el S&P quita los equal lows; break-even durante el recorrido [06:50–08:23].
+- Él mismo dice: "realmente no es un sistema de entrada como tal" [03:10]; resume los dos ejemplos como "un ejemplo de reversión... y un ejemplo de continuación hacia el draw liquidity" [08:54]. Cuenta seis bajos (LRL) frente a un solo alto: "uno versus seis, hemos limpiado los seis" [08:54–09:27].
+
+### El trade de las 8:30 en Londres (`eHoSWGJ8q8I`, 2026-11-20)
+
+Día de Opex. Dice "yo no hago operar premarket", pero un seguidor le avisó de las 8:30 y revisó la zona: caída con mucha low resistance liquidity, FVG de 30m sin rellenar, acumulación en 15m, manipulación y distribución; entrada en la apertura de vela de las 8:30 con sweep del bajo [03:38–05:11]. Añade: "No me espero al primer invers" ni el gap de 5m porque veía el S&P ya invertido y varios objetivos [05:42–06:13]. Gestionó el riesgo bajándolo y añadió otro micro en el retesteo [06:13–07:46]. **Es una excepción observada en un día concreto**, no una regla; queda en `11_PREGUNTAS_ABIERTAS.md` §14.
+
+### Londres y Nueva York el mismo día (`zRq1paZfyfo`, 2026-11-19)
+
+- **Nueva York (stop):** esperaba un barrido de lows alineado con un gap de 4H y un SMT; el precio subió sin tocar el gap. Reconoce: "Claramente nuestro análisis ha sido incorrecto, claramente nuestra zona de reacción ha sido incorrecta. A veces pasa, no hace falta esconderse, se puede decir" [05:42–06:13].
+- **Londres (TP parcial):** 1H alcista, toque del gap de 1H, manipulación dentro de un gap de 30m, inverso de 1m y estructura de 5m. Equilibrium alineado con el gap de 5m: "Tocamos equilibrium y el gap de forma perfecta... esponsoreado este gap por el gap de 1 hora" [10:44–11:14]. Entra con inverso de 30s y sube el stop a +300 $ defendiendo un FVG de 2m: "Si el FVG se respeta, no me va a tocar el breakeven" [12:17]. Después dice que sin el trailing su entrada no habría tocado break-even y habría dado todo el TP [12:47]. Esa referencia a un FVG de **2 minutos** es más corta que el umbral de 3m+ de la regla de break-even del Día 26: se conserva como tensión, no como derrogación.
+
+### El bias tambaleante (`O-bX4mfGQwo`, 2026-11-18)
+
+Reconoce que no tenía dirección clara: "es un día en el que no tenía las cosas muy claras" [01:04]; "yo estoy igual de perdido que vosotros" [03:39–04:11]. Entró igualmente con un IFVG de 30s (débil: mecha > cuerpo, ver `02_FVG_IFVG.md` anexo) tras un PO3 de las 9:45 y perdió [06:45–07:46]. Refuerza —no cambia— la regla de no operar días de baja probabilidad.
+
+### Cerrar el trade que rompe las reglas (`lhQcPFVQdNs`, 2026-11-24)
+
+Entró por impulso y cerró al momento: "tal como he entrado he dicho, Xavi, no, tienes que seguir tus reglas" [00:02]; "mejor haberme quedado con la pérdida y no haberme llevado ese mal hábito de conseguir un take profit saltándome las reglas" [00:33]. El reasoning del trade que había planteado: gap de 1H como condición, PO3 de las 9:45 con apertura alcista y cierre bajista, alto de las 9:30 dentro de un gap de 15m, S&P quitando equal highs y tocando un gap de 15m, inverso de 1 minuto [02:07–03:38]. El trade falló y hubo reentrada fallida; después la apertura de las 10 barrió y el precio fue al TP [04:09]. No se extrae regla de entrada de este ejemplo; sí la regla de cierre inmediato.
+
+### Break-even condicionado y A+ por día (`dqls2omtc40`, 2026-12-11)
+
+En la sesión de backtesting (42:39):
+
+- **Stop protegido y break-even:** en dos ocasiones decide no mover a break-even porque el bajo está protegido (tocó gaps de 1h, 15m y 30m y el PO3 de las 9:45): "yo no voy break even porque para mí el bajo está protegido" [30:38]; "sin necesidad de ir break even, repito, si tu stop está protegido y tienes el el los resistance liquidity, no hay nada que frene tu trade" [35:04]. En otro caso sí mueve a BE porque el S&P quita un internal low dentro de un gap de 15m: "así que yo me voy break even" [12:47]. Es una precisión de la gestión de break-even, no una prohibición.
+- **A+ se decide por día:** "Yo no categorizo los setups como A Plus, sino los días." [19:59–20:42]. Si el día le gusta y el DOL está claro, es A+.
+- **No forzar:** "cuando no hay nada claro, no forzar nada" [33:20]; cuando está muy claro, aprovechar y ser discrecional [33:52].
+- **Tensión con true manipulation:** "cuando lo tengo clarísimo, no necesito true manipulation... es porque de alguna forma hecho tantas horas que ya sé cuándo sí, cuando no" [31:09–31:41]. Lo presenta como intuición de oficio, no como regla; se registra en `11_PREGUNTAS_ABIERTAS.md` §14.
+- **Muestra:** dice que la sesión salió en torno a un 73 % de win rate y RR ~1,3 [41:20–41:50]; advierte que la primera operación no contó en el balance y que hizo "algo de trampillas" respecto a su propósito de coger solo A+ [41:50–42:22]. Son cifras de un ejemplo, no estándares.
+
+**Certeza:** OBSERVADO en los recaps; EXPLÍCITO cuando hay formulación literal (regla de cierre, A+ por día, break-even condicionado, «no es un sistema de entrada como tal»).

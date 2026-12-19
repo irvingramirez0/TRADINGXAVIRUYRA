@@ -36,6 +36,8 @@ Confundir la manipulación con la distribución; entrar en la primera vela de 15
 
 - «Paráfrasis: AMD se compone de acumulación, manipulación y distribución; el timing importa.» — `vz4rhIi5Joo` @ 01:37 (explícito)
 - «Paráfrasis: acumulación, manipulación y distribución; la manipulación va contra el DOL.» — `oP7enoxXpfI` @ 02:42 (explícito)
+- «acumulamos durante 1 hora y después a las 8:30 justo tenemos esta apertura de vela que, como veis, quita estos bajos de aquí» — `eHoSWGJ8q8I` @ 05:20 (observado)
+- «acumulación, manipulación, distribución, buena estructura de 5 minutos, stop loss protegido» — `zRq1paZfyfo` @ 10:43 (observado)
 
 ## Fragmentos visuales
 

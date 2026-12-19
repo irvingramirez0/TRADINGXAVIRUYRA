@@ -1,7 +1,7 @@
 # 10 — EVOLUCIÓN DOCUMENTADA DE LA METODOLOGÍA
 
 **Estado:** vigente.
-**Última actualización:** 2026-11-13
+**Última actualización:** 2026-11-23
 **Alcance:** cambios documentados entre diciembre de 2025 y noviembre de 2026.
 **Criterio:** no se borra la versión anterior. Cada cambio se registra con fecha, fuente y estado (vigente / corregido / ampliado / obsoleto).
 
@@ -238,6 +238,17 @@ En esta etapa el núcleo ya está: **FVG + DOL + equilibrio + liquidez**. La ter
 | Confirmación en equilibrium | Reacción + FVG (`AacVWPPYK8Y`) | **IFVG como confirmación explícita** (`56ES-W1d0xw` 03:42–04:19) | Ampliado |
 | Rango en 5m | Swing más reciente (`AacVWPPYK8Y` 10:40) | **Rango creado; dos rangos válidos si hay duda** (`56ES-W1d0xw` 07:23–07:55) | Precisado |
 | Filtro de zona | No operar en premium | **Compras en descuento y ventas en premium; el FVG fuera de la zona se descarta** (`56ES-W1d0xw` 06:22–06:52) | Precisado |
+| Break-even | Regla estructural y no por miedo | **Día 22 reitera key level/zona de conflicto; no dólares ni emociones** (`RHPEmfRGkw8` 11:52) | Reforzado |
+| Manipulation leg | Último swing antes de la zona y extremo de manipulación (`1C4dgloDQrY`) | **Bootcamp define swing high–swing low del movimiento que barre el último low; IFVG del timeframe mayor** (`JO1xDEW2Lhg` 05:44, 07:16–08:16) | Confirmado/precisado |
+| Pérdidas | Aceptar stops dentro de la estadística (fuentes previas) | **Un trade conforme puede perder; no buscar ajustes post hoc ni sobreanalizar** (`9QkzkdspTko` 02:38–05:14) | Ampliado |
+| Conditions | Construcción de condiciones 4H→1H→5m en backtesting (`mCMpxc0NaN4`) | **Secuencia didáctica: afirmaciones HTF, condiciones 5m/15m, ejecución IFVG 30s–5m** (`E3uwP18EYWI` 02:04–06:09) | Sistematizado |
+| Sponsorship | El FVG de 15m puede estar patrocinado por 1H/4H; definición pendiente (`J7Dh-aj9-e0`) | **Primer gap tras key level por temporalidad; confluencia de bajo peso, no requisito** (`E3uwP18EYWI` 18:44–20:50) | Definición básica resuelta; alcance abierto |
+| RR y target | 1:1 habitual; objetivos estructurales documentados | **RR mínimo 1:1, ratios contextuales; TP en zonas de conflicto y protección al tocar target** (`fTbf2EX6Cng` 09:56–17:17) | Precisado/ampliado |
+| Stop | Estructural, preferencia por mechas (`mCMpxc0NaN4`, 29:29) | **Día 26 vuelve a ubicarlo en la mecha de la manipulación; adaptación avanzada no cuantificada** (`fTbf2EX6Cng` 12:03–13:35) | Confirmado; excepción abierta |
+| Journal | Registro de trades/emociones y necesidad de revisión (`t9rcx-dDGvA`, `NDVbDdE5TW0`, `WHz8ySmAcnQ`) | **Campos, capturas, revisión semanal/mensual y análisis por patrones** (`5Nn4woC6xrI` 08:04–15:36, 27:21–33:39) | Precisado |
+| Daily bias / DOL | Usados casi como sinónimos (`Urrb1b2kBso` 00:32) | **Tres términos separados: bias (dirección), DOL (nivel) y narrativa (integración con tiempo y condiciones)** (`MQyNBiw-QVo` 00:03–03:42) | Precisado |
+| Procedimiento de bias | 4H → 1H; respeto/inversión de FVG | **Diario → 4H → 1H sin marcar nada; cuatro preguntas ordenadas** (`MQyNBiw-QVo` 05:14–05:46) | Sistematizado |
+| Dirección | Evitar entradas contra el HTF en casos concretos (`PzkT4SC47Jo`) | **Regla general: la mayoría de veces no operar contra el high time frame** (`MQyNBiw-QVo` 13:11–13:42) | Ampliado |
 
 ---
 
@@ -300,3 +311,216 @@ A pesar de los cambios, hay un núcleo que no se modifica:
 - **Evolución del CISD:** el vídeo de agosto es el primero; no se sabe si lo usa antes.
 - **London:** documentada parcialmente. El recap de mayo (`8gs6HOHXMsc`) muestra la misma lógica que Nueva York, pero más lenta, con cuatro frames (729–732); no hay secuencia horaria ni evolución de la sesión.
 - **Bootcamp:** puede introducir correcciones nuevas; este documento debe actualizarse a diario.
+
+---
+
+## 9. Noviembre 15–21 — bootcamp Días 21–27
+
+El Día 21 (`MQyNBiw-QVo`) es la clase que separa los tres nombres que antes usaba de forma laxa: **daily bias** es la inclinación direccional del día, **DOL** es el nivel concreto que se quiere barrer y **narrativa** es la integración de ambos con el tiempo y las condiciones [`MQyNBiw-QVo` 00:03–03:42]. No corrige el método de 4H/1H; le da nombre y orden. Añade un procedimiento explícito de cuatro preguntas (qué hace el precio, qué invalida, qué respeta, dónde están los key levels) y una regla de dirección: no operar contra el high time frame por una vela grande de temporalidad baja [`MQyNBiw-QVo` 05:14–05:46, 13:11–13:42]. También reconoce un día de caída fuerte con cierres contundentes como bias equivocado y no opera [25:20–25:51].
+
+La secuencia de psicología/estrategia se amplía con la reafirmación del Día 22: el BE responde a key levels o zonas de conflicto, no a dólares/emociones [`RHPEmfRGkw8` 11:52]. El Día 23 vuelve a delimitar manipulation legs y refuerza, para quienes aprenden, esperar el IFVG del timeframe más alto disponible (hasta 5m) [`JO1xDEW2Lhg` 05:44–08:48, 18:19–19:21]. No contradice la definición anterior; añade respaldo directo del bootcamp.
+
+El Día 24 añade una precisión psicológica: una pérdida puede pertenecer a un trade que cumplía la estrategia; buscar detalles post hoc para modificarla puede llevar a cambios contradictorios [`9QkzkdspTko` 02:38–05:14]. El porcentaje del 71% y la muestra de 10.000 son hipotéticos, no nuevos datos de Xavi.
+
+El Día 25 hace explícita una arquitectura de decisión por **afirmaciones HTF → condiciones 5m/15m → ejecución IFVG 30s–5m** y da la definición básica de sponsorship como primer gap posterior al key level, por timeframe [`E3uwP18EYWI` 02:04–06:09, 18:44–20:50]. La clase dice que sponsorship le aporta confianza, pero no le da mucho peso; la definición queda resuelta y su alcance cuantitativo sigue abierto.
+
+El Día 26 establece RR mínimo 1:1 y TP en zonas de conflicto; concreta el stop en la mecha de la manipulación y muestra protección en break-even al tocar el objetivo [`fTbf2EX6Cng` 09:56–17:17]. Los ratios siguen siendo contextuales; no se define el tamaño de posición ni una fórmula universal para acortar stops.
+
+El Día 27 convierte el journal en procedimiento detallado: registro diario de trades y emociones desde backtesting, contexto HTF/LTF, hora, checklist e imágenes; revisión semanal y mensual; corregir un problema a la vez y usar la muestra propia para identificar horas o patrones débiles [`5Nn4woC6xrI` 01:37–03:11, 08:04–15:36, 27:21–33:39]. Notion es una herramienta de ejemplo, no un requisito.
+
+---
+
+## 10. Noviembre 22–23 — bootcamp Días 28–29
+
+**Día 28 — Sesiones** (`CepE5r6rU00`, 2026-11-22). No corrige la regla de horario 09:30–10:30: la distingue de la **sesión NY AM**, 09:30–11:00 hora de Nueva York (15:30–17:00 España), que es la única que debe operar el alumno [`CepE5r6rU00` 02:05–02:38, 05:45, 09:23]. Asia (20:00–03:00 NY) y el tramo posterior de Londres (05:30–09:30 NY) quedan como baja probabilidad, junto con la preapertura de Asia, el NY Lunch y el NY PM [`CepE5r6rU00` 03:09–03:40, 04:11–05:45, 10:55–11:25]. Xavi documenta su excepción personal: opera Londres/Asia con cuentas separadas y de menor peso tras casi dos años y diez retiros previos, pero sus primeros retiros los hizo solo en Nueva York [`CepE5r6rU00` 06:16–07:18]. Es un cambio de **contexto operativo**, no de la metodología de entrada. La clase acota la vieja pregunta abierta sobre la ventana de Londres: para él, 03:00–05:30 NY; para el alumno, no operarla salvo decisión propia y backtest [`CepE5r6rU00` 04:11–04:42, 09:54–10:25].
+
+**Día 29 — Backtesting integrado** (`nxlZJ6abOYA`, 2026-11-23). No sustituye la arquitectura condición → IFVG del Día 25; la aplica en vivo con NQ y ES abiertos a la vez, sesión NY, temporalidades 1H/4H/diario para contexto y 5m/15m/30s–5m para condición e inversión [`nxlZJ6abOYA` 02:37–06:47, 12:35–13:39, 19:22–21:30]. Reitera que un FVG de 15m se juzga al cierre de la vela de 15m [`nxlZJ6abOYA` 06:15] y que sin IFVG no entra aunque el precio haya respetado la zona [`nxlZJ6abOYA` 13:39–14:10]. Añade un matiz al equilibrio: no tocarlo no convierte automáticamente un trade en malo si la reacción, la condición y el objetivo estaban claros; la discreción se entrena con backtesting y journal [`nxlZJ6abOYA` 17:18–18:20]. Este matiz **no deroga** la regla del Día 19; impide convertirla en una exigencia de perfección. Las métricas de la plataforma se tratan como datos para el journal; los umbrales de win rate y RR para fondeo quedan para otra clase [`nxlZJ6abOYA` 24:45–25:16].
+
+| Tema | Versión anterior | Versión vigente / precisión | Estado |
+|---|---|---|---|
+| Sesión del alumno | Nueva York sin detalle de límites (`j4f8fV13GQM`, 2026-11-04) | **NY AM 09:30–11:00 (15:30–17:00 España); entradas 09:30–10:30; no saltar a Londres/Asia por entradas ajenas** (`CepE5r6rU00` 05:45, 07:18–07:49) | Precisado |
+| Londres para el alumno | Sin horario (`ndABd2MECBA`, 2026-07) | **No es la sesión por defecto; si se testea, ventana probable 03:00–05:30 NY; excepción personal de Xavi con cuentas separadas** (`CepE5r6rU00` 04:11–04:42, 06:16–07:18, 10:25) | Precisado / excepción documentada |
+| Premarket/Lunch/PM | No documentados | **Descartados como ruido: preapertura de Asia, NY Lunch y NY PM** (`CepE5r6rU00` 10:55–11:25) | Añadido |
+| Backtesting | Reglas de análisis por separado | **Práctica integrada: dos gráficos NQ/ES, NY, contexto diario/4H/1H, condiciones 5m/15m, IFVG 30s–5m y analíticas para journal** (`nxlZJ6abOYA` 02:37–06:47, 24:45–25:16) | Sistematizado |
+| Equilibrium | "No entrar si no toca equilibrium" (`56ES-W1d0xw`, 2026-11-13) | **Zona preferente, no requisito de perfección; la inversión sigue siendo obligatoria y la discreción se entrena con backtesting** (`nxlZJ6abOYA` 17:18–18:20) | Matizado, no corregido |
+
+---
+
+## 11. Noviembre 28–30 — bootcamp Días 30–32 (incorporado 2026-12-01)
+
+Se conservan las versiones anteriores; las filas siguientes son **adiciones y precisiones**, no borrados.
+
+| Tema | Versión anterior | Versión nueva / precisión bootcamp | Estado | Evidencia |
+|---|---|---|---|---|
+| Acumulación en AMD/PO3 | "Acumulación en premarket" como paso del Judas (`04_PO3_AMD.md` §1, `05_ENTRADAS.md` §2.1) | **No siempre hace falta acumulación visible: lo exigible es que la manipulación quite un alto/punto de liquidez; si no se ve, escalar a 30s/15s por fractalidad** | **Corrección explícita** | `bA8NOWbfI-o` 12:45 |
+| Key opens | No documentado | **Cada apertura de 15m de NY (9:30/9:45/10/10:15/10:30) es un key open; después de 10:30 no opera** | Adición | `bA8NOWbfI-o` 07:02–07:33 |
+| Stacked PO3 | lista de 9:30 → 9:45 → 10:00 | **Combinar aperturas PO3; no reaccionar siempre desde el primer gap; revisar liquidez a favor, key levels y aperturas pendientes** | Ampliado | `bA8NOWbfI-o` 16:23–18:29 |
+| Protected High/Low | Único concepto SUPPORTING solo OBSERVADO (`12_INVENTARIO_CONCEPTOS.md`) | **Nombrado y explicado: la vela ya manipuló y "ya no tienen la necesidad de manipular otra vez"** | Sube a EXPLÍCITO | `bA8NOWbfI-o` 25:11, 29:19–29:50 |
+| Horas de no entrada | 9:41–9:44 (`04_PO3_AMD.md` §7) | **Se añaden 9:29 y 10:58 a la enumeración; NO CONFIRMADO si 10:58 contradice el cierre a 10:30** | Ampliado / tensión | `bA8NOWbfI-o` 39:14 |
+| Descuento | Mitad inferior de Fibonacci 0.5 (`06_EQUILIBRIO.md`) | **También "todo lo que está por debajo del open de 9:30", 9:45 y 10:00** | Sin reconciliar (INFERIDO complementario) | `bA8NOWbfI-o` 19:31, 37:33 |
+| Manipulación 5m vs 15m | 15m+ para PD array; 5m+ para zona de manipulación | **"de 5 o 15 minutos para arriba, preferiblemente 15… de 5 minutos a 4 horas" para la manipulación** | Precisado; queda abierta la distinción estructural | `bA8NOWbfI-o` 09:39 |
+| Judas Swing | PO3 de 9:30 resumido; IFVG de la temporalidad más alta con discreción | **Definición completa; excepción EXPLÍCITA acotada al Judas: basta 30s/1m por la fuerza del open. Sin inversión, no entrada** | Precisado | `HVfXYhjkIzw` 01:03, 05:13–06:15, 23:56–24:28 |
+| Judas vs DOL | Alineado con buy/side liquidity y HTF | **No siempre: puede ser válido hacia el rebalanceo si el IFVG confirma** | Matizado | `HVfXYhjkIzw` 06:46–08:51 |
+| Continuaciones | "Nunca voy a pillar una continuación de 3 minutos" (`1C4dgloDQrY` 34:27); modelo cubierto por open de 10:00 | **Reintroducidas como segunda parte de la estrategia; inversores de 2m/3m como gatillo en ejemplos. INFERIDO que la prohibición se refiere a la continuación, no al inversor** | Tensión no reconciliada | `nn0byvt-TEU` 00:02, 20:59, 33:20 |
+| Inversión en continuación | Esperar al IFVG de la temporalidad más alta de la manipulation leg | **Se reafirma: no entrar con el inversor de 1m si aún no se ha dado el de la temporalidad más alta de la leg, a diferencia del Judas** | Reforzado, con excepción Judas acotada | `nn0byvt-TEU` 22:38–23:42 |
+| Stop | En la mecha de la manipulación; BE en FVG 5m+ o zona de conflicto | **Filtro nuevo: nunca con un FVG de 15m/5m abierto dentro del stop; esperar a que se cree un bajo dentro de un FVG mayor** | Añadido (no cierra el punto exacto) | `nn0byvt-TEU` 02:36–05:13 |
+| RR y acierto | RR mínimo 1:1; ~70–73% | **"Vamos a RR cortos… mínimo tiempo posible"; continuaciones de mayor acierto pero "aparecen menos"; sin cifra nueva** | Contextual; cifra NO CONFIRMADA | `nn0byvt-TEU` 01:05, 00:33–05:13 |
+| Modelo de continuación en Londres | Solo NY AM para el alumno (`CepE5r6rU00`) | **El modelo "sirve incluso para la sesión de Londres"; no dice que el alumno deba operarla** | Idoneidad del modelo, sin cambiar la regla de sesión | `nn0byvt-TEU` 04:42 |
+
+
+---
+
+## 12. Diciembre 1 — bootcamp Día 33: Mech/MC Model (incorporado 2026-12-01)
+
+No corrige las clases 30–32; **añade un tercer sistema de entrada con nombre propio y reglas de filtrado** [`4UNnRvOSE30`, 00:34, EXPLÍCITO].
+
+| Tema | Versión anterior | Versión nueva / precisión bootcamp | Estado | Evidencia |
+|---|---|---|---|---|
+| Sistemas de entrada | Judas Swing y continuaciones (Días 31–32) | **Tercer sistema: Mech/MC Model; TP en un FVG sin tocar** | Adición | `4UNnRvOSE30` 00:34 |
+| Objetivo del trade | RR cortos y TP en zonas de conflicto (Día 32) | **Targetear la condición: el FVG sin filear; 1:1 y después BE si no llega el TP** | Precisado | `4UNnRvOSE30` 02:38, 11:27–11:58 |
+| Dirección del trade | PO3/AMD y key level | **External liquidity (key level) → internal liquidity (FVGs dentro del rango)** | Adición | `4UNnRvOSE30` 04:44–05:46 |
+| Primer inverso tras impulso | Sin regla específica en el bootcamp | **No tomar el primer IFVG tras subida/caída agresiva sin retrocesos; esperar estructura y manipulación** | Adición | `4UNnRvOSE30` 07:18–08:19, 16:42–17:50 |
+| Alineación temporal | Key opens 9:30–10:30 (Día 30) | **No entrar en 9:43/9:58/10:13; la vela de 15m debe abrir en dirección del trade** | Precisado | `4UNnRvOSE30` 06:46–07:18 |
+| Gestión al crear un FVG nuevo | Proteger stop al tocar condición (Día 32) | **Si se crea un FVG de 15m durante el trade, mover el objetivo al de 15m y olvidarse al tocarlo** | Ampliado | `4UNnRvOSE30` 15:40–16:11, 18:52 |
+
+Se conservan todas las versiones anteriores; esta tabla solo añade. El nombre exacto del sistema queda **NO CONFIRMADO** por variantes en la transcripción automática (título "Mech Model", voz "MC Models"/"MAC model") [`4UNnRvOSE30` 00:02, 00:34].
+
+---
+
+## 13. Diciembre 2–4 — bootcamp Días 34–36 (incorporado 2026-12-04)
+
+Ninguna clase corrige una regla anterior. El Día 34 **cierra el sistema de reversión de las 10** que el Día 33 dejó anunciado; el Día 35 **aplica y precisa** filtros ya existentes; el Día 36 **ordena el proceso de inicio** del alumno. Se conservan todas las versiones previas.
+
+| Tema | Versión anterior | Versión nueva / precisión bootcamp | Estado | Evidencia |
+|---|---|---|---|---|
+| Reversión de las 10 | Anunciada como vídeo pendiente (`4UNnRvOSE30` 00:02) | **Definida: cambio completo de tendencia, normalmente a las 10:00, con liquidez a favor; no es mecánica y muchas veces es continuación** | Adición | `QXdfdN2QMbI` 01:04–04:42 |
+| Stop y objetivo | Stop en la mecha; TP en zonas de conflicto / LRL | **Marco AR/BR: stop en alta resistencia (altos protegidos), TP en baja resistencia (LRL)** | Precisado | `QXdfdN2QMbI` 03:09–03:39 |
+| Alto protegido | Nombrado en el Día 30 con razón operativa; criterios no detallados | **Criterios: key level tocado, open high/low close en la vela de las 10, alto creado dentro de key level con baja resistencia al otro lado** | Ampliado | `QXdfdN2QMbI` 03:39–04:09 |
+| Reversión vs continuación en las 10 | "No siempre las 10 dan reversión" (Día 33) | **Se confirma: la decisión exige narrativa, HTF, liquidez y SMT; con velas fuertes y liquidez pendiente se descartan los cortos** | Reforzado | `QXdfdN2QMbI` 04:09–05:44, 18:27–18:57 |
+| True manipulation | Definición general: NQ y ES en un punto donde tiene sentido distribuir (`OdljBowQurk` 04:40) | **Chequeo operativo: el S&P 500 debe haber quitado el bajo y estar dentro de un gap (5m/15m); si no, no hay true manipulation y se evita el trade** | Precisado | `edF6Tay8FrY` 24:10–26:36 |
+| Gap dentro del stop | "Nunca un FVG en el SL" (Día 32) | **Caso concreto: no entrar si el stop contiene un gap de 15m sin fidelar dentro de un gap de 30m; esperar a que barran a los que entraron** | Reforzado con ejemplo | `edF6Tay8FrY` 27:37–28:09 |
+| Manipulación de las 10 | Debe haber open high/low close y sweep | **Si las 10 abren directamente sin manipular el bajo (bajos iguales), el bajo no está protegido y la distribución es mala** | Precisado | `edF6Tay8FrY` 12:37–13:07 |
+| Gatillo de entrada | Inversión de la temporalidad más alta de la manipulation leg (Día 32) | **Ejemplo con inversión de 3m como temporalidad más alta de la leg** | Reforzado | `edF6Tay8FrY` 13:38–14:09 |
+| Continuación vs Judas | Dos sistemas diferenciados (Días 31–32) | **"Es lo mismo una continuación que un Judas Swing, si justo el Judas Swing es una continuación del Market Open"** | Matizado (no fusionado) | `edF6Tay8FrY` 10:55–11:26 |
+| Gestión con RR alto | BE al tocar objetivo; asegurar 1:1 | **Parciales progresivos (+500 $, +1.000 $) cuando el TP es muy ambicioso; ejemplo 1:1,5** | Ampliado | `edF6Tay8FrY` 14:40–15:43 |
+| Métricas de backtesting | Sin umbrales cerrados (Día 29 los anuncia) | **RR 1:1–1:1,5; acierto >65 % (70 % mejor); mínimo 1 año de datos** | Nuevo para el alumno | `6SluhjnRTw8` 10:37–11:38 |
+| Plan de inicio | Secuencia cualitativa (dinero falso → backtesting → journal → fondeo) | **Parámetros: demo 50k, 1 trade/día NY, 500 $ de riesgo, objetivo 53k; 20 challenges antes de comprar evaluación** | Nuevo para el alumno | `6SluhjnRTw8` 03:53–07:04, 12:09–12:40 |
+| Psicología de la evaluación | Aceptar pérdidas estadísticas (Día 24) | **"El 70 % intenta recuperar la pérdida y pierde la cuenta el segundo día"; disciplina a 300 $ del objetivo** | Adición (estimación personal) | `edF6Tay8FrY` 32:49, 33:20–33:50 |
+
+**Tensiones conservadas.** (1) El Día 34 dice que las reversiones "normalmente" se dan a las 10, pero muestra una reversión válida a las 14:00 en un día sin key level en las 10 [16:23–16:54]; no se convierte en regla absoluta. (2) El Día 35 dice que continuación y Judas son "lo mismo" en lógica, pero los sigue tratando como sistemas separados; se conserva la distinción de los Días 31–32. (3) El 70 % de acierto mostrado en el backtesting es una muestra de 9 trades y el propio Xavi la califica de insignificante; no se usa como métrica de la metodología.
+
+---
+
+## 14. Diciembre 5 — bootcamp Día 37: "1%" (incorporado 2026-12-05)
+
+El Día 37 (`eoUPglbL4Ss`, 2026-12-05, 11:47) es un episodio de psicología; **no corrige ninguna regla técnica ni cambia la metodología de entrada**. Se conservan todas las versiones anteriores.
+
+| Tema | Versión anterior | Versión nueva / precisión | Estado | Evidencia |
+|---|---|---|---|---|
+| Ciclo psicológico | Prisa/bucle (Día 7); miedo (Día 9); gambling (Día 12); ego (Día 20) | **Ciclo motivación–estancamiento explícito; la salida es journal y aprendizaje de errores, no esperar** | Adición | `eoUPglbL4Ss` 02:36–03:38 |
+| Valor del tiempo | "El tiempo no forma traders" (Día 7) | **Los años en trading no son un mérito; 10 años sin ganar revelan falta de aprendizaje, reglas o tratamiento como trabajo** | Reforzado | `eoUPglbL4Ss` 03:07–04:08 |
+| Prisa | Objetivo de proceso y 60 días (Día 7) | **Eliminar la prisa para acelerar; plazo mínimo orientativo de 1–2 años** | Precisado | `eoUPglbL4Ss` 04:08–05:09 |
+| Prueba de validez | Backtesting y diario (Días 9, 12, 22) | **El backtesting es la única prueba personal; ignorar opiniones y exposes** | Reforzado | `eoUPglbL4Ss` 05:09–07:44 |
+| Dificultad del trading | Psicología primero (Día 1) | **Leer el mercado no es lo difícil; psicología, no gamblear y gestión del dinero sí** | Reforzado | `eoUPglbL4Ss` 07:44–08:15 |
+| Marco mental | Sin formulación | **El 1 %: muy poca gente gana en todo; decidir ser de esa minoría** | Adición (retórica) | `eoUPglbL4Ss` 08:46–10:27 |
+
+**Tensiones / límites.** El "1 %" es una estimación retórica, no un dato; el plazo de 1–2 años es orientativo, no un protocolo. No hay contradicción con el Día 7: la prisa sigue siendo válida como energía, pero no como plazo de resultado. La clase anuncia gestión de riesgo y cuentas de fondeo para los siguientes vídeos [00:32–01:03].
+
+---
+
+## 15. Diciembre 6–7 — bootcamp Días 38–39 (incorporado 2026-12-07)
+
+Los Días 38 y 39 desarrollan la parte de cuentas de fondeo y gestión de riesgo que el Día 37 había anunciado. **No corrigen ninguna regla de entrada ni de análisis**; concretan el marco de cuenta, el payout, el tamaño de la primera cuenta y el cálculo de contratos. Se conservan todas las versiones anteriores.
+
+| Tema | Versión anterior | Versión nueva / precisión | Estado | Evidencia |
+|---|---|---|---|---|
+| Reglas de la cuenta de fondeo | Concepto genérico "cuentas de fondeo" (`3aG0N7aHu4s`); riesgo por fases (`ndABd2MECBA`) | **Reglas concretas de la 50k: target 53k, MLL 2k, DLL 1.2k, consistencia 40–50 %, EOD trailing que se detiene en 50k** | Adición | `FGQl_qAAn_8` 06:13–12:30 |
+| Payout de la 50k | "Máximo payout $2.000 con cinco días de $150" (regla 80, `ndABd2MECBA`) | **Se precisa el mecanismo: 5 días de 150 $ no consecutivos, mínimo 500 $, 50 % del beneficio, split 90/10, máximo 2.000 $ y necesidad de llegar a 54.000 $** | Precisado | `FGQl_qAAn_8` 14:34–17:44 |
+| Payout de la 25k | No documentado | **5 días de 100 $ o más para la cuenta de 25k; los 150 $ son de la 50k** | Adición | `cuGGWUk_kZI` 09:03 |
+| Programa live | No documentado | **Tras 5 retiros o retiros altos, la firma mueve al trader a un programa live con dinero real (~0,5 % de traders)** | Adición | `FGQl_qAAn_8` 18:47–20:50 |
+| Elección de firma y cuenta | Primera evaluación "probablemente" de 25k (`6SluhjnRTw8` 13:42); Lucid mencionado | **Lucid Trading (código RUYRA), 25k Flex ~48 € con 600 $ de loss limit y 40 % de consistencia; Topstep 50k como alternativa** | Precisado | `FGQl_qAAn_8` 21:21–33:47 |
+| Primera cuenta fondeada | 1 % principiante en 50k = 500 $ (`ndABd2MECBA`); demo 50k del Día 36 | **25k Flex: 250–300 $ (~1 %), un trade/día, una sesión/día, un stop loss/día, solo A+; mismo riesgo tras pasar** | Adición / precisión | `cuGGWUk_kZI` 05:14–09:03 |
+| Riesgo proporcional | Conversión aritmética 1 % = 250 $ en 25k (INFERIDA) | **Explícito: si en 25k se arriesgan 250, en 50k se arriesgan 500** | Confirmado | `cuGGWUk_kZI` 12:09 |
+| Preparación para la primera evaluación | 20 challenges en modo prop firm (`6SluhjnRTw8`) | **20 exámenes de 25k con 1 trade/día en NY; 11/20 en ~3 semanas es buen pass rate; 4/20 no; 12–15/20 muy bueno** | Precisado | `cuGGWUk_kZI` 09:34–11:07 |
+| Cálculo de contratos | No documentado | **1 NQ = 10 MNQ; usar MNQ para precisión; ajustar contratos hasta 250–300 $ de riesgo; NQ no admite decimales** | Adición | `cuGGWUk_kZI` 12:40–16:21 |
+| Colocación de SL/TP en fondeada | No documentado | **En la plataforma mostrada no se arrastran SL/TP; se usan sell stop/sell limit; el BE sí se mueve arrastrando y confirmando** | Adición | `cuGGWUk_kZI` 18:57–20:00 |
+| Escalado | Dos payouts antes de subir de fase (regla 62) | **Con esta gestión, sacar 2–3 o incluso 4 payouts antes de ir más agresivo** | Precisado | `cuGGWUk_kZI` 20:31 |
+| Psicología de la comparación | Prisa (Día 7), ego (Día 20), no compararse (Día 37) | **No compararse con el Xavi de Instagram: tiene más experiencia, más payouts y más dinero; el alumno está en otra fase** | Reforzado | `cuGGWUk_kZI` 02:38–03:09 |
+
+**Tensiones / límites.** (1) La transcripción automática confunde el nombre de la firma: dice "Lusit", "Lucie", "Funded Next" y "UProfit"; la descripción del vídeo y el código apuntan a **Lucid Trading**, pero la relación exacta con "FundedNext" queda NO CONFIRMADA. (2) El Día 39 dice que un trader bueno pasa las cuentas "en 2-3 días" y, en la misma frase, que "no las pasa en menos de una semana"; la ASR deja la frase contradictoria y no se usa como regla. (3) El target de 1.250 $ y la pérdida máxima de 1.000 $ de la 25k se leen de una captura; son OBSERVADOS, no una regla universal. (4) El "50 % del balance" del Día 38 se corrige a "50 % del beneficio" en la misma clase; se conserva la corrección, no el lapsus.
+
+---
+
+## 16. Diciembre 8 — bootcamp Día 40: "El FINAL" (incorporado 2026-12-08)
+
+El Día 40 (`wCDnch6E1z8`, 2026-12-08, 6:11) cierra el bootcamp y **no cambia ningún concepto ni ninguna regla**. No hay tabla de cambios porque no hay cambios metodológicos: el vídeo es un balance final. Se registran solo los hechos de corpus que afectan a la interpretación de la serie.
+
+| Tema | Estado | Evidencia |
+|---|---|---|
+| Cierre del bootcamp | El bootcamp termina en el Día 40; Xavi afirma que no se ha guardado ningún concepto | `wCDnch6E1z8` 00:02–00:34, 00:34–01:05 (EXPLÍCITO) |
+| Contenido futuro | Backtesting, días mínimos, escalado y Londres irán en vídeos separados del canal, no en clases del bootcamp | `wCDnch6E1z8` 02:06–02:36 (EXPLÍCITO) |
+| Recomendación de práctica | Ver trade recaps y backtesting, practicar en demo; los vídeos de psicología para las malas rachas | `wCDnch6E1z8` 03:06–03:38, 04:39–05:09 (EXPLÍCITO) |
+
+**Tensiones / límites.** El vídeo no aporta definiciones operativas y no se usa como fuente de metodología. La frase "no hay ningún concepto que me haya guardado" es una afirmación del autor sobre su intención, no una prueba de que todas las preguntas abiertas estén resueltas: las que dependen de detalle técnico (stop exacto, RDR, doble SMT, secuencia de Londres, etc.) siguen abiertas en el corpus documentado. Ver `11_PREGUNTAS_ABIERTAS.md` §13.
+
+---
+
+## 17. Noviembre 11–24 y diciembre 11–17 — vídeos sueltos del canal (incorporado 2026-12-19)
+
+El bootcamp terminó en el Día 40. Se analizan los nueve vídeos sueltos del canal que estaban sin transcribir: seis de noviembre (durante la serie del bootcamp) y tres de diciembre (los primeros publicados tras el cierre). Son **fuentes secundarias**; ninguna de estas entradas es una clase del bootcamp.
+
+| Fecha | Video | Aporte | Tipo |
+|---|---|---|---|
+| 2026-11-11 | `0eNJIAZ8Alk` | En ATH busca compras al fallo; break-even en zona de conflicto y el trade vuela sin él; emociones sin reacción | OBSERVADO |
+| 2026-11-18 | `O-bX4mfGQwo` | IFVG de 30s débil (mecha > cuerpo, sin esperar cierre del FVG de 1m); día sin dirección clara | EXPLÍCITO / OBSERVADO |
+| 2026-11-19 | `zRq1paZfyfo` | Londres en TP con equilibrium + gap de 5m esponsorizado por gap de 1H; NY en stop y error reconocido | OBSERVADO |
+| 2026-11-19 | `t59Q6xmocJA` | Programa Lucid Live: MLL 2.000 $/cuenta, sin DLL ni consistencia, payouts diarios, bonus recurrente, cooldown, colchón de 2.100 $ | EXPLÍCITO |
+| 2026-11-20 | `eHoSWGJ8q8I` | Opex: evita la sesión de NY; trade de las 8:30 en Londres; no espera el primer invers | EXPLÍCITO / OBSERVADO |
+| 2026-11-24 | `lhQcPFVQdNs` | Cierra al momento un trade que rompía sus reglas aunque luego fue al TP | EXPLÍCITO |
+| 2026-12-11 | `dqls2omtc40` | Backtesting: fecha aleatoria, A+ por día, stop protegido sin BE, ~73 % WR y RR 1,3 (ejemplo) | EXPLÍCITO / OBSERVADO |
+| 2026-12-14 | `xFNEtlDUpqo` | Dos trades de Londres: reversión y continuación; "no es un sistema de entrada como tal" | OBSERVADO / EXPLÍCITO |
+| 2026-12-17 | `fSQbP8vxoKk` | Una cuenta y una empresa al empezar; escalar 1→2→…→5 en la misma empresa; tres prioridades; reto de 30 días; dudar en negativo | EXPLÍCITO |
+
+### 17.1. Conceptos nuevos (3)
+
+- **Opex (vencimiento de opciones)** — CONTEXTUAL, EXPLÍCITO. Día de vencimiento de opciones que evita operar por volatilidad y movimientos raros [`eHoSWGJ8q8I` 00:02–01:35].
+- **Lucid Live (programa live de Lucid Trading)** — CONTEXTUAL, EXPLÍCITO. Reglas del programa live de Lucid según el autor: MLL 2.000 $/cuenta, sin DLL ni consistencia, payouts diarios, bonus recurrente, cooldown y colchón [`t59Q6xmocJA` 04:40–09:51].
+- **Reto de 30 días sin romper una regla** — CONTEXTUAL, EXPLÍCITO. 30 días sin romper ninguna regla, buscando la sensación de haber operado bien [`fSQbP8vxoKk` 00:32, 12:24–12:54].
+
+### 17.2. Reglas nuevas (12)
+
+1. Empezar con una sola cuenta y una sola empresa [`fSQbP8vxoKk` 04:08–04:39, 08:16–08:47].
+2. Escalar las cuentas dentro de la misma empresa (1 → 2 → … → 5) [`fSQbP8vxoKk` 04:39].
+3. No empezar copiando cuentas ajenas [`fSQbP8vxoKk` 04:39–05:12].
+4. Reto de 30 días sin romper una regla [`fSQbP8vxoKk` 00:32, 12:24–12:54].
+5. Seguir el plan, revisar el journal y eliminar el ruido [`fSQbP8vxoKk` 05:12–05:43].
+6. Si dudas en negativo, dejar que el trade haga lo suyo y anotarlo [`fSQbP8vxoKk` 12:54–13:25].
+7. Si te das cuenta de que un trade rompe tus reglas, ciérralo al momento [`lhQcPFVQdNs` 00:02–00:33].
+8. Un IFVG con mecha más grande que el cuerpo es una señal débil [`O-bX4mfGQwo` 07:46–08:16].
+9. Evitar operar en día de Opex [`eHoSWGJ8q8I` 00:02–01:35].
+10. A+ se decide por día, no por setup [`dqls2omtc40` 19:59–20:42].
+11. Si el stop está protegido y hay LRL a favor, no hace falta ir a break-even [`dqls2omtc40` 30:38, 35:04].
+12. Lucid Live: mantener el balance por encima de 2.100 $ tras retirar para conservar el MLL de 2.000 $ [`t59Q6xmocJA` 06:15–07:19].
+
+### 17.3. Cambios sobre conceptos y reglas existentes
+
+| Tema | Estado anterior | Estado nuevo | Tipo | Fuente |
+|---|---|---|---|---|
+| Programa live | Mueven al trader que retira mucho (~0,5 %); opera con dinero real | Detalle del programa Lucid Live (MLL 2.000 $/cuenta, sin DLL ni consistencia, payouts diarios, bonus recurrente, cooldown 15 días, colchón 2.100 $) | Precisado | `t59Q6xmocJA` 04:40–09:51 |
+| No replicar cuentas en exceso | Sin número ni secuencia | Empezar con 1 cuenta y 1 empresa; escalar 1→2→…→5 en la misma empresa; no copiar cuentas al empezar | Precisado | `fSQbP8vxoKk` 04:08–05:12 |
+| Ruido externo | Causa de desenfoque (Día 37) | Tres prioridades: plan, journal y cero ruido; reto de 30 días | Precisado | `fSQbP8vxoKk` 05:12–05:43 |
+| No cerrar antes del target | No cerrar por miedo a perder la ganancia | Si dudas en negativo, dejar que el trade haga lo suyo (hasta SL) y anotarlo | Precisado | `fSQbP8vxoKk` 12:54–13:25 |
+| A Plus Setup | Composición de key level, PO3, true manipulation y SMT (Día 39) | A+ se decide por día según el DOL claro, no por setup | Precisado | `dqls2omtc40` 19:59–20:42 |
+| Al tocar el objetivo, proteger en BE | Proteger en break-even y dejar correr | Si el stop está protegido y hay LRL a favor, puede no moverse a BE | Precisado | `dqls2omtc40` 30:38, 35:04 |
+| Validar con backtesting propio | Frente a redes y exposes | Añade fecha aleatoria para evitar sesgo de selección y crítica a quien testea antes de grabar | Precisado | `dqls2omtc40` 00:02–00:33 |
+| Sesión de Londres | Lógica general; falta secuencia horaria | Dos ejemplos en vivo (reversión y continuación) y un trade a las 8:30; sigue sin ser la sesión del alumno | Ampliado | `xFNEtlDUpqo` 01:06–08:54; `eHoSWGJ8q8I` 03:38–05:42 |
+| IFVG | 30s–5m, 3–4 velas | Criterio de calidad: mecha > cuerpo = señal débil; esperar cierre del FVG de 1m | Ampliado | `O-bX4mfGQwo` 07:46–08:16 |
+
+### 17.4. Tensiones / límites
+
+- **Backtesting:** "mínimo... 2 años" (`fSQbP8vxoKk` 01:33) frente a "mínimo un año" (Día 36, `6SluhjnRTw8` 10:37–11:38). No reconciliado.
+- **True manipulation por intuición:** "cuando lo tengo clarísimo, no necesito true manipulation" (`dqls2omtc40` 31:09–31:41). Se registra sin convertirlo en regla.
+- **Primer invers:** en el trade de las 8:30 de Londres "no me espero al primer invers" (`eHoSWGJ8q8I` 05:42). Excepción observada, no generalizada.
+- **Break-even:** un ejemplo sube el stop a +300 $ defendiendo un FVG de 2m (`zRq1paZfyfo` 12:17), menor que el umbral de 3m+ del Día 26; y en backtesting no mueve a BE si el stop está protegido (`dqls2omtc40` 30:38, 35:04).
+- **Programa live:** la teoría de que las firmas mueven a live por el balance agregado y no por cinco retiros es del autor (`t59Q6xmocJA` 02:35–03:37) y no está confirmada.
+- Los recaps son operativa real del autor; las cifras (P&L, win rate, 10.000 $/mes con 5 cuentas) son afirmaciones suyas no auditadas.

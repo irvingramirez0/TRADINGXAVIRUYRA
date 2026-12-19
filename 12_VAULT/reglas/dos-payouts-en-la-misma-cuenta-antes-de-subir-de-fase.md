@@ -11,6 +11,7 @@ version: 1
 ---
 
 > **Confianza:** explícito · **Estado:** vigente · **Versión:** 1
+- **Clase del bootcamp:** [[../bootcamp/dia-39|Día 39 — Gestión de riesgo]]
 
 ## Descripción
 
@@ -52,7 +53,12 @@ Alternativa $2.000/$1.000.
 
 Documento 07.
 
+### Conceptos relacionados
+
+- [[reglas-de-la-cuenta-de-fondeo-mll-dll-consistencia-eod-trailing|Reglas de la cuenta de fondeo (MLL, DLL, consistencia, EOD trailing)]]
+
 ## Evidencia
 
 - «Paráfrasis: hacer al menos dos payouts en la misma cuenta antes de pasar a intermedio.» — `ndABd2MECBA` @ 03:37 (explícito)
+- «yo recomiendo sacar dos o tres payouts o incluso cuatro payouts» — `cuGGWUk_kZI` @ 20:31 (explícito)
 

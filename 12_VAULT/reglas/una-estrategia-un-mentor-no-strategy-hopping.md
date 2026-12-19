@@ -55,6 +55,7 @@ Documento 08.
 
 ## Evidencia
 
+- «el famoso strategy hopping, que significa cuando no paras de cambiar de estrategia» — `fSQbP8vxoKk` @ 01:04 (explícito)
 - «Paráfrasis: el strategy hopping le costó nueve meses.» — `mBHtx-BfWWg` @ 02:41 (explícito)
 - «Os recomiendo que cojáis una estrategia» — `I2Vku289jKQ` @ 27:27 (explícito)
 

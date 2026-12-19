@@ -60,5 +60,6 @@ Documento 07.
 ## Evidencia
 
 - «Paráfrasis: break-even solo en un high/low dentro de un FVG/gap de 3m+.» — `5aBdJLMDGJc` @ 06:53 (explícito)
+- «me está defendiendo un FVG de 2 minutos que justo se creaba» — `zRq1paZfyfo` @ 12:18 (observado)
 - «Quitamos el internal high que está dentro de un fair value gap de 15 y de 5 minutos; es un buen motivo para ir break even.» — `mCMpxc0NaN4` @ 19:42 (explícito)
 

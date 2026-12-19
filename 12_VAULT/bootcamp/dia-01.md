@@ -13,7 +13,7 @@ duracion: "20:51"
 
 
 
-> **Clase 1 de 29** · Duración 20:51 · **Vídeo:** `t9rcx-dDGvA`
+> **Clase 1 de 40** · Duración 20:51 · **Vídeo:** `t9rcx-dDGvA`
 
 > [!note] Apunte del curriculum (cuando se catalogó)
 > Primera clase.

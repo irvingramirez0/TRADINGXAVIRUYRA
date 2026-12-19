@@ -55,5 +55,6 @@ Día 20 [09:25–09:56].
 
 ## Evidencia
 
+- «Claramente nuestro análisis ha sido incorrecto, claramente nuestra zona de reacción ha sido incorrecta. A veces pasa, no hace falta esconderse, se puede decir.» — `zRq1paZfyfo` @ 05:43 (explícito)
 - «Cuando la líes... intenta simplemente decir: vale, la he cagado... ¿Qué tengo que hacer la próxima vez que esté en esta situación? No liarla... Y apagas el ordenador y mañana más.» — `ygJya0srm8g` @ 09:25 (explícito)
 

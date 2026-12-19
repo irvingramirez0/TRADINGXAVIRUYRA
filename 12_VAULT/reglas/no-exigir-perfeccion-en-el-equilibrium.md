@@ -59,6 +59,14 @@ Bootcamp Día 29 [17:18–18:20]. Matiz explícito de Xavi, no inferencia propia
 - [[equilibrium-premium-descuento|Equilibrium (premium/descuento)]]
 - [[trading-journal-diario-de-trading|Trading Journal (diario de trading)]]
 
+## Reemplaza a
+
+- [[si-el-precio-no-toca-equilibrium-no-se-opera|Si el precio no toca equilibrium, no se opera]]
+
+## Reemplazada por
+
+- [[si-el-precio-no-toca-equilibrium-no-se-opera|Si el precio no toca equilibrium, no se opera]]
+
 ## Evidencia
 
 - «En este caso es una pena porque no tocamos ese equilibrium y eso significa que sea un mal trade. No necesariamente.» — `nxlZJ6abOYA` @ 17:18 (explícito)

@@ -34,7 +34,9 @@ Mover BE a un low/high irrelevante; no moverlo en una zona de conflicto; usarlo 
 ## Evidencia
 
 - «Paráfrasis: break-even instantáneo porque la zona era segura; el trade no debía volver al stop.» — `8gs6HOHXMsc` @ 04:10 (observado)
+- «aquí en un momento hemos tocado una zona de conflicto, por eso yo he o ido a break even» — `0eNJIAZ8Alk` @ 05:07 (observado)
 - «Paráfrasis: break-even solo en un high/low dentro de un FVG/gap de 3m o más.» — `5aBdJLMDGJc` @ 06:53 (explícito)
+- «Aquí el SP quita internal low, así que yo me voy break even. ¿Por qué? Porque el internal low del SP es justo un internal low de dentro de un gap de 15 minutos.» — `dqls2omtc40` @ 12:48 (observado)
 - «Las zonas de conflicto son fair value gaps de 5 minutos, de 15 minutos, de una hora y de 4 horas.» — `1C4dgloDQrY` @ 24:08 (explícito)
 
 ## Fragmentos visuales

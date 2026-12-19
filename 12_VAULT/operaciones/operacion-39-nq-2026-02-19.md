@@ -59,6 +59,7 @@ El P&L exacto por cuenta no se verbaliza; el día de 150 $ sí.
 
 - [[fair-value-gap-fvg|Fair Value Gap (FVG)]]
 - [[inverse-fair-value-gap-ifvg|Inverse Fair Value Gap (IFVG)]]
+- [[reglas-de-la-cuenta-de-fondeo-mll-dll-consistencia-eod-trailing|Reglas de la cuenta de fondeo (MLL, DLL, consistencia, EOD trailing)]]
 
 ### Reglas relacionadas (detección automática)
 

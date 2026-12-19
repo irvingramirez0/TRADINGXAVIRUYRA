@@ -22,3 +22,5 @@ id: 4
 **Cómo resolverlo:** seguir extrayendo frames de operaciones y comparar la distancia al swing, al FVG y al sweep. No hay fórmula única.
 
 **Estado:** PARCIALMENTE RESUELTO. EXPLÍCITO el punto de partida para principiantes (mecha de la manipulación); sigue sin confirmarse la regla para acortar el stop con experiencia ni una fórmula general.
+
+**Actualización 2026-12-07:** el Día 39 no fija el punto exacto del stop, pero sí el **riesgo en dólares** (250–300 $ en una cuenta de 25k, ~1 %) y el procedimiento para ajustar los contratos al stop [`cuGGWUk_kZI` 06:27, 16:52–18:27, EXPLÍCITO]. La pregunta del punto exacto sigue abierta; la del tamaño de posición queda resuelta para la primera cuenta. Ver §12.

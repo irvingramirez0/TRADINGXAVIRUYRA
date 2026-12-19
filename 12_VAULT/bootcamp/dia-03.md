@@ -13,7 +13,7 @@ duracion: "13:53"
 
 
 
-> **Clase 3 de 29** · Duración 13:53 · **Vídeo:** `NDVbDdE5TW0`
+> **Clase 3 de 40** · Duración 13:53 · **Vídeo:** `NDVbDdE5TW0`
 
 > [!note] Apunte del curriculum (cuando se catalogó)
 > 

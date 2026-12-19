@@ -13,7 +13,7 @@ id: 59
 ---
 
 > **Confianza:** explícito · **Estado:** vigente · **Categoría:** SUPPORTING
-- **Clase del bootcamp:** [[../bootcamp/dia-11|Día 11 — Liquidez pt2]]
+- **Clases del bootcamp:** [[../bootcamp/dia-11|Día 11]] · [[../bootcamp/dia-34|Día 34]]
 
 ## Definición
 
@@ -34,12 +34,14 @@ Shortear una subida vertical sin LRL; confundir LRL con cualquier zona.
 
 ## Evidencia
 
+- «baja resistencia es... low resistance liquidity... mucha liquidez alineada entre ellas, que no se hayan quitado muchos altos» — `QXdfdN2QMbI` @ 03:13 (explícito)
+- «una caída dejando un montón de low resistance liquidity» — `eHoSWGJ8q8I` @ 03:39 (observado)
 - «Paráfrasis: muchos highs juntos; LRL; la bajada lenta crea low resistance liquidity.» — `8gs6HOHXMsc` @ 03:40 (observado)
+- «uno versus seis, hemos limpiado los seis» — `xFNEtlDUpqo` @ 08:55 (observado)
 - «Paráfrasis: la LRL es una excepción que puede cambiar el DOL.» — `Urrb1b2kBso` @ 09:24 (explícito)
 - «¿Qué es low resistance liquidity? Muchos highs que están juntos o lows que no se han llegado a quitar nunca entre ellos.» — `PzkT4SC47Jo` @ 12:28 (explícito)
 - «Tenemos muchísima liquidez hacia abajo y en caso de querer subir, tenemos que sí o sí tocar este objetivo.» — `PzkT4SC47Jo` @ 12:58 (explícito)
 - «La joya de la corona, para mí es el que uso más... es para mí el mejor.» — `OtYATAfCfRA` @ 14:31 (explícito)
-- «Normalmente en bajas temporalidades de uno a cinco minutos... puede haber low resistance liquidity en una hora... tiene más importancia.» — `OtYATAfCfRA` @ 15:36 (explícito)
 
 ## Fragmentos visuales
 

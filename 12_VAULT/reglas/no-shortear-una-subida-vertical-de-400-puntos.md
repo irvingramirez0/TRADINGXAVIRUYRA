@@ -59,5 +59,7 @@ Documento 04 y 05.
 
 ## Evidencia
 
+- «al final estamos en máximos históricos y como sabéis allí hay que buscar compras al fallo» — `0eNJIAZ8Alk` @ 01:48 (observado)
+- «como está lo máximo que ha estado en su vida, no tiene techo, es decir, va a subir hasta que nos demuestre lo contrario» — `0eNJIAZ8Alk` @ 03:33 (observado)
 - «Paráfrasis: no shortear después de una subida vertical de 400 puntos.» — `vz4rhIi5Joo` @ 23:06 (explícito)
 

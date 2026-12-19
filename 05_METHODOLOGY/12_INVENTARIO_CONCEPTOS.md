@@ -1,14 +1,14 @@
 # 12 — INVENTARIO DE CONCEPTOS
 
 **Estado:** vivo. Se actualiza cuando se añade o reclasifica un concepto.
-**Última actualización:** 2026-11-14
+**Última actualización:** 2026-12-08
 **Fuente:** tabla `concepts` de `07_KNOWLEDGE_BASE/xavi_ruyra.db`; definiciones ya documentadas en los documentos 01–09. Este documento no añade interpretación nueva: ordena y hace auditable lo que ya está registrado.
 
 ---
 
 ## 1. Para qué sirve
 
-Es el inventario completo y la clasificación de los 53 conceptos registrados. Responde a tres preguntas: qué es CORE, qué es apoyo y qué queda fuera. No resuelve la lista de los "cuatro conceptos" que Xavi menciona en el Día 5: esa lista sigue sin confirmar y no se deduce de este inventario.
+Es el inventario completo y la clasificación de los 75 conceptos registrados a 2026-12-07. Responde a tres preguntas: qué es CORE, qué es apoyo y qué queda fuera. No resuelve la lista de los "cuatro conceptos" que Xavi menciona en el Día 5: esa lista sigue sin confirmar y no se deduce de este inventario.
 
 **Criterio de clasificación:**
 
@@ -23,11 +23,13 @@ Es el inventario completo y la clasificación de los 53 conceptos registrados. R
 
 | Categoría | Conceptos |
 |---|---|
-| CORE | 16 |
-| SUPPORTING | 12 |
-| CONTEXTUAL | 14 |
+| CORE | 19 |
+| SUPPORTING | 24 |
+| CONTEXTUAL | 21 |
 | NOT USED | 11 |
-| **Total** | **53** |
+| **Total** | **75** |
+
+*Las tablas de §3 conservan el inventario base de 2026-11-21; las altas posteriores (Días 33–39) están en las secciones de actualización al final del documento.*
 
 ---
 
@@ -74,6 +76,10 @@ Refinan la decisión, pero no sustituyen a los CORE. Algunos son opcionales.
 | **Protected High / Low** | High/low que el precio no debería romper si la idea direccional es correcta; sirve de referencia para el stop y para la gestión. | `5aBdJLMDGJc` 6:22 | 1 | vigente / OBSERVADO |
 | **Pattern trades** | Trades que a simple vista cumplen la estrategia pero que, por el contexto (normalmente un desplazamiento agresivo previo), no son ideales y suelen acabar en stop. | `1C4dgloDQrY` 27:47 | 1 | vigente / EXPLICITO |
 | **PDH / PDL (previous day high/low)** | Alto y bajo de la última vela diaria cerrada; el precio tiende a visitarlos y reaccionar. Se marcan en gráfico diario. Es el tipo de liquidez que Xavi considera menos esencial ("skipeable"). | `OtYATAfCfRA` 1:36 | 1 | vigente / EXPLICITO |
+| **Condiciones (escenarios condicionales)** | Criterios observables, normalmente FVG de 5m/15m, que permiten decidir qué hacer según el precio los respete o invalide; conectan contexto HTF y ejecución IFVG LTF. | `E3uwP18EYWI` 1:03 | 2 | vigente / EXPLICITO |
+| **Sponsorship (gap patrocinado)** | Primer gap creado después de tocar un key level; el primer gap de cada temporalidad se evalúa por separado. Es una confluencia de bajo peso, no un requisito de entrada. | `E3uwP18EYWI` 18:44 | 3 | vigente / EXPLICITO; peso NO CONFIRMADO |
+| **Trading Journal (diario de trading)** | Registro de operaciones, emociones y evolución; incluye campos HTF/LTF, hora, checklist e imágenes y se revisa semanal y mensualmente. | `5Nn4woC6xrI` 1:37 | 4 | vigente / EXPLICITO |
+| **Narrativa (bias + DOL + condiciones)** | Integración del daily bias, el DOL y las condiciones con el tiempo para construir una historia operativa del día; no es una predicción rígida. | `MQyNBiw-QVo` 3:10 | 2 | vigente / EXPLICITO; plantilla NO CONFIRMADA |
 
 ### 3.3. CONTEXTUAL — contexto de aplicación
 
@@ -118,7 +124,9 @@ Lo que no forma parte de su metodología. Se registran para no atribuírselos.
 
 ## 4. Lectura del inventario
 
-- **16 CORE, 12 SUPPORTING, 14 CONTEXTUAL y 11 NOT USED.** El núcleo documentado es amplio; la simplificación a cuatro conceptos es una afirmación suya, no una consecuencia de este recuento.
+- **19 CORE, 24 SUPPORTING, 21 CONTEXTUAL y 11 NOT USED** a 2026-12-07. El núcleo documentado es amplio; la simplificación a cuatro conceptos es una afirmación suya, no una consecuencia de este recuento.
+- **Condiciones**, **Sponsorship**, **Trading Journal** y **Narrativa** se añaden como SUPPORTING. Sponsorship queda definido en lo básico, pero Xavi le da poco peso práctico y no lo convierte en requisito de entrada. La narrativa queda definida, pero sin plantilla cerrada.
+- **Daily Bias y DOL** mantienen su definición; el Día 21 (`MQyNBiw-QVo`) separa ambos términos y añade la narrativa como su integración. No es un concepto nuevo de dirección, sino el marco que los une.
 - **Rejection Block** es el único concepto marcado como `experimental`: él lo prueba en backtesting y dice que no lo operaría en fondeo. No se enseña como parte de la metodología.
 - **Protected High / Low** es el único SUPPORTING con certeza `OBSERVADO`: se infiere de cómo coloca el stop y el break-even, no de una definición explícita.
 - **Equilibrium** tiene ocho evidencias: la definición antigua y la configuración visual de la cuadrícula de Gann (`AacVWPPYK8Y` 01:38 y frame 0037, 03:06, históricas) y seis del Día 19 (`56ES-W1d0xw`): la herramienta Fibonacci [00:35], para qué sirve el equilibrium [01:06], la combinación con swings y FVG [01:37], la implicación en cortos [04:19], el 0.5 con premium arriba/descuento abajo [05:21] y compras en descuento/ventas en premium [06:22]. La configuración exacta de Fibonacci sigue NO CONFIRMADA.
@@ -139,3 +147,70 @@ Lo que no forma parte de su metodología. Se registran para no atribuírselos.
 5. `validate_kb.py` comprueba que ningún concepto quede sin evidencia.
 
 **Regla:** este inventario no cierra preguntas abiertas. La lista de los cuatro conceptos, la definición de RDR y la regla general del double SMT siguen en `11_PREGUNTAS_ABIERTAS.md`.
+
+
+---
+
+## Actualización 2026-12-01 — Día 33 (`4UNnRvOSE30`)
+
+- **Mech/MC Model** — CORE, EXPLÍCITO. Sistema de entrada: TP en un FVG sin tocar tras key level, de liquidez externa a interna [00:34, 04:44–05:46]. Nombre exacto NO CONFIRMADO por variantes de transcripción [00:02, 00:34].
+
+---
+
+## Actualización 2026-12-04 — Días 34–36 (`QXdfdN2QMbI`, `edF6Tay8FrY`, `6SluhjnRTw8`)
+
+- **Reversión de las 10** — CORE, EXPLÍCITO. Cambio completo de tendencia (bajista→alcista o alcista→bajista) que normalmente se da a las 10:00 con liquidez a favor; no es mecánica y muchas veces las 10 son continuación [`QXdfdN2QMbI` 01:04–04:42]. Sustituye la mención pendiente de `4UNnRvOSE30` 00:02.
+- **Alta resistencia / Baja resistencia (AR/BR)** — SUPPORTING, EXPLÍCITO. Marco de colocación: stop en alta resistencia (altos protegidos), TP en baja resistencia (LRL) [`QXdfdN2QMbI` 03:09–03:39]. La transcripción dice "AR y B"; se conserva la explicación de Xavi.
+- **Alto protegido — criterios ampliados** — SUPPORTING, EXPLÍCITO. Pasa de una razón operativa (Día 30) a tres criterios: key level tocado, open high/low close en la vela de las 10 y alto creado dentro de un key level con baja resistencia al otro lado [`QXdfdN2QMbI` 03:39–04:09]. No se reclasifica: sigue SUPPORTING.
+- **True manipulation — chequeo operativo** — CORE, EXPLÍCITO (precisión). El S&P 500 debe haber quitado el bajo y estar dentro de un gap de 5m/15m para distribuir; si no, el trade se descarta [`edF6Tay8FrY` 24:10–26:36]. No es un concepto nuevo: amplía el ya registrado desde `OdljBowQurk`.
+- **A Plus Setup** — SUPPORTING, EXPLÍCITO. Término que usa para "setups de alta calidad" [`edF6Tay8FrY` 21:02]; sin criterios definidos. Se registra como término, no como concepto operativo cerrado.
+- **Cuenta demo post-bootcamp (paper trading)** — CONTEXTUAL, EXPLÍCITO. Cuenta de 50.000 $, un trade al día en NY, 500 $ de riesgo y objetivo de 53.000 $ [`6SluhjnRTw8` 03:53–07:04]. Es una regla de proceso para el alumno, no una herramienta de señal.
+- **20 challenges** — CONTEXTUAL, EXPLÍCITO. Veinte sesiones en modo prop firm para medir cuántas evaluaciones pasaría antes de comprar una cuenta [`6SluhjnRTw8` 12:09–12:40].
+- **Journal de backtesting** — SUPPORTING, EXPLÍCITO. Versión concisa del journal: sin emociones, con análisis HTF y tipo de trade [`6SluhjnRTw8` 08:35–09:06]. Amplía el concepto ya registrado de Trading Journal; no lo sustituye.
+
+**Recuento.** Estas incorporaciones no rehacen las tablas históricas §3: se añaden al inventario vivo de la base. El total de conceptos pasa de 62 a 68 en la tabla `concepts` tras el merge de 2026-12-04. Las clasificaciones son las asignadas en `populate_kb.py`; ninguna cambia de categoría un concepto anterior.
+
+---
+
+## Actualización 2026-12-05 — Día 37 (`eoUPglbL4Ss`)
+
+- **Ciclo motivación–estancamiento (psicología)** — CONTEXTUAL, EXPLÍCITO. Etapas de motivación seguidas de estancamiento; la salida es journal y aprendizaje de errores, no esperar [`eoUPglbL4Ss` 02:36–03:38].
+- **El 1% (mentalidad)** — CONTEXTUAL, EXPLÍCITO. En casi todo solo destaca una minoría; la respuesta es decidir ser de ella, no usar la estadística como excusa [`eoUPglbL4Ss` 08:46–10:27]. La cifra es retórica, NO CONFIRMADA como dato.
+- **Ruido externo (psicología)** — CONTEXTUAL, EXPLÍCITO. Opiniones y exposes que cuestionan el método; la respuesta es el backtesting propio [`eoUPglbL4Ss` 05:09–07:44]. Refuerza el Día 12.
+
+**Recuento.** El total de conceptos pasa de 68 a 71 en la tabla `concepts` tras el merge de 2026-12-05. Ninguna clasificación anterior cambia.
+
+---
+
+## Actualización 2026-12-07 — Días 38–39 (`FGQl_qAAn_8`, `cuGGWUk_kZI`)
+
+- **Reglas de la cuenta de fondeo (MLL, DLL, consistencia, EOD trailing)** — SUPPORTING, EXPLÍCITO. Conjunto de límites de la prop firm: profit target, Maximum Loss Limit, Daily Loss Limit, consistencia y EOD trailing; ejemplo de 50k con target 53k, MLL 2k, DLL 1.2k, consistencia 40–50 % y trailing que se detiene en 50k [`FGQl_qAAn_8` 06:13–12:30]. Es una herramienta de contexto operativo, no una señal.
+- **Programa live (prop firm)** — CONTEXTUAL, EXPLÍCITO. Programa al que la firma mueve al trader que retira mucho (5 retiros o más); opera con dinero real de la empresa y deja de poder comprar las cuentas normales [`FGQl_qAAn_8` 18:47–20:50, 31:10]. La cifra de 0,5 % es NO CONFIRMADA.
+- **Gestión de riesgo de la primera cuenta fondeada (25k)** — SUPPORTING, EXPLÍCITO. Plan de la primera cuenta: 25k Flex (~48 €), 250–300 $ (~1 %), un trade/día, una sesión/día, un stop loss/día, solo A+; mismo riesgo tras pasar; payout con 5 días de 100 $ [`cuGGWUk_kZI` 05:14–09:03].
+- **Cálculo de contratos con MNQ/NQ** — SUPPORTING, EXPLÍCITO. 1 NQ = 10 MNQ; el MNQ permite ajustar el riesgo con precisión y el NQ no admite decimales; se bajan los contratos hasta que el stop arriesgue 250–300 $ [`cuGGWUk_kZI` 12:40–16:21].
+
+**Conceptos existentes que se amplían.** `Cuentas de fondeo` recibe la definición del modelo de negocio y las reglas de la 50k; `MNQ / MES` recibe la comparación MNQ vs NQ; `A Plus Setup` recibe un ejemplo de composición (key level, PO3, true manipulation con S&P 500 y SMT) [`cuGGWUk_kZI` 07:31]. No se reclasifica ninguno.
+
+**Recuento.** El total de conceptos pasa de 71 a 75 en la tabla `concepts` tras el merge de 2026-12-07. Ninguna clasificación anterior cambia.
+
+---
+
+## Actualización 2026-12-08 — Día 40 (`wCDnch6E1z8`)
+
+- **Sin conceptos nuevos.** El Día 40 es el cierre del bootcamp; no introduce, redefine ni reclasifica ningún concepto [`wCDnch6E1z8` 00:02–01:05, EXPLÍCITO].
+
+**Recuento.** El total sigue en 75 conceptos (19 CORE, 24 SUPPORTING, 21 CONTEXTUAL, 11 NOT USED). Ninguna clasificación cambia.
+
+---
+
+## Actualización 2026-12-19 — vídeos sueltos (`0eNJIAZ8Alk`, `O-bX4mfGQwo`, `zRq1paZfyfo`, `t59Q6xmocJA`, `eHoSWGJ8q8I`, `lhQcPFVQdNs`, `dqls2omtc40`, `xFNEtlDUpqo`, `fSQbP8vxoKk`)
+
+- **Opex (vencimiento de opciones)** — CONTEXTUAL, EXPLÍCITO. Día de vencimiento de opciones; el precio se mueve mal y decide evitar la sesión [`eHoSWGJ8q8I` 00:02–01:35]. Un solo ejemplo.
+- **Lucid Live (programa live de Lucid Trading)** — CONTEXTUAL, EXPLÍCITO. Programa live de Lucid: cuentas live de 50k = 2.000 $ de MLL; sin DLL ni consistencia; payouts diarios; bonus recurrente de 2.000 $/cuenta cada 20 días con 4.000 $; cooldown de 15 días; colchón de 2.100 $ [`t59Q6xmocJA` 04:40–09:51].
+- **Reto de 30 días sin romper una regla** — CONTEXTUAL, EXPLÍCITO. 30 días sin romper ninguna regla para medir la disciplina [`fSQbP8vxoKk` 00:32, 12:24–12:54].
+
+**Conceptos existentes que se amplían.** `Programa live (prop firm)` recibe el detalle del programa Lucid Live; `Ruido externo (psicología)` recibe las tres prioridades (plan, journal, cero ruido); `A Plus Setup` recibe el criterio de A+ por día (no por setup) [`dqls2omtc40` 19:59–20:42]; `Sesión de Londres` recibe tres ejemplos de operativa en Londres sin cambio de la regla del alumno; `Inverse Fair Value Gap (IFVG)` recibe el criterio de señal débil (mecha > cuerpo); `Break-even estructural` recibe un ejemplo de BE estructural en backtesting. No se reclasifica ningún concepto.
+
+**Reglas nuevas (12).** Empezar con una sola cuenta y una sola empresa; escalar las cuentas dentro de la misma empresa (1 → 2 → … → 5); no empezar copiando cuentas ajenas; reto de 30 días sin romper una regla; seguir el plan, revisar el journal y eliminar el ruido; si dudas en negativo, dejar que el trade haga lo suyo y anotarlo; si te das cuenta de que un trade rompe tus reglas, ciérralo al momento; un IFVG con mecha más grande que el cuerpo es una señal débil; evitar operar en día de Opex; A+ se decide por día, no por setup; si el stop está protegido y hay LRL a favor, no hace falta ir a break-even; Lucid Live: mantener el balance por encima de 2.100 $ tras retirar para conservar el MLL de 2.000 $.
+
+**Recuento.** Tras el merge de 2026-12-19 el total de conceptos pasa de 75 a 78 (19 CORE, 24 SUPPORTING, 24 CONTEXTUAL, 11 NOT USED); las reglas pasan de 196 a 208. Ninguna clasificación anterior cambia.

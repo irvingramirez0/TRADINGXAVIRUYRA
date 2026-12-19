@@ -13,7 +13,7 @@ duracion: "20:07"
 
 
 
-> **Clase 23 de 29** · Duración 20:07 · **Vídeo:** `JO1xDEW2Lhg`
+> **Clase 23 de 40** · Duración 20:07 · **Vídeo:** `JO1xDEW2Lhg`
 
 > [!note] Apunte del curriculum (cuando se catalogó)
 > Confirma y precisa la definición anterior; máxima temporalidad para principiantes, hasta 5m.

@@ -59,6 +59,9 @@ Documento 05 y 09.
 
 ## Evidencia
 
+- «yo estoy igual de perdido que vosotros» — `O-bX4mfGQwo` @ 03:40 (observado)
+- «deja de intentar operar una sesión que no tienes backtesteada» — `fSQbP8vxoKk` @ 05:12 (explícito)
 - «Paráfrasis: si solo hay un gap y el price action es malo, es un día de baja probabilidad.» — `vz4rhIi5Joo` @ 15:01 (explícito)
 - «Los días que veáis que hay mucha mecha son días de baja probabilidad» — `3ChwQZ8hRN0` @ 16:19 (explícito)
+- «cuando no hay nada claro, no forzar nada» — `dqls2omtc40` @ 33:21 (explícito)
 

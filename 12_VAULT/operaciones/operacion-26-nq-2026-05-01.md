@@ -61,6 +61,7 @@ Fuente: recap del vídeo. En all time high siempre compras, nunca vendemos.; En 
 - [[fair-value-gap-fvg|Fair Value Gap (FVG)]]
 - [[equilibrium-premium-descuento|Equilibrium (premium/descuento)]]
 - [[smt-smart-money-technique|SMT (Smart Money Technique)]]
+- [[reglas-de-la-cuenta-de-fondeo-mll-dll-consistencia-eod-trailing|Reglas de la cuenta de fondeo (MLL, DLL, consistencia, EOD trailing)]]
 
 ### Reglas relacionadas (detección automática)
 

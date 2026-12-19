@@ -38,4 +38,6 @@ Entrar en la apertura sin esperar la manipulación; buscar PO3 sin HTF PD array;
 
 - «Paráfrasis: PO3 significa AMD; es lo mismo, con atención al timing y a la hora en que ocurre.» — `vz4rhIi5Joo` @ 01:37 (explícito)
 - «Paráfrasis: PO3 = AMD + tiempo; se puede dar en cada open de 15 minutos.» — `oP7enoxXpfI` @ 02:42 (explícito)
+- «cuando hay un Power of Three a las 9:45 lo que espero es tener una apertura alcista para luego tener un cierre bajista» — `lhQcPFVQdNs` @ 03:09 (explícito)
+- «hemos tenido doble stop hunt y hemos tenido un PO3 de las 9:45 a favor» — `O-bX4mfGQwo` @ 06:45 (observado)
 

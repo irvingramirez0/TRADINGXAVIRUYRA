@@ -1,8 +1,8 @@
 # 03 — DOL, DAILY BIAS Y CONTEXTO
 
 **Estado:** vigente. Documento central del contexto direccional.
-**Última actualización:** 2026-11-15
-**Fuente principal:** `Urrb1b2kBso` (2025-12-22), `zcT31zmE5Uc` (2026-07-27), `F3anMVV-VlI` (2026-07-10), `Imr4TPKUD-c` (2026-09-25), `OdljBowQurk` (2026-10-22), `7HOAf7vHMqU` (2026-10-31), `sTS-iWJvTf0` (2026-11-11, Bootcamp Día 17).
+**Última actualización:** 2026-11-21
+**Fuente principal:** `Urrb1b2kBso` (2025-12-22), `zcT31zmE5Uc` (2026-07-27), `F3anMVV-VlI` (2026-07-10), `Imr4TPKUD-c` (2026-09-25), `OdljBowQurk` (2026-10-22), `7HOAf7vHMqU` (2026-10-31), `sTS-iWJvTf0` (2026-11-11, Bootcamp Día 17), `MQyNBiw-QVo` (2026-11-15, Bootcamp Día 21).
 
 ---
 
@@ -25,6 +25,28 @@ El bias no es una predicción cerrada: es una **condición**. Él mismo lo dice:
 
 **Certeza:** EXPLÍCITO.
 
+### 1.1. Las definiciones del Día 21
+
+En el Bootcamp Día 21 Xavi separa por primera vez los tres términos y los presenta como un mismo análisis con tres nombres:
+
+> "Hoy vamos a ver daily bias, draw on liquidity y narrativa. Todo es lo mismo y a la vez son cosas distintas... van muy de la mano." — `MQyNBiw-QVo` [00:03–00:35]
+
+**Daily bias:** el análisis previo a la apertura para decidir si ese día está más inclinado a compras o a ventas.
+
+> "Daily bias: 15 minutos antes de que caiga el mercado, haces un análisis determinando si estás más inclinado en compras o ventas." — `MQyNBiw-QVo` [01:37–02:08]
+
+**DOL:** el alto o bajo concreto que quiere que el precio barra.
+
+> "Cuando yo os diga 'este es el DOL', es que yo quiero que el precio llegue hasta ahí." — `MQyNBiw-QVo` [02:39]
+
+Ejemplos que da de DOL: un **equal high**, un **data high** o **low resistance liquidity alineada con un key level** [02:39–03:10].
+
+**Narrativa:** la integración del bias, el DOL y el tiempo.
+
+> "Narrativa... es básicamente todo junto. Pones el daily bias con el draw on liquidity y con las condiciones... construyes una historia juntando el tiempo con el precio, con la experiencia." — `MQyNBiw-QVo` [03:10–03:42]
+
+**Certeza:** EXPLÍCITO. Es la primera vez que define los tres términos por separado; no corrige las definiciones anteriores, las ordena.
+
 ---
 
 ## 2. Método base: 4H primero, luego 1H
@@ -42,6 +64,21 @@ Procedimiento:
 5. Si hay duda, mirar **15m/5m** para la ejecución, pero la dirección sale de 4H/1H.
 
 > "Lo primero que hago es ir a una hora, 4 horas y miro qué estamos haciendo. Es decir, miro si estamos respetando los fair values alcistas e invalidando los bajistas o al revés." — `zcT31zmE5Uc` [00:02]
+
+**Certeza:** EXPLÍCITO.
+
+### 2.1. El procedimiento en cuatro preguntas (Día 21)
+
+El Día 21 lo reduce a cuatro preguntas, en este orden [ `MQyNBiw-QVo` 04:43–05:46]:
+
+1. **¿Qué temporalidad miro?** Diario, 4H y 1H, en ese orden y "sin marcar nada" [05:14–05:46].
+2. **¿Qué está haciendo el precio?** Subiendo o bajando, sin más.
+3. **¿Qué está invalidando y qué está respetando?** La pregunta que él considera la más importante.
+4. **¿Dónde están los key levels?**
+
+> "Miro primero un día, luego 4 horas y luego una hora sin marcar nada... ¿Qué está haciendo el precio? ¿Está subiendo o está bajando? ... ¿Qué estamos invalidando? Esto es lo más importante, y ¿qué estamos respetando? Y pregunta cuatro, ¿dónde están los key levels?" — `MQyNBiw-QVo` [05:14–05:46]
+
+La ventana de análisis es de unos **15 minutos antes de la apertura**, 9:20 de Nueva York (3:20 en España) [04:43–05:14].
 
 **Certeza:** EXPLÍCITO.
 
@@ -64,6 +101,8 @@ Esta frase es clave: **para Xavi, PD array = fair value gap.** No usa "PD array"
 - **Relative equal highs/lows** [ `Urrb1b2kBso` 06:16].
 - **NWOG** [ `Urrb1b2kBso` 05:44].
 - **LRL** [ `Urrb1b2kBso` 09:24].
+- **Equal high**, **data high** o **LRL alineada con un key level** [ `MQyNBiw-QVo` 02:39–03:10].
+- **BSL/SSL del rango** cuando el rango ya está delimitado: "Buy side liquidity es este alto del rango; sell side liquidity puede ser ese bajo" [ `MQyNBiw-QVo` 29:39–30:10].
 
 ### 3.2. Cómo se descarta un DOL
 
@@ -233,6 +272,26 @@ No es una cita textual de Xavi; es la integración de sus explicaciones. Debe pr
 - **Sobreanalizar cada gap.** "No os rayéis tanto" [ `F3anMVV-VlI` 08:17].
 - **Forzar un trade cuando el DOL ya se cumplió.** [ `zcT31zmE5Uc` 06:41–07:13].
 - **Buscar trades en días de baja probabilidad.** "Muchas veces pierdo cuentas haciendo días grandes en trades de días de baja probabilidad... los trades que tienes que esperar son trades así, días claros." [ `OdljBowQurk` 00:34–01:05].
+- **Operar contra el high time frame porque una vela de LTF parece grande.** El Día 21 lo llama ruido: "es muy fácil estar en una temporalidad muy baja y dejarte llevar por velas que parecen grandes, pero no lo son" [ `MQyNBiw-QVo` 13:11–13:42].
+- **Operar en un día de caída fuerte y cierres de vela fuertes.** Ese día reconoce que su daily bias era malo y no opera: "el día que tengamos una caída fuerte, esto es una caída fuerte con unos cierres de vela fuertes, no operamos" [ `MQyNBiw-QVo` 25:20–25:51].
+
+---
+
+## 11.1. La "narrativa" y el filtro de dirección (Día 21)
+
+La narrativa es el nombre que Xavi da a integrar bias, DOL y condiciones en una sola historia [ `MQyNBiw-QVo` 03:10–03:42].
+
+La regla de dirección que enuncia:
+
+> "La gran mayoría de veces nunca operes en contra del high time frame... cuanto mayor es [la temporalidad], más importancia tiene y más fuerza tiene." — `MQyNBiw-QVo` [13:11–13:42]
+
+En los ejemplos, cuando el precio invertía un gap en una temporalidad menor y aun así seguía subiendo, lo interpreta como confirmación de que el HTF manda y que esos días de venta "es mejor saltárselos" [ `MQyNBiw-QVo` 23:14–23:46].
+
+También admite el error de bias: un día con caída fuerte y cierres contundentes lo reconoce como "mi daily bias era malo" y no opera [25:20]. Es coherente con el bias reactivo de la masterclass (§8).
+
+Un matiz útil: en uno de los ejemplos, que el precio no toque equilibrium no invalida el escenario, porque toca un FVG alcista y sigue hacia el DOL. Remite a su vídeo de equilibrium y dice que la obligatoriedad del equilibrium "es más avanzado" y se tratará más adelante [ `MQyNBiw-QVo` 14:12]. **No se puede leer como una derogación** de la regla del Día 19 ("si no toca equilibrium, no se opera"); aquí habla de un caso en el que el FVG hace de zona.
+
+**Certeza:** EXPLÍCITO en la narrativa y en el filtro de no operar contra el HTF. La relación entre "no tocar equilibrium" y "FVG como zona válida" queda como **precisión contextual**, no como corrección formal.
 
 ---
 
@@ -266,6 +325,17 @@ No es una cita textual de Xavi; es la integración de sus explicaciones. Debe pr
 | Bias reactivo; puede cambiar en vivo | `Imr4TPKUD-c` | 04:51 | EXPLÍCITO |
 | No sobreanalizar; 4H + DOL + entrada | `F3anMVV-VlI` | 08:17–09:19 | EXPLÍCITO |
 | Días de baja probabilidad hacen perder cuentas | `OdljBowQurk` | 00:34–01:05 | EXPLÍCITO |
+| Daily bias, DOL y narrativa: "todo es lo mismo y a la vez son cosas distintas" | `MQyNBiw-QVo` | 00:03–00:35 | EXPLÍCITO |
+| Daily bias = análisis 15 min antes de la apertura para inclinarse a compras o ventas | `MQyNBiw-QVo` | 01:37–02:08 | EXPLÍCITO |
+| DOL = el alto/bajo que quiere que el precio barra | `MQyNBiw-QVo` | 02:39 | EXPLÍCITO |
+| DOL puede ser equal high, data high o LRL alineada con key level | `MQyNBiw-QVo` | 02:39–03:10 | EXPLÍCITO |
+| Narrativa = bias + DOL + condiciones integrando tiempo y precio | `MQyNBiw-QVo` | 03:10–03:42 | EXPLÍCITO |
+| Procedimiento: diario → 4H → 1H sin marcar nada | `MQyNBiw-QVo` | 05:14–05:46 | EXPLÍCITO |
+| Cuatro preguntas: qué hace el precio, qué invalida, qué respeta, dónde están los key levels | `MQyNBiw-QVo` | 05:46 | EXPLÍCITO |
+| Análisis 15 minutos antes de la apertura (9:20 NY) | `MQyNBiw-QVo` | 04:43–05:14 | EXPLÍCITO |
+| No operar contra el HTF: la temporalidad mayor manda | `MQyNBiw-QVo` | 13:11–13:42 | EXPLÍCITO |
+| Día de caída fuerte con cierres fuertes: no opera; reconoce bias equivocado | `MQyNBiw-QVo` | 25:20–25:51 | EXPLÍCITO / OBSERVADO |
+| No tocar equilibrium no invalida si el precio reacciona en un FVG; lo remite a clase posterior | `MQyNBiw-QVo` | 14:12 | EXPLÍCITO (precisión contextual) |
 
 ### 12.1. Ejemplos visuales de 2025 (método antiguo)
 
@@ -308,8 +378,9 @@ Estos cinco BIAS diarios son de octubre y noviembre de 2025. Se conservan porque
 | 2026-10-22 | `OdljBowQurk` | True manipulation; SMT solo si ambos índices tienen motivo |
 | 2026-10-31 | `7HOAf7vHMqU` | Capa de liquidez: BSL/SSL, swing points, DOL como nivel de liquidez |
 | 2026-11-11 | `sTS-iWJvTf0` | Día 17: definición operativa del SMT; requisitos exactos de la true manipulation; doble SMT no usado |
+| 2026-11-15 | `MQyNBiw-QVo` | Día 21: separa daily bias, DOL y narrativa; procedimiento de 4 preguntas; filtro de no operar contra el HTF |
 
-**Versión vigente:** la del 11 de noviembre de 2026, que integra liquidez + FVG + true manipulation con los tres requisitos del Día 17. Las anteriores se conservan porque explican el mismo concepto con menos capas.
+**Versión vigente:** la del Bootcamp Día 21 (15 de noviembre de 2026) para la definición y el procedimiento, integrada con liquidez + FVG + true manipulation del Día 17. Las anteriores se conservan porque explican el mismo concepto con menos capas.
 
 ---
 
@@ -319,8 +390,10 @@ Estos cinco BIAS diarios son de octubre y noviembre de 2025. Se conservan porque
 - **DOL en días de noticia:** cómo cambia con data highs/lows.
 - **DOL y London session:** no está desarrollado en el bootcamp; solo se menciona que pasa evaluaciones en Londres.
 - **DOL cuando el precio ya ha tocado el nivel:** ¿se invalida o se busca el siguiente?
-- **Relación exacta entre "daily bias" y "DOL"**: él los usa como sinónimos, pero a veces el bias es la dirección y el DOL el nivel. Pendiente de precisar si son dos pasos o uno.
-- **Día 21 pendiente de revisar:** el RSS publicó `MQyNBiw-QVo` con el título “Daily bias + DOL” (2026-11-15; metadatos, sin timestamp de contenido). No hay transcripción porque `yt-dlp` no está instalado. El título no resuelve la pregunta ni confirma contenido metodológico.
+- **Relación exacta entre "daily bias" y "DOL"**: **RESUELTA en lo esencial por el Día 21.** No son sinónimos: el **daily bias** es la inclinación direccional del día y el **DOL** es el nivel concreto que se quiere barrer; la **narrativa** es la integración de ambos con las condiciones y el tiempo [ `MQyNBiw-QVo` 00:03–03:42]. Que los usara como sinónimos en `Urrb1b2kBso` [00:32] queda como una forma laxa de hablar, no como una definición. Sigue abierto cuánto peso tiene cada uno en la decisión final.
+- **Qué cuenta como "narrativa" completa:** Xavi la describe como bias + DOL + condiciones, pero no da una plantilla cerrada ni un número mínimo de confluencias. **NO CONFIRMADO** en detalle.
+- **Equilibrium y FVG como zona en el Día 21:** en un ejemplo el precio no toca equilibrium, reacciona en un FVG alcista y llega al DOL; Xavi dice que la obligatoriedad del equilibrium "es más avanzado" y lo remite a otra clase [ `MQyNBiw-QVo` 14:12]. No deroga el Día 19; queda como precisión contextual de cuándo un FVG hace de zona. **INFERIDO** el alcance.
+- **Días de caída fuerte:** el Día 21 dice que un día de caída fuerte con cierres fuertes no opera, pero no fija un umbral medible (tamaño de vela, número de cierres, temporalidad) [ `MQyNBiw-QVo` 25:20–25:51]. **NO CONFIRMADO.**
 - **Criterio de "spot de distribución":** el Día 17 exige que los dos índices estén en un punto donde tenga sentido distribuir, pero no da una lista cerrada de condiciones para determinarlo; en los ejemplos usa key level + FVG de 5m o superior + ausencia de LRL [ `sTS-iWJvTf0` 10:04–13:43]. **INFERIDO** en lo demás.
 - **Selección entre SMT alcista y bajista:** no hay jerarquía cuando ambos aparecen en la misma zona; solo dice que da igual qué índice barra el nivel [ `sTS-iWJvTf0` 03:11].
 
@@ -338,5 +411,7 @@ Orden que él usa:
 6. ¿Cómo se valida un SMT? True manipulation: los dos índices tienen motivo.
 7. ¿Cuándo esperar? Vela de las 10 si hay duda.
 8. ¿Cómo se adapta? El bias es reactivo; si aparece un triple relative equal low o el correlacionado no confirma, se revisa.
+9. **Los tres nombres (Día 21):** bias = inclinación; DOL = nivel concreto; narrativa = la historia que une ambos con el tiempo y las condiciones.
+10. **El filtro de dirección (Día 21):** la temporalidad mayor manda; no se opera contra el HTF por una vela grande en LTF.
 
 No empezar por "daily bias" como una predicción. Empezar por "¿hacia dónde hay liquidez relevante?".

@@ -39,6 +39,7 @@ Shortear una subida vertical con equal lows; ignorarlos como liquidez.
 - «Dos mechas que estén a la misma altura, tienen que estar exactamente a la misma altura y relative equal high... son altos relativamente iguales.» — `OtYATAfCfRA` @ 03:40 (explícito)
 - «Si nosotros tuviésemos esto, no cuenta... ya hemos cogido la liquidez, ya hemos cogido ese cash.» — `OtYATAfCfRA` @ 04:10 (explícito)
 - «Esto lo vamos a mirar desde la temporalidad de 5 minutos a 15 minutos... y de hecho es incluso mejor... de cinco al diario.» — `OtYATAfCfRA` @ 04:42 (explícito)
+- «Equal lows, literalmente equal lows en un gap de una hora» — `xFNEtlDUpqo` @ 06:51 (observado)
 
 ## Fragmentos visuales
 

@@ -43,8 +43,8 @@ Comprar en premium o vender en descuento; entrar antes de que el precio toque eq
 - «El precio tiene que estar en el descuento... nunca vamos a comprar ni vender estando en la zona premium.» — `AacVWPPYK8Y` @ 01:38 (explícito)
 - «Configuración mostrada: cuadrícula de Gann con niveles de precio 0, 0.5 y 1; niveles de tiempo desactivados.» — `AacVWPPYK8Y` @ 03:06 (observado)
 - «En los cortos esto implica que el precio no tiene necesidad de ir más arriba... porque ya he encontrado un buen precio.» — `56ES-W1d0xw` @ 04:19 (explícito)
+- «A que toquemos equilibrium de este rango» — `xFNEtlDUpqo` @ 04:45 (observado)
 - «Ese 50%, ese 0,5 significa la zona 50%... siempre tienes el premium arriba y el discount abajo.» — `56ES-W1d0xw` @ 05:21 (explícito)
-- «Cuando buscamos compras, buscamos siempre la zona de descuento, la zona de color gris. Y cuando buscamos ventas, buscamos siempre la zona premium, que es la zona de color gris.» — `56ES-W1d0xw` @ 06:22 (explícito)
 
 ## Fragmentos visuales
 

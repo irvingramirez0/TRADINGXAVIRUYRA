@@ -62,6 +62,8 @@ Documento 05.
 
 ## Evidencia
 
+- «justo después de tocar esto nos da un inverse de 1 minuto perfecto» — `lhQcPFVQdNs` @ 03:39 (observado)
 - «Paráfrasis: usa CISD cuando no hay inverse fair value en las temporalidades que mira y las condiciones son buenas, con DOL/objetivo muy claro.» — `_drb5sSmQZE` @ 06:45 (explícito)
+- «Darnos un IFVG de 30 segundos, que es este de aquí. Y aquí es donde yo meto mi trade» — `O-bX4mfGQwo` @ 06:45 (observado)
 - «Paráfrasis: cuando el precio crea y empieza a invertir FVG hacia arriba, es cuando se puede entrar.» — `oP7enoxXpfI` @ 10:24 (explícito)
 

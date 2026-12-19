@@ -60,7 +60,9 @@ Documento 07 y 08.
 
 ## Evidencia
 
+- «no he hecho revenge trading» — `O-bX4mfGQwo` @ 00:35 (observado)
 - «siempre que pierdo lockout instantáneo» — `1F6dUAdArfI` @ 04:13 (explícito)
 - «Soy yo el que tengo que parar.» — `eH7QCo2d0TU` @ 06:13 (explícito)
 - «Paráfrasis: después de la pérdida evitable, desconectar y no intentar recuperar.» — `6FkSzKDvlX0` @ 08:18 (explícito)
+- «cuando pierdo un trade tengo ganas de entrar y spamear a contratos y a cosas, pero no lo hago» — `0eNJIAZ8Alk` @ 11:01 (observado)
 

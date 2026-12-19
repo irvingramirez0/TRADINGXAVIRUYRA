@@ -1,7 +1,7 @@
 # 09 — EL PROCESO DE ANÁLISIS REAL DE XAVI
 
 **Estado:** vigente.
-**Última actualización:** 2026-11-12
+**Última actualización:** 2026-11-23
 **Fuentes principales:** `F3anMVV-VlI` (2026-07-10), `zcT31zmE5Uc` (2026-07-27), `Imr4TPKUD-c` (2026-09-25), `vz4rhIi5Joo` (2026-08-01), `oP7enoxXpfI` (2026-10-05), `OdljBowQurk` (2026-10-22), `7HOAf7vHMqU` (2026-10-31), `j4f8fV13GQM` (2026-11-04), `J7Dh-aj9-e0` (2026-11-09, Bootcamp Día 15), `sTS-iWJvTf0` (2026-11-11, Bootcamp Día 17).
 **Naturaleza del documento:** reconstrucción. Xavi no presenta este proceso como un checklist único; se ha reconstruido a partir de sus explicaciones y de cómo analiza en vivo. Las partes explícitas se citan; la secuencia completa es **INFERIDA**.
 
@@ -571,3 +571,128 @@ Xavi nombra ese fenómeno **pattern trades**: trades que a simple vista cumplen 
 9. Lo que no hace.
 
 No enseñar el proceso como una receta rígida. Enseñar **las preguntas** que se hace y **los filtros** que aplica para descartar.
+
+---
+
+## 14. Actualización del bootcamp — condiciones y sponsorship (Días 23–25)
+
+### 14.1. Condiciones para escuchar la reacción del precio
+
+En el Día 25 llama **condiciones** a criterios que se plantea cuando aún no sabe qué hará el precio. Los usa para formular escenarios “si pasa X, haré Y” en vez de predecir la reacción [`E3uwP18EYWI` 01:03–04:37].
+
+La clase ordena la relación de timeframes así:
+
+- **Diario / 4H / 1H:** afirmaciones y contexto para identificar dirección, highs/lows y posibles objetivos [`E3uwP18EYWI` 02:04–02:35].
+- **5m / 15m:** gaps que actúan como condiciones intermedias; sirven para decidir si una zona se respeta o se invalida [`E3uwP18EYWI` 03:05–05:09].
+- **30s–5m:** IFVG de la temporalidad más alta de la manipulation leg como ejecución [`E3uwP18EYWI` 05:39–06:09; `JO1xDEW2Lhg` 07:16–08:16].
+
+Si el gap de condición se respeta y aparece confirmación, puede continuar el escenario; si se invalida y aparece un IFVG, puede confirmarse el escenario contrario. Los ejemplos muestran que puede usar una condición de 1H, pero bajar a 5m para no esperar horas; no fija una secuencia obligatoria idéntica para cada trade [`E3uwP18EYWI` 12:28–14:34, 16:07–18:13].
+
+**Certeza:** EXPLÍCITO en el propósito, las temporalidades y los ejemplos. La secuencia completa como checklist universal sería INFERIDA y no se afirma como tal.
+
+### 14.2. Sponsorship (gap patrocinado)
+
+La definición básica que da es el **primer gap que se crea después de tocar un key level**. El primer gap de cada timeframe se evalúa por separado; los gaps posteriores de esa misma temporalidad ya no tienen ese sponsorship [`E3uwP18EYWI` 18:44–20:50]. Puede aportar confianza y, en algunos ejemplos, alinearse con equilibrium, pero Xavi dice que no le da mucha importancia y no lo establece como condición obligatoria de entrada.
+
+**Certeza:** EXPLÍCITO para la definición básica; **NO CONFIRMADO** el peso cuantitativo y todas las relaciones exactas entre timeframes.
+
+### 14.3. Precisión de manipulation leg (Día 23)
+
+El Día 23 vuelve a delimitar la leg como el swing high al swing low del movimiento que quitó el último low, y muestra que puede haber legs distintas en timeframes distintos [`JO1xDEW2Lhg` 05:14–05:44, 09:18–09:49]. Reitera que se usa el IFVG de mayor timeframe dentro de la leg y, en su explicación para quien está aprendiendo, no superar 5m. Dice que la discreción para escoger entradas menores llega con experiencia, pero no da un umbral medible para cambiar esa regla [`JO1xDEW2Lhg` 07:16–08:48, 18:19–19:21].
+
+**Certeza:** EXPLÍCITO. La adaptación avanzada queda sin criterio cuantificado.
+
+---
+
+## 15. Día 28 — sesiones y día 29 — backtesting integrado
+
+### 15.1. Sesiones (Día 28, `CepE5r6rU00`)
+
+Xavi divide el mercado en tres sesiones: Asia, Londres y Nueva York [`CepE5r6rU00` 01:35–02:05]. Da horarios **orientativos en hora de Nueva York** y aclara que no los ha buscado en ChatGPT ni en indicadores: Asia 20:00–03:00 (02:00–09:00 en España), Londres 03:00–05:30 para él (09:30–11:30 en España) y Nueva York AM 09:30–11:00 (15:30–17:00 en España) [`CepE5r6rU00` 02:05–05:45]. La sesión de Asia la descarta: poca volatilidad, poco volumen y baja probabilidad [`CepE5r6rU00` 03:09–03:40]. De Londres dice que hasta las 05:30 NY le resulta operable y que después, hasta la apertura de Nueva York, está "paradito" y lo considera baja probabilidad por su experiencia en backtesting [`CepE5r6rU00` 04:11–05:45].
+
+La regla para el alumno es una sola sesión: **Nueva York AM**, de 09:30 a 11:00 NY, sin cambiar a Londres/Asia aunque esas sesiones den más entradas esa semana [`CepE5r6rU00` 02:05–02:38, 07:18–07:49, 09:23]. Xavi explica que él ahora opera también Londres y Asia con cuentas separadas y de menor importancia, después de casi dos años y muchos retiros, pero que sus primeros diez retiros los consiguió operando solo Nueva York; el alumno no debe copiar esa excepción [`CepE5r6rU00` 06:16–07:18]. La razón de elegir NY es la mayor volatilidad de la apertura, el desplazamiento de las velas y su backtesting: allí obtiene el mejor porcentaje de acierto y los mejores trades para un sistema que entra con IFVG [`CepE5r6rU00` 08:20–08:51]. La ventana de entradas sigue siendo 09:30–10:30; la sesión AM es 09:30–11:00.
+
+Descarta como operativas la preapertura de Asia (20:00–22:00 NY / 00:00 España), el New York Lunch (desde las 12:00 NY aprox.) y el New York PM (after de la mañana) [`CepE5r6rU00` 10:55–11:25]. Acepta que Londres funciona porque el precio es fractal y busca liquidez e imbalances también allí, pero lo condiciona a filtrar y testear; su ventana sería 03:00–05:30 NY [`CepE5r6rU00` 09:54–10:25]. Los indicadores de sesiones sirven solo para visualizar; él configura el inicio de NY a las 09:30 y su Londres probable a 03:00–05:30 [`CepE5r6rU00` 11:56–13:29].
+
+**Certeza:** EXPLÍCITO en la regla de Nueva York para el alumno y en los horarios que él usa; los límites exactos de Asia/premarket y las horas de Lunch/PM quedan como orientativos por su propia advertencia. Las excepciones de Londres/Asia para Xavi son OBSERVADAS en su relato, no una regla para el alumno.
+
+### 15.2. Backtesting integrado (Día 29, `nxlZJ6abOYA`)
+
+El Día 29 muestra un backtesting en Altra App, explica que él normalmente usa una web de pago y que ha configurado esta gratuita para el bootcamp [`nxlZJ6abOYA` 01:02–01:34]. La herramienta concreta no es metodología: lo relevante es la configuración de la práctica. Crea sesión con NQ y ES ("More Instruments"), cuenta de 50.000 $, rango de fechas y velas en blanco; recomienda poner los colores de TradingView y mantener **ambos gráficos abiertos** para buscar SMT y key levels [`nxlZJ6abOYA` 01:34–03:08]. Selecciona la sesión de Nueva York; la web abre en 09:29, justo antes de la entrada [`nxlZJ6abOYA` 03:08–03:38]. Activa "intervalos" para que al cambiar la temporalidad en un gráfico cambie también en el otro [`nxlZJ6abOYA` 04:08].
+
+El análisis sigue el orden ya documentado y no introduce un checklist nuevo: diario y 4H para tendencia/contexto, 1H para FVGs y objetivos, 5m/15m como condiciones y 30s–5m para la inversión/IFVG [`nxlZJ6abOYA` 03:38–06:47, 12:35–13:39, 19:22–21:30]. Repite dos ideas importantes: si el FVG es de 15m hay que esperar al cierre de la vela de 15m para saber si se invirtió [`nxlZJ6abOYA` 06:15], y si no hay FVG/IFVG tras tocar una condición, no entra; el precio puede acertar en la zona y aun así no dar entrada [`nxlZJ6abOYA` 13:39–14:10]. Muestra un IFVG de 30s como confirmación válida dentro de la ventana ya documentada [`nxlZJ6abOYA` 14:42–15:13].
+
+Sobre el equilibrium matiza una tensión ya conocida: en un trade no lo tocó y dice que eso **no significa necesariamente que sea mal trade**; no hay trades perfectos y la decisión de esperar o no se aprende con horas de backtesting y journal [`nxlZJ6abOYA` 17:18–18:20]. Esto no deroga la regla del Día 19: mantiene la inversión como obligatoria y el equilibrio como zona preferente, pero rechaza exigir perfección mecánica. Finalmente usa las analíticas de la web (profit, profit factor, win rate, trades, día de la semana) como datos para el journal y anuncia que más adelante dará los objetivos de win rate y RR para fondeo [`nxlZJ6abOYA` 24:45–25:16]. Las cifras de la sesión mostrada son ejemplos de una sesión aleatoria, no estándares de la metodología.
+
+**Certeza:** EXPLÍCITO en la secuencia, la herramienta de ejemplo, la exigencia de IFVG y el uso de métricas. **NO CONFIRMADO** el win rate/RR objetivo prometido para otra clase; no se inventa ningún umbral.
+
+---
+
+## 16. Día 36 — plan de inicio después del bootcamp (`6SluhjnRTw8`, 2026-12-04)
+
+El Día 36 no añade estrategia: fija la **hoja de ruta del alumno** una vez terminados los conceptos. Xavi lo plantea como un paso previo obligatorio antes de comprar una cuenta de fondeo y advierte: "esto no significa que ya tengas permiso para ir a hacer lo que quiera" [`6SluhjnRTw8` 00:34, EXPLÍCITO].
+
+### 16.1. Requisitos previos
+
+Espera que el alumno haya visto todos los vídeos con apuntes, haya practicado con los deberes de backtesting y haya creado su propio journal [`6SluhjnRTw8` 02:22–02:53, EXPLÍCITO]. La secuencia que repite es: practicar primero con dinero falso, después backtesting, después juntar todo con journal y solo entonces comprar una cuenta de fondeo [03:23, EXPLÍCITO].
+
+### 16.2. Paso 1 — demo y backtesting en paralelo
+
+- **Cuenta demo de TradingView** (paper trading) de 50.000 $, recreando una cuenta de fondeo [03:53–05:25, EXPLÍCITO]. Se opera **una vez al día, un solo trade**, en la sesión de Nueva York (09:30–11:00 NY; 15:30–17:00 en España), con **500 $ de riesgo** [05:25–05:55, EXPLÍCITO].
+- **Objetivo:** llevar el balance a **53.000 $** (3.000 $ de profit) [06:33–07:04, EXPLÍCITO]. Cuando lo consiga, combinado con backtesting, lo considera preparación suficiente para una cuenta de fondeo [07:04, EXPLÍCITO].
+- **Cuenta de backtesting simultánea** en FX Replay o Altrady; backtesting siempre que no esté operando la demo [07:04–08:35, EXPLÍCITO].
+- **Journal de backtesting** más conciso que el de demo: sin emociones (no hay dinero real), con análisis HTF y tipo de trade [08:35–09:06, EXPLÍCITO].
+
+### 16.3. Estadísticas que debe buscar en backtesting
+
+- **RR entre 1:1 y 1:1,5**, en función de la claridad del objetivo: 1:1 si no hay objetivo claro; 1:1,5 si hay un punto de liquidez muy claro [`6SluhjnRTw8` 10:37–11:08, EXPLÍCITO].
+- **Acierto superior al 65 %**, mejor 70 % [11:08, EXPLÍCITO].
+- **Mínimo un año de datos** backtesteados [11:08–11:38, EXPLÍCITO]. Él dice tener nueve años [11:38, EXPLÍCITO].
+- No fija horas diarias: "las máximas que puedas"; el punto para pasar a fondeo es la confianza suficiente, no un número de horas [09:06–10:07, EXPLÍCITO].
+
+### 16.4. Paso 2 — 20 challenges y primera evaluación
+
+Antes de comprar una cuenta, propone hacer **20 challenges** (20 sesiones en modo prop firm, con las reglas reales de la empresa) y contar cuántos pasa [12:09–12:40, EXPLÍCITO]. Si los resultados acompañan, el paso siguiente es comprar la primera evaluación, probablemente de **25.000 $** por ser la más accesible [13:42–14:13, EXPLÍCITO]. Menciona Lucid como la empresa que usa [13:10–13:42, EXPLÍCITO en el contexto del vídeo; es también su enlace de afiliado en la descripción, OBSERVADO]. Su primer retiro tardó **un año** [14:13, EXPLÍCITO].
+
+### 16.5. Después del primer retiro
+
+No se vuelve a la demo; se mantiene el backtesting "siempre" como campo de práctica y se compra otra evaluación [14:13–15:14, EXPLÍCITO]. El escalado (riesgo según capital, 10k/mes, etc.) queda anunciado para vídeos posteriores, sin contenido en el corpus [15:14–15:45, EXPLÍCITO como anuncio].
+
+### 16.6. Detalle operativo de la demo
+
+Explica el botón **paper trading** de TradingView, el simulador de broker, la configuración de la cuenta y el restablecimiento a 50.000 $ [16:16–17:49, EXPLÍCITO]. El ejemplo de trade que muestra es fuera de horario y lo usa solo para enseñar la herramienta; insiste en que el alumno opere la sesión de Nueva York, no Londres [18:26–19:30, EXPLÍCITO]. Rechaza "pasar" la demo en un día arriesgando 1.000 $ o más: hay que hacerlo con 500 $ de riesgo y el proceso completo [20:01–20:31, EXPLÍCITO].
+
+**Certeza:** EXPLÍCITO en todos los parámetros del plan (50k, un trade, 500 $, 53k, 20 challenges, 65 %, un año). Son reglas para el alumno, no una descripción de cómo opera él sus cuentas propias. El nombre de la empresa de fondeo y el tamaño exacto de la primera cuenta son orientativos ("probablemente 25.000 $").
+
+---
+
+## 17. Reiteración del proceso (Día 37, 2026-12-05)
+
+En el Día 37, Xavi resume su proceso en una frase: "miro primero temporalidades altas, luego intermedias, luego pongo condiciones, luego ejecuto" [`eoUPglbL4Ss` 08:15–08:46, EXPLÍCITO]. No añade pasos ni corrige la secuencia documentada; confirma el orden HTF → intermedias → condiciones → ejecución. El resto del vídeo es psicología (ver `08_PSICOLOGIA_ERRORES.md` §14).
+
+---
+
+## 18. Diciembre 11 — Backtesting con fecha aleatoria (`dqls2omtc40`, 2026-12-11)
+
+Sesión de backtesting de 42:39, fuera del bootcamp. Se registra aquí el procedimiento; los ejemplos de gestión están en `05_ENTRADAS.md` anexo 2026-12-19 y el detalle en `04_ANALYSIS/backtesting_sessions.md` §7.
+
+1. **Elegir la fecha al azar:** "Primero vamos a meter chat GPT. Le vamos a decir dame una fecha random entre 2023 va y 2026" [00:02–00:33]. Critica los vídeos de "100 % de win rate" porque "muchas veces la gente va teste la sesión antes de hacer el vídeo" [00:33]. La fecha aleatoria evita el sesgo de selección; es una práctica de backtesting, no una regla operativa.
+2. **Preparar el gráfico:** sesión de Nueva York y S&P 500 en el mismo gráfico que el Nasdaq; intervalos activados; pasar los días hacia delante [01:04]. Va "pidando trades que solo me encanten" [01:04].
+3. **Leer el contexto:** 4 horas y 1 hora para dirección; "lo único que necesitamos es que el precio abra, toque gap de 15 minutos y baje" [01:35]; el S&P ayuda para la true manipulation y el SMT.
+4. **Evaluar el día antes que el setup:** "Yo no categorizo los setups como A Plus, sino los días." [19:59–20:42]; "cuando no hay nada claro, no forzar nada" [33:20]; cuando está muy claro, "aprovechar y ser más discrecional" [33:52].
+5. **Gestionar:** 1:1 en la mayoría; en un ejemplo busca 1:1,6 [14:27]; mueve a break-even cuando el S&P quita un internal low dentro de un gap [12:47]; no mueve a BE cuando el stop está protegido y hay LRL a favor [30:38, 35:04].
+6. **Sesgo de resultado:** al final dice que la sesión quedó en torno a un 73 % de win rate y RR ~1,3 [41:20–41:50], pero reconoce que la primera operación no contó en el balance y que "hemos hecho algo de trampillas" respecto a su idea de coger solo A+ [41:50–42:22]. Son cifras de un ejemplo, no un estándar.
+
+**Certeza:** EXPLÍCITO en el procedimiento y en el criterio de A+ por día; OBSERVADO en las entradas concretas.
+
+---
+
+## 19. Diciembre 17 — Tres prioridades del alumno (`fSQbP8vxoKk`, 2026-12-17)
+
+En el vídeo de psicología del 2026-12-17, para quien ya tiene estrategia, horas de backtesting y un win rate decente en backtesting: "preocúpate por tres cosas. La primera, seguir tu plan, ese es el más importante. Lo segundo, revisar tu journal. Y lo tercero, eliminar todo el ruido de redes sociales" [`fSQbP8vxoKk` 05:12–05:43, EXPLÍCITO]. Añade un **reto de 30 días sin romper ninguna regla** [00:32, 12:24–12:54] y pide buscar la sensación de haber operado bien al cerrar el mercado, no solo el resultado [12:54–13:56]. El desarrollo completo está en `08_PSICOLOGIA_ERRORES.md` §16.
+
+---
+
+## 20. Noviembre 20 — Filtro de calendario: Opex (`eHoSWGJ8q8I`, 2026-11-20)
+
+Al bloque de filtros de calendario del Día 10 (No News Monday, Bank Holiday, FOMC, NFP/CPI) se añade un caso observado en un recap: **día de Opex**. "Es el vencimiento de opciones, por lo tanto, no me gusta" [`eHoSWGJ8q8I` 00:02]; "un día donde el precio suele moverse muy mal, suele haber mucha volatilidad, muchos movimientos raros" [00:34]; "directamente he querido evitar la sesión" [01:04–01:35]. Es un solo ejemplo; no se documenta si aplica a todas las sesiones o a los vencimientos trimestrales. Ver `11_PREGUNTAS_ABIERTAS.md` §14.

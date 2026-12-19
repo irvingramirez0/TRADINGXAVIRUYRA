@@ -3,14 +3,14 @@ tipo: "regla"
 titulo: "Si el precio no toca equilibrium, no se opera"
 title: "Si el precio no toca equilibrium, no se opera"
 confianza: "explícito"
-estado: "vigente"
+estado: "obsoleta"
 video: "56ES-W1d0xw"
 timestamp: "10:40"
 id: 166
 version: 1
 ---
 
-> **Confianza:** explícito · **Estado:** vigente · **Versión:** 1
+> **Confianza:** explícito · **Estado:** obsoleto · **Versión:** 1
 - **Clase del bootcamp:** [[../bootcamp/dia-19|Día 19 — Equilibrium (premium y discount)]]
 
 ## Descripción
@@ -57,6 +57,14 @@ Día 19 [10:40–11:11].
 
 - [[fair-value-gap-fvg|Fair Value Gap (FVG)]]
 - [[equilibrium-premium-descuento|Equilibrium (premium/descuento)]]
+
+## Reemplaza a
+
+- [[no-exigir-perfeccion-en-el-equilibrium|No exigir perfección en el equilibrium]]
+
+## Reemplazada por
+
+- [[no-exigir-perfeccion-en-el-equilibrium|No exigir perfección en el equilibrium]]
 
 ## Evidencia
 

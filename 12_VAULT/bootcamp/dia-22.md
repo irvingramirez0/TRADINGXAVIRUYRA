@@ -13,7 +13,7 @@ duracion: "13:34"
 
 
 
-> **Clase 22 de 29** · Duración 13:34 · **Vídeo:** `RHPEmfRGkw8`
+> **Clase 22 de 40** · Duración 13:34 · **Vídeo:** `RHPEmfRGkw8`
 
 > [!note] Apunte del curriculum (cuando se catalogó)
 > Evidencia psicológica y de gestión; break-even en key levels/zonas de conflicto [11:52].

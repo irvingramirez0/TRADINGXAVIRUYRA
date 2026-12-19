@@ -11,6 +11,7 @@ version: 1
 ---
 
 > **Confianza:** explícito · **Estado:** vigente · **Versión:** 1
+- **Clases del bootcamp:** [[../bootcamp/dia-38|Día 38]] · [[../bootcamp/dia-39|Día 39]]
 
 ## Descripción
 
@@ -52,8 +53,16 @@ No hacerlo si son las únicas cuentas.
 
 Documento 07.
 
+### Conceptos relacionados
+
+- [[reglas-de-la-cuenta-de-fondeo-mll-dll-consistencia-eod-trailing|Reglas de la cuenta de fondeo (MLL, DLL, consistencia, EOD trailing)]]
+
 ## Evidencia
 
 - «3.600 de TP, día de 150, día de 300, día de 150, día de 150, max payout de 2.000 dólares» — `6FkSzKDvlX0` @ 01:07 (explícito)
+- «5 días de más de 100 dólares... para las cuentas de 50.000 son días de 150 dólares» — `cuGGWUk_kZI` @ 09:03 (explícito)
 - «Paráfrasis: TP de $3.250 más cuatro días de $150; max payout ~$2.000.» — `ndABd2MECBA` @ 10:27 (explícito)
+- «Las reglas que tienen estas cuentas para que tú retires son 5 días. 5 días de 150 dólares o más» — `FGQl_qAAn_8` @ 14:34 (explícito)
+- «mínimo retiro son 500 dólares en las cuentas de 50.000» — `FGQl_qAAn_8` @ 15:37 (explícito)
+- «el máximo que tú puedes retirar... son 2000 $» — `FGQl_qAAn_8` @ 16:41 (explícito)
 

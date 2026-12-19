@@ -1,7 +1,7 @@
 # 08 — PSICOLOGÍA, DISCIPLINA Y ERRORES
 
 **Estado:** vigente.
-**Última actualización:** 2026-11-12
+**Última actualización:** 2026-11-21
 **Fuente principal:** Bootcamp Día 1 `t9rcx-dDGvA` (2026-10-26), Día 3 `NDVbDdE5TW0` (2026-10-28), Día 5 `mBHtx-BfWWg` (2026-10-30), Día 7 `GO9GLSF_vLo` (2026-11-01), Día 9 `WHz8ySmAcnQ` (2026-11-03), Día 12 `ZOxEUWwDSoQ` (2026-11-06), Día 14 `eH7QCo2d0TU` (2026-11-08), Día 16 `djkeIcfNGgs` (2026-11-10), Día 18 `2kBd2-bLuwU` (2026-11-12).
 **Fuentes de contraste:** `6FkSzKDvlX0` (2026-05-19), `Imr4TPKUD-c` (2026-09-25), `OdljBowQurk` (2026-10-22), `5aBdJLMDGJc` (2026-05-16).
 
@@ -651,8 +651,20 @@ No es indecisión: es actualizar la hipótesis cuando cambia la evidencia.
 45. **Un día rojo es un día más del tablero; no gamblear para recuperarlo.** El primer día rojo tras una racha toca el ego; intentar volver a verde el mismo día lleva a doblar el riesgo y quemar la cuenta [ `ygJya0srm8g` 05:47–06:49].
 46. **Tras un error humano, no encadenar rupturas de reglas.** Un trade malo puede pasar; el problema es la reacción de "ya que rompí una, rompo todas" [ `ygJya0srm8g` 08:23–09:25].
 47. **Al equivocarse: aceptar el error, recordar que se puede volver, preguntar qué hacer la próxima vez y apagar el ordenador** [ `ygJya0srm8g` 09:25–09:56].
+48. **La psicología va primero y no se salta:** quien no esté dispuesto a estudiarla no debería empezar en el trading [ `t9rcx-dDGvA` 01:33–02:04, 08:44–09:16].
+49. **El trading no es rápido ni un atajo para hacerse millonario:** hay gente que lleva años sin ganar o arruinada; hay que tomárselo como un trabajo serio [ `t9rcx-dDGvA` 11:18–11:48; `NDVbDdE5TW0` 07:16–07:46].
+50. **Escribir objetivos a largo y corto plazo en una libreta**, con los segundos expresados como acciones concretas y no como afirmaciones vacías [ `NDVbDdE5TW0` 01:36–02:06].
+51. **Revisar las pérdidas es el objetivo que más hace mejorar:** él lo señala como el punto sin el cual no habría conseguido nada [ `NDVbDdE5TW0` 05:13].
+52. **El estancamiento se sale con journal y aprendizaje de errores**, no esperando: "no esperéis que las cosas cambien sin que vosotros hagáis nada" [ `eoUPglbL4Ss` 02:36–03:38].
+53. **Los años en trading no son un mérito:** si tras 10 años no se gana, lo que muestra es que no se aprende de los errores, no se siguen las reglas o no se trata el trading como un trabajo [ `eoUPglbL4Ss` 03:07–04:08].
+54. **Para que el trading llegue lo antes posible, eliminar la prisa:** el plazo realista sigue siendo mínimo uno o dos años [ `eoUPglbL4Ss` 04:08–05:09].
+55. **La prueba de que el trading funciona es el backtesting propio**, no la opinión de otros ni los exposes [ `eoUPglbL4Ss` 05:09–07:44].
+56. **La dificultad está en la psicología y la gestión del dinero**, no en leer el mercado [ `eoUPglbL4Ss` 07:44–08:15].
+57. **Mentalidad del 1%:** asumir que muy poca gente gana y decidir ser de esa minoría, sin que la estadística sirva de excusa para no intentarlo [ `eoUPglbL4Ss` 08:46–10:27].
 
 **Certeza:** EXPLÍCITO en todas; la lista como conjunto es una síntesis.
+
+**Nota de trazabilidad (2026-11-22):** las reglas 48–51 estaban descritas en este documento desde el análisis del Día 3, pero no tenían evidencia registrada en la base. Se añadieron las evidencias y las filas de `rules` correspondientes; el documento 03 de evidencia de este archivo sigue siendo la referencia narrativa, y la base es la fuente auditable.
 
 ---
 
@@ -687,6 +699,8 @@ No es indecisión: es actualizar la hipótesis cuando cambia la evidencia.
 | Cambiar de estrategia por redes o por un expose | `ZOxEUWwDSoQ` [04:41–05:44] | EXPLÍCITO |
 | Añadir conceptos porque otros los sugieren | `ZOxEUWwDSoQ` [03:39] | EXPLÍCITO |
 | Permanecer en la fase de gambling sin extraer la lección | `ZOxEUWwDSoQ` [05:44–06:47] | EXPLÍCITO |
+| Los años en trading como mérito | `eoUPglbL4Ss` [03:07–03:38] | EXPLÍCITO |
+| Dejarse llevar por el ruido externo (opiniones/exposes) | `eoUPglbL4Ss` [05:09–07:44] | EXPLÍCITO |
 
 ---
 
@@ -709,6 +723,7 @@ La psicología es la parte más estable de su metodología. No hay correcciones 
 | 2026-11-10 | `djkeIcfNGgs` | Día 16: check-in; rachas psicológicas normales; mecanizar por horas; independencia del contenido ajeno; parar 3 días o una semana tras una mala racha. |
 | 2026-11-12 | `2kBd2-bLuwU` | Día 18: FOMO; no entrar si la estrategia no se presenta; el backtesting no tiene FOMO; saltarse una regla y ganar refuerza el hábito; pregunta previa "¿me enfadaría si pierdo?". |
 | 2026-11-14 | `ygJya0srm8g` | Día 20: ego tras una racha ganadora; la muestra de un mes no es significativa y el win rate tiende a volver al del backtesting; caso personal de 23 TP y pérdida de todas las cuentas en 35 s; mantener el riesgo, no replicar cuentas en exceso, aceptar el día rojo, no encadenar rupturas y protocolo de cierre. |
+| 2026-12-05 | `eoUPglbL4Ss` | Día 37: ciclo motivación–estancamiento; los años en trading no son un mérito; eliminar la prisa y plazo mínimo orientativo de 1–2 años; backtesting como prueba personal frente al ruido externo; la dificultad es psicología y gestión, no leer el mercado; mentalidad del 1 %. |
 
 **Versión vigente:** la del bootcamp (octubre–noviembre 2026), que integra y ordena lo anterior.
 
@@ -736,6 +751,10 @@ La psicología es la parte más estable de su metodología. No hay correcciones 
 - **Bajar el riesgo tras una racha:** dice que tiene sentido para quien lo hace, pero su práctica es mantenerlo. No da un criterio para elegir entre mantener y bajar [ `ygJya0srm8g` 04:13–04:45]. **INFERIDO / NO CONFIRMADO.**
 - **"Replicar cuentas en exceso":** no define un número máximo de cuentas ni un criterio de escala; solo dice que él no lo hace [ `ygJya0srm8g` 07:21–08:23]. **NO CONFIRMADO.**
 - **El caso de las cuentas perdidas en 35 segundos:** es un relato biográfico suyo, sin extracto ni métricas auditadas; se usa como ejemplo, no como dato verificable [ `ygJya0srm8g` 03:10–04:13].
+- **El "1 %":** es una estimación retórica, sin fuente ni criterio de pertenencia; no se usa como dato ni como promesa [ `eoUPglbL4Ss` 09:18–10:27]. **NO CONFIRMADO.**
+- **Plazo mínimo de 1–2 años:** lo presenta como orientación, no como protocolo; no dice qué hitos permiten pasar de fase ni cómo se mide el progreso [ `eoUPglbL4Ss` 04:08–05:09]. **NO CONFIRMADO.**
+- **"Main character" / confianza:** el marco actitudinal no tiene criterio operativo; no se traduce en una regla de tamaño, frecuencia o selección de trades [ `eoUPglbL4Ss` 08:46–09:18]. **NO CONFIRMADO.**
+- **Gestión de riesgo y cuentas de fondeo:** anunciadas para los siguientes vídeos; el contenido no está en el corpus [ `eoUPglbL4Ss` 00:32–01:03].
 
 ---
 
@@ -755,5 +774,197 @@ La psicología es la parte más estable de su metodología. No hay correcciones 
 12. El miedo a perder: diagnosticarlo (¿riesgo alto o desconfianza?) y aplicar la solución correspondiente (bajar riesgo / backtesting y diario), un problema por semana.
 13. Gambling y trading: la diferencia es seguir el plan; la apuesta existe, la ventaja está en la muestra. La fase de ruptura inicial es formativa, no una excusa, y se acorta con backtesting, demo y evaluación.
 14. El ego tras una racha ganadora: la muestra de un mes no es significativa; mantener el riesgo, no replicar cuentas en exceso, aceptar el día rojo y no encadenar rupturas tras un error.
+15. El ciclo motivación–estancamiento y la mentalidad del 1 %: usarlos para encuadrar el proceso y la actitud, nunca como métrica, promesa de resultado ni sustituto del backtesting.
 
 No enseñar psicología como motivación vacía. Enseñarla como **conjunto de reglas operativas** verificables en el diario.
+
+---
+
+## 13. Actualización — Bootcamp Días 22, 24 y 27
+
+### Aceptar una pérdida que cumple el sistema (Día 24)
+
+Xavi separa **trade perdedor** de **trade mal ejecutado**. Un trade puede cumplir todos los parámetros y aun así tocar el stop; usa como ejemplo hipotético una muestra de 10.000 trades al 71% de acierto, donde el 30% de trades conformes pierden [`9QkzkdspTko` 02:38–03:41]. El 71% y los 10.000 trades son un ejemplo inventado para explicar el principio, no una métrica comprobada de su sistema.
+
+Advierte que buscar después de cada pérdida un pequeño detalle para cambiar la estrategia puede producir ajustes que se contradicen. Propone valorar qué había a favor y en contra, comprobar si el trade cumplía el sistema y seguir la muestra sin sobreanalizar cada stop [`9QkzkdspTko` 03:41–05:14]. Al perder en directo ese día, cerró la sesión; es su respuesta observada, no una regla universal de cierre después de cualquier stop [`9QkzkdspTko` 01:07–02:08].
+
+**Certeza:** EXPLÍCITO en aceptar pérdidas estadísticas y evitar ajustes post hoc; OBSERVADO en que cerró su sesión ese día.
+
+### Usar el journal para corregir con datos (Día 27)
+
+Xavi define el journal como registro de **todas** las operaciones —backtesting, demo y cuentas fondeadas—, las emociones y la evolución del trader. Recomienda empezarlo desde los primeros trades y completarlo cada día, incluso cuando se ha roto una regla [`5Nn4woC6xrI` 01:37–03:42].
+
+Los campos que muestra incluyen fecha/día, resultado, riesgo, RR, análisis HTF/LTF, hora, checklist personalizada, emociones e imágenes de las temporalidades relevantes; las imágenes ayudan a reconstruir después el contexto completo [`5Nn4woC6xrI` 08:04–15:36]. Recomienda hacerlo cuando uno esté más tranquilo el mismo día, y revisar errores semanalmente y resultados al final del mes [`5Nn4woC6xrI` 10:11–11:13, 27:21–27:53]. La rutina personal de mañana es opcional. Notion es solo su ejemplo de herramienta; no forma parte del método.
+
+La revisión busca patrones que permitan **hacer menos**: por ejemplo, dejar una hora/día o estructura de entrada si la propia muestra muestra resultados repetidamente peores. Xavi cuenta que, al revisar imágenes, identificó seis pérdidas en un mismo patrón de caída fuerte y primer IFVG alcista; el caso es su relato personal, no una prueba estadística auditada [`5Nn4woC6xrI` 29:27–31:34, 32:35–33:39]. Recomienda centrarse en un error por semana en vez de intentar corregirlos todos a la vez [`5Nn4woC6xrI` 27:53–28:55].
+
+**Certeza:** EXPLÍCITO en la composición y revisión del journal, el foco gradual y el análisis de patrones; el resultado del ejemplo personal es NO VERIFICADO independientemente.
+
+### Confianza y gestión emocional (Día 22)
+
+El Día 22 reitera que la confianza debe apoyarse en haber visto la estrategia funcionar en backtesting, no en opiniones de redes, y que la mejora viene de revisar errores y trabajar la psicología [`RHPEmfRGkw8` 02:06–03:09, 09:20–10:50]. Es una reiteración y ejemplo personal, no una nueva medida de confianza.
+
+Para el trade abierto, dice que el break-even y el cierre se basan en key levels/zonas de conflicto, no en dólares flotantes ni en miedo; también advierte de cerrar antes del target solo por ver una ganancia cercana al objetivo monetario [`RHPEmfRGkw8` 11:21–12:54]. La frase del subtítulo sobre dejar el trade sin tocar contiene omisiones, así que se conserva solo la regla clara sobre estructura frente a emoción/dólares.
+
+**Certeza:** EXPLÍCITO en la decisión de no mover BE ni cerrar por dólares/emoción; reiteración de principios ya documentados.
+
+### El ciclo de la primera pérdida y la disciplina cerca del objetivo (Día 35)
+
+Al comentar el calendario de una evaluación de fondeo, Xavi describe la secuencia psicológica que más cuentas rompe: "empieza la evaluación ganando… martes, pierde. Aquí el 70 % de las personas intentan recuperar la pérdida y acaban perdiendo la cuenta el segundo día" [`edF6Tay8FrY` 32:49, EXPLÍCITO]. Añade que, tras la pérdida, algunos dejan de operar por miedo y otros recuperan la disciplina y siguen el sistema [33:20, EXPLÍCITO]. Cerca del objetivo —a 300 $ de pasar la cuenta— señala la tentación de operar de más el jueves o el viernes para cerrarla antes del fin de semana; su respuesta en backtesting es no operar si no hay una buena operación [33:20–33:50, EXPLÍCITO].
+
+El "70 %" es una estimación suya de experiencia, no un dato medido; se registra como EXPLÍCITO en la afirmación, NO CONFIRMADO como estadística. No se convierte en regla numérica de gestión.
+
+**Certeza:** EXPLÍCITO en la descripción del patrón y en la conducta recomendada; la cifra es una estimación personal.
+
+---
+
+## 14. Actualización — Bootcamp Día 37: "1%" (2026-12-05)
+
+El Día 37 (`eoUPglbL4Ss`, 2026-12-05, 11:47) es un episodio corto de psicología grabado fuera del estudio, que él mismo presenta como improvisado [00:00–01:03]. No añade estrategia ni corrige ninguna regla técnica: ordena el momento psicológico del alumno que ya ha visto toda la estrategia y todavía no ha empezado a operar.
+
+### 14.1. El ciclo motivación–estancamiento
+
+> "En el trading lo que os va a pasar es que siempre motivación, estancamiento, motivación, estancamiento. ¿Y el problema cuál es? Que muchas veces el estancamiento dura un montón." — `eoUPglbL4Ss` [02:36–03:07]
+
+La salida del estancamiento no es esperar: es "aprender de vuestros errores, hacer journal, no esperéis que las cosas cambien sin que vosotros hagáis nada" [03:07–03:38]. Es la misma mecánica del Día 7 (el bucle y el autoengaño) y del Día 9 (diario que se revisa), aplicada al momento posterior al bootcamp.
+
+**Certeza:** EXPLÍCITO.
+
+### 14.2. Los años en trading no son un mérito
+
+> "Hay mucha gente que me dice: Xavi, llevo 10 años haciendo trading y no gano dinero. Y parece un flex... pero realmente es ridículo." — `eoUPglbL4Ss` [03:07–03:38]
+
+Lo que esos años revelan, según él, es lo contrario de un mérito: no ser capaz de aprender de los errores, no seguir las reglas, no dejar de gamblear y no tratar el trading como un trabajo [03:38–04:08]. No es una regla operativa nueva; es un criterio para interpretar el tiempo invertido.
+
+**Certeza:** EXPLÍCITO.
+
+### 14.3. La prisa y el plazo realista
+
+> "Si vosotros queréis que el trading salga lo más rápido posible, lo que tenéis que hacer es eliminar el querer hacerlo rápido... para hacerlo lo más rápido posible... ya siguen siendo mínimo un año, dos años." — `eoUPglbL4Ss` [04:08–04:38]
+
+La vía "rápida" que describe es seguir las reglas, aprender de los errores y obsesionarse [04:38–05:09]. Complementa la regla del Día 7: allí el problema era fijar un plazo de resultado; aquí añade el orden de magnitud mínimo (uno o dos años) y la paradoja de que eliminar la prisa es lo que acelera el proceso.
+
+**Certeza:** EXPLÍCITO en la frase y en el plazo orientativo. El "mínimo un año, dos años" es una estimación suya, no un protocolo cerrado: NO CONFIRMADO como criterio de paso.
+
+### 14.4. El backtesting como prueba personal y el ruido externo
+
+> "La única manera o la única forma en la que yo sabía que el trading funcionaba era a través del backtesting." — `eoUPglbL4Ss` [06:11–06:42]
+
+> "¿Qué más me da que me digan que el trading no funciona si estoy viendo yo que funciona?" — `eoUPglbL4Ss` [07:14–07:44]
+
+El blanco son las opiniones externas —"el trading es gambling", "han exposeado a tu mentor", "ICT no funciona"— y también los amigos que decían que no funcionaba [05:09–07:44]. Su respuesta no es discutir: es backtestear uno mismo y comprobar si funciona [07:44–08:15]. Es la misma regla del Día 12 (no cambiar por redes o exposes) con un añadido: el backtesting es la única prueba que él acepta como propia.
+
+**Certeza:** EXPLÍCITO. La frase "han exposeado" se refiere a TJR, como en el Día 12; no se identifica a la persona del expose actual.
+
+### 14.5. La dificultad está en la psicología, no en leer el mercado
+
+> "La gestión, la habilidad y lo que es leer el mercado, no es algo tan difícil... la psicología, el no gamblear, el tener una gestión adecuada con tu dinero... eso es algo que vas aprendiendo con el tiempo." — `eoUPglbL4Ss` [07:44–08:15]
+
+Reitera la prioridad pedagógica del Día 1: la estrategia se aprende; lo difícil es ejecutarla sin romper el plan. Su resumen del proceso es el ya documentado: "miro primero temporalidades altas, luego intermedias, luego pongo condiciones, luego ejecuto" [08:15–08:46].
+
+**Certeza:** EXPLÍCITO; el resumen del proceso coincide con `09_PROCESO_ANALISIS.md` §17.
+
+### 14.6. La mentalidad del 1%
+
+> "Hay un 1% de gente que triunfa y eso es en todo... ¿para qué te va a tirar atrás lo del trading si es igual que en todo en la vida?" — `eoUPglbL4Ss` [09:18–10:27]
+
+El argumento es estadístico y retórico a la vez: medicina, empresas, derecho, fútbol, baloncesto, YouTube; en todo hay un 1% que destaca. La conclusión que propone es de actitud: "si hay poca gente, yo voy a ser esa persona", creerse "el main character" de su vida [08:46–09:18]. No da una definición operativa del 1% ni un criterio para medir si uno pertenece a él.
+
+**Certeza:** EXPLÍCITO en la afirmación y en el marco mental; el "1%" es una estimación retórica, NO CONFIRMADO como dato.
+
+### 14.7. Anuncios
+
+Dice que no pudo grabar los vídeos que tenía previstos y que la **gestión de riesgo** y las **cuentas de fondeo** quedan para los siguientes días [00:32–01:03]. Son dos de los vacíos documentados en `11_PREGUNTAS_ABIERTAS.md` (§1.4 y el proceso de evaluación): la clase de gestión de riesgo puede cerrar el stop exacto y el tamaño de posición; la de cuentas de fondeo, el proceso de evaluación.
+
+**Certeza:** EXPLÍCITO como anuncio; el contenido no está en el corpus.
+
+---
+
+## 15. Actualización — Bootcamp Día 39: gestión de riesgo y comparación (2026-12-07)
+
+El Día 39 (`cuGGWUk_kZI`, 2026-12-07, 21:12) es la clase de gestión de riesgo de la primera cuenta fondeada. No es una clase de psicología, pero contiene tres ideas que encajan con esta capa y que conviene no perder.
+
+### 15.1. No compararse con el trader que se ve en redes
+
+> "Cuando estás empezando es superfácil ver cómo Xavi Ruira en Instagram te enseña cómo pasa 20 cuentas en 2 días... No. ¿Por qué? Porque el Xavi tiene más dinero, el Xavi tiene más experiencia... cuando él estaba en tu situación no estaba haciendo lo que está haciendo ahora él." — `cuGGWUk_kZI` [02:38–03:09]
+
+La comparación con alguien que muestra resultados de otra fase lleva a copiar una agresividad que no corresponde al momento del alumno. Es la misma advertencia del Día 7 (la prisa) y del Día 20 (el ego y las rachas), aplicada al tamaño de cuenta y al número de evaluaciones.
+
+**Certeza:** EXPLÍCITO.
+
+### 15.2. Primero la habilidad; el dinero es consecuencia
+
+> "No hay prisa y nos centramos en construir la habilidad... Ahora mismo dejamos el dinero de lado, dejamos todo de lado y nos centramos en aprender a hacer trading." — `cuGGWUk_kZI` [03:09–03:41]
+
+El plan de la primera cuenta (25k, 250–300 $ de riesgo, un trade al día, una sesión, un stop loss) está diseñado para aprender, no para maximizar el payout. Si el día está confuso, la instrucción es apagar el ordenador [07:31]. La prisa por pasar la cuenta se trata como un error de conducta, no como una virtud.
+
+**Certeza:** EXPLÍCITO.
+
+### 15.3. No perseguir al amigo que pasa la cuenta gambleando
+
+Xavi cuenta que le ha pasado: empezar a la vez que un amigo, ver que el amigo pasa una cuenta gambleando y sentir la presión de hacer lo mismo; el resultado fue perder la cuenta y comprar otra [08:03]. La regla que extrae es la misma del Día 14: no convertir la comparación en una escalada de riesgo.
+
+**Certeza:** EXPLÍCITO; es un ejemplo personal, no una regla operativa nueva.
+
+### 15.4. La prop firm como casino
+
+En el Día 38 (`FGQl_qAAn_8`) describe las cuentas de fondeo como un casino en el que "la casa siempre gana" y los payouts se pagan con el dinero de los exámenes fallidos [04:07–05:09]. No es una excusa para gamblear: es una advertencia sobre el modelo de negocio y sobre la necesidad de elegir firmas con historial de pagos. Se registra aquí porque conecta con la idea del Día 12: el trading es una apuesta, pero la ventaja está en la muestra y en el plan, no en el casino.
+
+**Certeza:** EXPLÍCITO.
+
+**Límite.** El Día 39 no añade una regla psicológica nueva de ejecución; refuerza las ya documentadas. La única precisión operativa es la del apartado 15.3: la comparación con otros puede llevar a romper el plan de riesgo.
+
+---
+
+## 16. Diciembre 17 — ruido, una cuenta y el reto de 30 días (`fSQbP8vxoKk`, 2026-12-17)
+
+Vídeo de psicología sin cortes, fuera del bootcamp. No cambia la metodología técnica; refuerza y concreta la capa de disciplina.
+
+### 16.1. El problema: distraerse con cuentas, descuentos y vídeos
+
+Xavi describe a mucha gente que nunca ha retirado y no ha pasado más de tres evaluaciones, pero que se concentra en ver más vídeos de estrategia, buscar empresas con más descuentos, comprar más cuentas o probar gestiones de riesgo distintas [00:32–01:03]. Lo equipara al **strategy hopping**: "el famoso strategy hopping, que significa cuando no paras de cambiar de estrategia, pues esto es lo mismo" [01:03–01:33]. El diagnóstico: "Va a pasar 6 meses y vas a estar en el mismo sitio. Va a pasar un año y vas a estar en el mismo sitio" [01:33–02:04].
+
+La pregunta que propone es concreta: cuántas cuentas has quemado **siguiendo tu plan**, entendiendo por plan uno backtesteado "mínimo... 2 años", probado en prop firm y en demo [01:33–02:05]. Su respuesta es cero: "Con una buena gestión de riesgo, es imposible" [02:05–02:37]. Cuenta que él tardó 12 meses en pasar su primera cuenta de fondeo y que quemó todas las evaluaciones por su comportamiento —riesgo excesivo, FOMO, cerrar antes, cambiar la gestión, cambiar la estrategia—, no por la estrategia [02:37–03:37]. Es un dato biográfico, no una regla.
+
+### 16.2. Empezar con una cuenta y una empresa
+
+- "No te hace falta tener más de una sola cuenta al principio. Más de una sola cuenta no te hace falta" [04:08–04:39].
+- "Si estás empezando, tienes que ir solo con una cuenta y una empresa" [08:16–08:47].
+- Escalado dentro de la misma empresa: "Es una empresa, una cuenta. Sacas payout, misma empresa, dos cuentas. Y con la misma hasta que no tengas cinco cuentas" [04:39].
+- "No empieces a copiar cuentas porque es que vas a perderlo" [04:39–05:12].
+
+La cifra de "con cinco cuentas de una sola empresa puedes estar sacándole más de 10.000 al mes" [04:39] es una afirmación suya, **NO CONFIRMADA**.
+
+### 16.3. Las tres prioridades
+
+Si ya hay estrategia, horas de backtesting y un win rate decente: "preocúpate por tres cosas. La primera, seguir tu plan, ese es el más importante. Lo segundo, revisar tu journal. Y lo tercero, eliminar todo el ruido de redes sociales" [05:12–05:43]. Añade que no hace falta pedir aprobación de cada trade: "¿Yo por qué tengo más seguidores y gano más dinero voy a tener la razón?" [06:14–06:45]. Cada trader puede tener un sistema de entrada distinto y seguir siendo válido si le funciona y lo tiene backtesteado [06:14–06:45].
+
+### 16.4. "Si nada cambias, nada cambia" y el reto de 30 días
+
+"Si tú no cambias la manera de hacer las cosas, no va a cambiar la situación en la que estás" [10:21–10:51]. Los años por sí solos no arreglan nada: "Puedes estar 10 años sin ver un euro y perdiendo dinero" [10:51–11:22]. Propone un **reto de 30 días sin romper ninguna regla** [00:32] y busca como objetivo la sensación de haber hecho las cosas bien al cerrar el mercado, "independientemente de si has ganado o perdido" [12:24–12:54].
+
+### 16.5. Dudar en negativo
+
+Si al entrar el trade empieza a ir en negativo y dan ganas de cerrarlo, "es un mal trade. Es un trade en el que no deberías estar". Pero la respuesta no es cerrarlo por impulso: "tienes que levantar las manos, dejar que el trade haga lo suyo y si se va al stop loss, lo apuntas en el journal y aprendes" [12:54–13:25]. Quiere que el trade guste aunque acabe en stop: "Me ha ido al stop, era un buen trade... Ya está" [13:25–13:56].
+
+**Certeza:** EXPLÍCITO en todas las formulaciones. La cifra de 10.000 $/mes y el "mínimo 2 años" de backtesting son afirmaciones del autor; este último entra en tensión con el "mínimo un año" del Día 36 (ver `11_PREGUNTAS_ABIERTAS.md` §14).
+
+---
+
+## 17. Noviembre 11–24 — psicología observada en recaps y vlog (incorporado 2026-12-19)
+
+Estos tres vídeos no son clases de psicología, pero muestran la conducta en vivo. Se registran como OBSERVADO salvo cuando la formulación es literal.
+
+### 17.1. Operar en directo delante de público (`O-bX4mfGQwo`, 2026-11-18)
+
+Primer stop en directo ante más de mil personas. Reconoce que "la sensación cambia mucho" y que sabe que hay gente que puede perder dinero copiándole [09:19–09:50]. Al día siguiente nota la presión de no poder hacer otro stop en live: "no puedo hacer stop loss en live otra vez, dos veces seguidas" [10:20–10:51]. Es una fuente de presión autoimpuesta, no una regla operativa. El trade lo cerró con riesgo pequeño: "he arriesgado súper poco de forma en directo" [08:47].
+
+### 17.2. Aceptar el break-even y no perseguir (`0eNJIAZ8Alk`, 2026-11-11)
+
+Tras mover a break-even en una zona de conflicto, el precio vuela sin él: "Se ha hecho break even y ha volado sin nosotros. Eso es muy mala suerte, pero hay veces que pasa" [05:41]. Reconoce que el análisis fue bueno y aun así perdió [07:46–08:18]. Sobre las emociones: "cuando pierdo un trade tengo ganas de entrar y spamear a contratos y a cosas, pero no lo hago... yo tengo [emociones], pero la cosa es que no reacciono entre ellas" [11:00]. Refuerza la separación entre emoción y conducta ya documentada en el Día 14.
+
+### 17.3. Cerrar el trade que rompe las reglas (`lhQcPFVQdNs`, 2026-11-24)
+
+Entra por impulso, se da cuenta al instante y cierra: "tal como he entrado he dicho, Xavi, no, tienes que seguir tus reglas" [00:02]. Aunque el precio acabó yendo al TP, prefiere la pérdida: "mejor haberme quedado con la pérdida y no haberme llevado ese mal hábito de conseguir un take profit saltándome las reglas" [00:33]. Se registra como regla nueva en `populate_kb.py`.
+
+**Certeza:** OBSERVADO en 17.1 y 17.2 (conducta mostrada); EXPLÍCITO en 17.3 (lo formula como decisión consciente).

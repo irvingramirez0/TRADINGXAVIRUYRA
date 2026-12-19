@@ -402,4 +402,14 @@ No empezar por "qué es BSL/SSL" en abstracto. El orden que él usa en el Día 6
 9. Reglas de exclusión: no operar contra equal highs/lows ni contra NWOG/NDOG; no poner el stop en una LRL.
 10. Deberes: marcar swings, BSL/SSL y los cinco tipos de liquidez en rangos.
 
+---
+
+## 15. Actualización 2026-12-04 — alta/baja resistencia y alto protegido (Día 34)
+
+El Día 34 formula la liquidez desde el punto de vista del stop y del objetivo: "en tu stop loss quieres tener alta resistencia y en tu take profit baja resistencia" [`QXdfdN2QMbI` 03:09–03:39, EXPLÍCITO]. **Baja resistencia (BR)** es la low resistance liquidity ya documentada: muchos altos/bajos alineados que no se han quitado entre sí; **alta resistencia (AR)** son los altos protegidos [03:09–03:39, EXPLÍCITO]. La transcripción automática escribe "AR y B" y "BR"; se conserva la explicación inmediata del propio Xavi.
+
+**Alto protegido — definición y criterios.** "Un alto protegido es un alto que no queremos que el precio vuelva a revisitar" [`QXdfdN2QMbI` 03:39, EXPLÍCITO]. Se reconoce por tres vías: (1) se ha tocado un key level; (2) en una apertura de las 10 con open high se espera un low close, de modo que el high de esa vela no debería visitarse [03:39, EXPLÍCITO]; (3) son altos creados dentro de key levels que, una vez creados, dejan baja resistencia al lado contrario [03:39–04:09, EXPLÍCITO]. Esto amplía la razón operativa del Día 30 ("ya no tienen la necesidad de manipular otra vez" [`bA8NOWbfI-o` 29:19–29:50]) y mantiene el criterio de que la identificación exacta se afina con backtesting [04:09, EXPLÍCITO]; no hay umbral métrico.
+
+**Uso en el trade.** El stop se coloca por encima del alto protegido y el objetivo en la baja resistencia (LRL / sell side liquidity) [`QXdfdN2QMbI` 13:08–14:12, EXPLÍCITO en el ejemplo]. Si el alto protegido está dentro del stop, el trade se descarta: en el contraejemplo de las 9:44, "tienes un key level en tu stop loss" es uno de los tres motivos para no entrar [17:24–17:56, EXPLÍCITO]. Se mantiene la regla previa de no poner el stop en una LRL.
+
 Seguir ese orden, no el de un temario ICT.

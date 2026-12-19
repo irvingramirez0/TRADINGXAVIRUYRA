@@ -13,7 +13,7 @@ id: 66
 ---
 
 > **Confianza:** explícito · **Estado:** vigente · **Categoría:** CONTEXTUAL
-- **Clase del bootcamp:** [[../bootcamp/dia-05|Día 5 — Tiempo (psicología)]]
+- **Clases del bootcamp:** [[../bootcamp/dia-05|Día 5]] · [[../bootcamp/dia-39|Día 39]]
 
 ## Definición
 
@@ -30,6 +30,7 @@ Empezar con NQ/ES por el tamaño de la cuenta.
 ## Evidencia
 
 - «Paráfrasis: para empezar, MNQ y MES; misma metodología, menos riesgo.» — `mBHtx-BfWWg` @ 00:35 (explícito)
+- «el MNQ... micro nasdak... y el NQ... nasdak mini» — `cuGGWUk_kZI` @ 12:40 (explícito)
 
 ## Fragmentos visuales
 

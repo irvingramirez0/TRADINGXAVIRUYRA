@@ -67,6 +67,6 @@ Fuente: recap del vídeo. No es un trade A plus: lo A plus son las condiciones.;
 
 - [[judas-swing-acumulacion-manipulacion-distribucion|Judas Swing: acumulación → manipulación → distribución]]
 - [[si-se-invierte-el-fvg-de-1h-no-buscar-po3-alcista|Si se invierte el FVG de 1H, no buscar PO3 alcista]]
-- [[po3-requiere-htf-pd-array-de-15m-o-mas|PO3 requiere HTF PD array de 15m o más]]
-- [[stacked-po3-esperar-el-siguiente-open-de-15m|Stacked PO3: esperar el siguiente open de 15m]]
+- [[la-manipulacion-debe-tocar-un-key-level-en-el-judas|La manipulación debe tocar un key level en el Judas]]
+- [[excepcion-de-inversion-baja-solo-en-judas-swing|Excepción de inversión baja solo en Judas Swing]]
 

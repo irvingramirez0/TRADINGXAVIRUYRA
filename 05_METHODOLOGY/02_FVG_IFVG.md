@@ -455,3 +455,16 @@ Después, el vídeo de estrategia 2026:
 No empezar por "IFVG" sin haber explicado antes qué es un FVG y qué significa inversión.
 
 **Secuencia del Bootcamp Día 8:** definición (tres velas, mechas, tamaño) → FVG como imán → respeto (cierre de cuerpo, mecha indiferente) → invalidación en la temporalidad del FVG → mención del IFVG como FVG invertido. Cierra anunciando "liquidez parte dos" [ `1McPSXSSR48` 20:18–20:43].
+
+---
+
+## Anexo 2026-12-19 — Calidad del IFVG en un recap (`O-bX4mfGQwo`, 2026-11-18)
+
+En el trade recap del 2026-11-18, Xavi explica un stop delante de público y señala dos pegas a su propia entrada con un IFVG de 30 segundos:
+
+- "el invers de 30 segundos ha sido un poco débil. Como veis, hemos dejado mitad de la vela mecha... de hecho, la mecha es más grande que el cuerpo, eso suele ser una mala señal" [`O-bX4mfGQwo` 07:46–08:16].
+- "había un FVG de 1 minuto que no nos hemos esperado a ese cierre... si hubiese tenido un buen cierre de 30 segundos no hubiese habido problema" [`O-bX4mfGQwo` 07:46–08:16].
+
+Entró igualmente (con un PO3 de las 9:45 a favor y un bajo que consideraba protegido) y el trade terminó en stop [06:45–07:46]. El criterio se registra como regla nueva —**un IFVG con mecha más grande que el cuerpo es una señal débil**— pero con el límite que el propio vídeo marca: es un comentario sobre un trade perdedor, no una clase ni una prohibición formulada; no se amplía a otros temporalidades ni se fija un umbral de mecha.
+
+**Certeza:** EXPLÍCITO en la observación del autor; alcance NO CONFIRMADO.

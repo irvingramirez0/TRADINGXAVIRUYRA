@@ -63,4 +63,5 @@ Bootcamp Día 13 [03:21–03:52].
 ## Evidencia
 
 - «Yo nunca, nunca, nunca voy a darle al botón de comprar o vender sin un inverse fair value gap.» — `ICOx4rdFSLg` @ 03:21 (explícito)
+- «No me espero al primer invers» — `eHoSWGJ8q8I` @ 05:43 (observado)
 

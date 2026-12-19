@@ -13,7 +13,7 @@ duracion: "34:20"
 
 
 
-> **Clase 27 de 29** · Duración 34:20 · **Vídeo:** `5Nn4woC6xrI`
+> **Clase 27 de 40** · Duración 34:20 · **Vídeo:** `5Nn4woC6xrI`
 
 > [!note] Apunte del curriculum (cuando se catalogó)
 > Notion es solo el ejemplo de herramienta de Xavi; no es requisito.

@@ -18,3 +18,5 @@ id: 11
 **Cómo resolverlo:** frame de la tabla y aclaración posterior.
 
 **Estado:** AMBIGUO.
+
+**Actualización 2026-12-07:** el Día 38 define la consistencia como regla de la prop firm (el día más rentable no puede superar el 40–50 % del profit target) y aclara que las cuentas que él enseña no tienen consistencia en la fase fondeada [`FGQl_qAAn_8` 08:15–09:16, 13:32–14:03, EXPLÍCITO]. La terminología antigua se conserva, pero el mecanismo queda definido. Ver §12.

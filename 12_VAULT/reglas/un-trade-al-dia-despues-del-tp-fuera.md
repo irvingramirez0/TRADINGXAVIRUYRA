@@ -11,6 +11,7 @@ version: 1
 ---
 
 > **Confianza:** explícito · **Estado:** vigente · **Versión:** 1
+- **Clase del bootcamp:** [[../bootcamp/dia-39|Día 39 — Gestión de riesgo]]
 
 ## Descripción
 
@@ -59,5 +60,6 @@ Documento 07.
 ## Evidencia
 
 - «una vez ganáis no os quedáis en el mercado... Si ganáis, os vais» — `3ChwQZ8hRN0` @ 04:46 (explícito)
+- «un trade al día, una sesión al día... un stop loss por trade al día» — `cuGGWUk_kZI` @ 06:59 (explícito)
 - «Paráfrasis: un trade al día; después del TP se acaba el día.» — `5aBdJLMDGJc` @ 10:28 (explícito)
 

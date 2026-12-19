@@ -6,25 +6,23 @@ confianza: "explícito"
 estado: "vigente"
 video: ""
 timestamp: ""
-corte: "2026-11-23"
+corte: "2026-12-17"
 ---
 
 
-# Empieza aquí
-
-**Corte de la metodología: 2026-11-23.** Sigue este orden; cada etapa enlaza a la clase y al minuto donde se explica.
+**Corte de la metodología: 2026-12-17.** Sigue este orden; cada etapa enlaza a la clase y al minuto donde se explica.
 
 > [!warning] La ruta, no el archivo
 > Esto es lo que Xavi hace, en el orden en que lo hace. El resto del sitio es la evidencia.
 
-- 4H/1H
-- DOL
-- liquidez
-- PO3
-- entradas
-- gestión
-- riesgo
-- psicología
+- [[sesion-de-nueva-york|4H/1H]]
+- [[draw-on-liquidity-dol|DOL]]
+- [[liquidez-bsl-ssl|liquidez]]
+- [[po3-power-of-3|PO3]]
+- [[fair-value-gap-fvg|entradas]]
+- [[riesgo-1-principiante-2-intermedio-4-solo-con-proteccion|gestión]]
+- [[riesgo-1-principiante-2-intermedio-4-solo-con-proteccion|riesgo]]
+- [[gambling-vs-trading-psicologia|psicología]]
 
 ## El mapa, paso a paso
 
@@ -38,7 +36,7 @@ El **DOL (draw on liquidity)** es el nivel que el precio quiere alcanzar: un alt
 
 El **SP500 (ES)** se usa solo como referencia de correlación. Un **SMT** (divergencia entre NQ y ES) solo es válido si el nivel barrido por uno de los dos está dentro de una zona relevante (FVG/PD array). Eso es la **true manipulation**: no basta con que un índice barra un alto y el otro no; los dos tienen que tener motivos para distribuir.
 
-El **equilibrium** (retroceso de Fibonacci en el bootcamp; cuadrícula de Gann solo en la versión histórica de 2025) separa premium de descuento: premium siempre arriba, descuento siempre abajo. Compra en descuento y vende en premium. El FVG debe estar alineado con la línea 0.5 y la confirmación es el IFVG. Si el precio no toca equilibrium, normalmente no toma el trade.
+El **equilibrium** (retroceso de Fibonacci en el bootcamp; cuadrícula de Gann solo en la versión histórica de 2025) separa premium de descuento: premium siempre arriba, descuento siempre abajo. Compra en descuento y vende en premium. El FVG debe estar alineado con la línea 0.5 y la confirmación es el IFVG. Tras el Día 29, tocar equilibrium es la zona preferente, no un requisito de perfección: sin toque puede operarse si reacción, condición y objetivo eran claros y la inversión sigue siendo obligatoria [`nxlZJ6abOYA` 17:18–18:20].
 
 El **FVG se valida en la temporalidad en la que se marca**: un cierre de 1 minuto al otro lado no invalida un FVG de 5 minutos si la vela de 5 minutos sigue aguantando [ `1McPSXSSR48` 14:20–15:26].
 
@@ -88,6 +86,8 @@ Stop al otro lado de la manipulación/leg. Objetivo habitual **1:1**; en evaluac
 ### 3.6 Riesgo
 
 Perfil principiante: **1%** de la cuenta ($500 en 50k), RR 1:1 o 1:1,5, un trade/día, una sesión/día, solo setups A+, seis trades para pasar una evaluación de $3.000. Perfil intermedio: **2%** ($1.000), 1:1,5, prioriza $1.500 de TP, puede pasar o quemar en dos días. Fondeada: cuentas con consistencia a $500 de riesgo; cuentas sin consistencia a $2.000 buscando TP de $3.250 + cuatro días de $150 para max payout de $2.000, siempre protegidas por cuentas con consistencia.
+
+El Día 39 concreta la **primera cuenta fondeada del alumno**: 25k Flex (~48 €), 250–300 $ de riesgo (~1 %), un trade/día, una sesión/día (Nueva York si se quiere), un stop loss/día, solo A+, mismo riesgo tras pasar la evaluación y 5 días de 100 $ o más para el payout de la cuenta de 25k. El Día 38 añade las reglas de la prop firm (profit target, MLL, DLL, consistencia 40–50 %, EOD trailing), los requisitos de payout y el cálculo de contratos con MNQ/NQ. Ver `07_GESTION_RIESGO.md` §§15–16.
 
 ### 3.7 Psicología
 

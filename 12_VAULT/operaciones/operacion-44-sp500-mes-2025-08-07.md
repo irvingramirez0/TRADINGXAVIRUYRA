@@ -65,5 +65,6 @@ El importe exacto varía entre título (+550) y transcript (~500).
 
 ### Reglas relacionadas (detección automática)
 
+- [[reversion-de-las-10-definicion-y-condiciones|Reversión de las 10: definición y condiciones]]
 - [[el-dol-debe-estar-dentro-de-un-fvg-pd-array|El DOL debe estar dentro de un FVG/PD array]]
 

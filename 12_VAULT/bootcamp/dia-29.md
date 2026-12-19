@@ -8,12 +8,12 @@ video: "nxlZJ6abOYA"
 timestamp: "2:37"
 dia: 29
 categoria: "BOOTCAMP"
-duracion: "duración desconocida"
+duracion: "25:48"
 ---
 
 
 
-> **Clase 29 de 29** · Duración duración desconocida · **Vídeo:** `nxlZJ6abOYA`
+> **Clase 29 de 40** · Duración 25:48 · **Vídeo:** `nxlZJ6abOYA`
 
 > [!note] Apunte del curriculum (cuando se catalogó)
 > La herramienta mostrada es de ejemplo; win rate/RR objetivo para fondeo anunciados para otra clase.
@@ -33,4 +33,4 @@ duracion: "duración desconocida"
 
 ---
 
-[← Día 28](./dia-28) · [Índice del bootcamp](./index)
+[← Día 28](./dia-28) · [Índice del bootcamp](./index) · [Día 30 →](./dia-30)

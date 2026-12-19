@@ -8,12 +8,12 @@ video: "CepE5r6rU00"
 timestamp: "1:35"
 dia: 28
 categoria: "BOOTCAMP"
-duracion: "duración desconocida"
+duracion: "13:55"
 ---
 
 
 
-> **Clase 28 de 29** · Duración duración desconocida · **Vídeo:** `CepE5r6rU00`
+> **Clase 28 de 40** · Duración 13:55 · **Vídeo:** `CepE5r6rU00`
 
 > [!note] Apunte del curriculum (cuando se catalogó)
 > Horarios orientativos en hora NY; la regla del alumno es explícita.

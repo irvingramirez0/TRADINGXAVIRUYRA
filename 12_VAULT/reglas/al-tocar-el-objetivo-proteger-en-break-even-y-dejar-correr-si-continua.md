@@ -59,5 +59,7 @@ Bootcamp Día 26 [16:47–17:17].
 
 ## Evidencia
 
+- «Se ha hecho break even y ha volado sin nosotros. Eso es muy mala suerte, pero hay veces que pasa.» — `0eNJIAZ8Alk` @ 05:42 (observado)
+- «Si no hubiese traileado, mi entrada era aquí. No me daba breakeven» — `zRq1paZfyfo` @ 12:48 (observado)
 - «Justo cuando el precio toca nuestro objetivo, nosotros hacemos... arrastramos el stop loss a aquí.» — `fTbf2EX6Cng` @ 16:47 (explícito)
 

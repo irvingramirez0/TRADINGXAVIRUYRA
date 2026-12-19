@@ -13,7 +13,7 @@ duracion: "21:40"
 
 
 
-> **Clase 25 de 29** · Duración 21:40 · **Vídeo:** `E3uwP18EYWI`
+> **Clase 25 de 40** · Duración 21:40 · **Vídeo:** `E3uwP18EYWI`
 
 > [!note] Apunte del curriculum (cuando se catalogó)
 > Sponsorship se presenta como confluencia de bajo peso, no como requisito de entrada.

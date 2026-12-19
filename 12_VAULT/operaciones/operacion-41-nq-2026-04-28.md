@@ -66,7 +66,7 @@ El PNL 1.893 $ es del día, no de este trade.
 ### Reglas relacionadas (detección automática)
 
 - [[judas-swing-acumulacion-manipulacion-distribucion|Judas Swing: acumulación → manipulación → distribución]]
+- [[la-manipulacion-debe-tocar-un-key-level-en-el-judas|La manipulación debe tocar un key level en el Judas]]
+- [[excepcion-de-inversion-baja-solo-en-judas-swing|Excepción de inversión baja solo en Judas Swing]]
 - [[entrada-por-ifvg-cisd-como-alternativa|Entrada por IFVG; CISD como alternativa]]
-- [[no-coger-el-primer-ifvg-tras-un-desplazamiento-fuerte|No coger el primer IFVG tras un desplazamiento fuerte]]
-- [[la-manipulation-leg-se-mide-desde-el-ultimo-swing-antes-de-la-zona|La manipulation leg se mide desde el último swing antes de la zona]]
 

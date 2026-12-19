@@ -13,7 +13,7 @@ duracion: "19:31"
 
 
 
-> **Clase 26 de 29** · Duración 19:31 · **Vídeo:** `fTbf2EX6Cng`
+> **Clase 26 de 40** · Duración 19:31 · **Vídeo:** `fTbf2EX6Cng`
 
 > [!note] Apunte del curriculum (cuando se catalogó)
 > Contratos/cálculo de riesgo quedan pendientes para una clase posterior.

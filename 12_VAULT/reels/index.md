@@ -9,8 +9,6 @@ timestamp: ""
 ---
 
 
-# Reels citados
-
 **0 reels** con cita verificable. No alimentan el catálogo de vídeos: cada uno apunta a su publicación en Instagram y al minuto citado.
 
 > [!note] Jerarquía de fuentes

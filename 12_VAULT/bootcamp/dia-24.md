@@ -13,7 +13,7 @@ duracion: "10:04"
 
 
 
-> **Clase 24 de 29** · Duración 10:04 · **Vídeo:** `9QkzkdspTko`
+> **Clase 24 de 40** · Duración 10:04 · **Vídeo:** `9QkzkdspTko`
 
 > [!note] Apunte del curriculum (cuando se catalogó)
 > Ejemplo de 71%/30% hipotético, no métrica confirmada.

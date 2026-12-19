@@ -67,6 +67,6 @@ Fuente: recap del vídeo. Entrada discrecional sin IFVG de 30s; él mismo duda q
 
 - [[secuencia-del-analisis-key-levels-fvg-1h-4h-reversion-o-continuacion-fvg|Secuencia del análisis: key levels → FVG 1H/4H → reversión o continuación → FVG en equilibrium → IFVG → BSL/SSL]]
 - [[no-operar-contra-low-resistance-liquidity-lrl|No operar contra low resistance liquidity (LRL)]]
+- [[reversion-de-las-10-stop-en-alta-resistencia-y-tp-en-baja-resistencia|Reversión de las 10: stop en alta resistencia y TP en baja resistencia]]
 - [[el-dol-debe-estar-dentro-de-un-fvg-pd-array|El DOL debe estar dentro de un FVG/PD array]]
-- [[judas-swing-acumulacion-manipulacion-distribucion|Judas Swing: acumulación → manipulación → distribución]]
 

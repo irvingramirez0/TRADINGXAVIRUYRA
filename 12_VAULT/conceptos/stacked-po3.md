@@ -35,6 +35,7 @@ Abandonar el día tras el primer PO3 fallido; estaquear sin estructura; shortear
 
 ## Evidencia
 
+- «hemos tenido la apertura de las 10 que ha hecho otro último stop hunt y finalmente el precio ha ido al take profit» — `lhQcPFVQdNs` @ 04:10 (observado)
 - «Paráfrasis: si no se da en 9:30, esperar 9:45; si no, 10:00; y así continuamente.» — `oP7enoxXpfI` @ 06:17 (explícito)
 - «Paráfrasis: en el ejemplo, tras el primer intento de 9:30, la apertura de 9:45 puede manipular y continuar; si falla, puede abrirse otro escenario.» — `oP7enoxXpfI` @ 08:52 (explícito)
 

@@ -13,7 +13,7 @@ duracion: "32:17"
 
 
 
-> **Clase 21 de 29** · Duración 32:17 · **Vídeo:** `MQyNBiw-QVo`
+> **Clase 21 de 40** · Duración 32:17 · **Vídeo:** `MQyNBiw-QVo`
 
 > [!note] Apunte del curriculum (cuando se catalogó)
 > Analizado el 2026-11-21: separa bias, DOL y narrativa; añade reglas de dirección.

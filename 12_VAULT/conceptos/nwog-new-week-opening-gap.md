@@ -33,6 +33,7 @@ No marcarlo; tratarlo como una simple línea.
 
 ## Evidencia
 
+- «New Week Opening Gap que en ningún momento hemos quitado» — `xFNEtlDUpqo` @ 03:42 (observado)
 - «Paráfrasis: NQ tapeó el FVG de 4H y ES no; SMT en 4H.» — `8gs6HOHXMsc` @ 05:20 (observado)
 - «Paráfrasis: el NWOG actúa como un FVG.» — `u-fG6bYvK7k` @ 10:24 (explícito)
 
