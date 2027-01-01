@@ -674,3 +674,19 @@ El vídeo de psicología del 2026-12-17 completa la parte de cuentas con una sec
 En el recap del 2026-11-20, Xavi dice: "es el vencimiento de opciones, por lo tanto, no me gusta" [00:02]; "un día donde el precio suele moverse muy mal, suele haber mucha volatilidad, muchos movimientos raros" [00:34]. Tras revisar la sesión de Nueva York —las 9:45 no manipularon y las continuaciones no eran válidas— decide: "directamente he querido evitar la sesión" [01:04–01:35]. Se añade como concepto contextual y regla de filtro de calendario con **un solo ejemplo**; no se generaliza a otras sesiones ni a los vencimientos trimestrales.
 
 **Certeza:** EXPLÍCITO en el enunciado; alcance no confirmado.
+
+---
+
+## 19. Diciembre 26 — Trailing, hard trail y break-even en backtesting (`4n-gbAD_ujk`, 2026-12-26)
+
+Sesión de backtesting (febrero de 2023, fuente secundaria) con una gestión más activa de lo habitual:
+
+- **Trailing agresivo en data highs:** «Aquí tienes que hacer trailings agresivos porque muchas veces mechazos así de gordos y más de data high, muchas veces pueden actuar como un rejection block y te pueden mandar el precio abajo o se pueden ir a buscar mucho más tarde» [23:31]. El trade ejemplar salió a 1:2,5 [23:01].
+- **Hard trail al 1:1:** «vamos a hacer un hard trail. Nos aseguramos el uno a uno» [45:08–45:41]; no estira el TP porque «ir una reversión ahí sin ser las 10 y teniendo estas velas de cinco minutos no era lo mejor, así que trailing al uno a uno» [45:41].
+- **Cerrar el 1:1 tras el Judas Swing:** critica a quien «en vez de cerrar un uno a uno... se os va la flapa y empezáis a alargar el TP y a buscar un uno a diez» [34:03].
+- **Break-even:** «Gap de 30 minutos y de 15 minutos es mi breakeven» [28:20]; en otro trade, tras tocar un gap de 3 minutos, mueve a break-even «porque es un gap de 15 de cinco minutos también» [44:05–44:36]; en un trade con el stop protegido no ve motivos para BE [16:15].
+- **RR alto como capital propio:** «yo ahora estoy operando como si fuese una cuenta de capital propio. Estoy buscando movimientos supergrandes... este RR tan alto» [22:28]. Tensión con el 1:1 habitual (Día 26) en `11_PREGUNTAS_ABIERTAS.md` §15.
+- **Dos stops y descanso:** «Dos stops, tío. Dos stops» [32:20]; «en vez de petar la cuenta el mismo día, descansas el finde, lunes no operas porque no ves nada y ahora que ves una buena operación, pum, TP» [46:43–47:15].
+- **Reentry si hay stop hunt:** «Si se da stop hunting, voy a re-entro» [40:12].
+
+**Certeza:** EXPLÍCITO en las formulaciones; OBSERVADO en los trades concretos. Fuente secundaria (no bootcamp).

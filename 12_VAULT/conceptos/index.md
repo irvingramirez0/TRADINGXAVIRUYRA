@@ -12,7 +12,7 @@ timestamp: ""
 > [!tip] Ruta por dependencia (empieza aquí)
 > Si estás empezando, sigue la [ruta de conceptos](../conceptos/ruta): cuatro niveles, de liquidez y velas hasta sesiones y psicología.
 
-Los 78 conceptos de la metodología. Esta vista es un filtro por categoría (CORE, SUPPORTING, CONTEXTUAL), no un orden de aprendizaje.
+Los 79 conceptos de la metodología. Esta vista es un filtro por categoría (CORE, SUPPORTING, CONTEXTUAL), no un orden de aprendizaje.
 
 ## CONTEXTUAL
 
@@ -110,4 +110,5 @@ Los 78 conceptos de la metodología. Esta vista es un filtro por categoría (COR
 <a class="xr-tarjeta" href="../conceptos/smt-smart-money-technique"><span class="xr-tarjeta-titulo">SMT (Smart Money Technique)</span><span class="xr-tarjeta-meta"><span class="xr-pastilla" data-tipo="confianza">explícito</span><span class="xr-pastilla" data-estado="vigente">vigente</span></span><span class="xr-tarjeta-desc">Divergencia entre dos índices correlacionados: uno barre un high/low y el otro no.</span></a>
 <a class="xr-tarjeta" href="../conceptos/sponsorship-gap-patrocinado"><span class="xr-tarjeta-titulo">Sponsorship (gap patrocinado)</span><span class="xr-tarjeta-meta"><span class="xr-pastilla" data-tipo="confianza">explícito</span><span class="xr-pastilla" data-estado="vigente">vigente</span></span><span class="xr-tarjeta-desc">El primer gap de cada temporalidad que se crea después de tocar un key level queda respaldado por ese key level.</span></a>
 <a class="xr-tarjeta" href="../conceptos/trading-journal-diario-de-trading"><span class="xr-tarjeta-titulo">Trading Journal (diario de trading)</span><span class="xr-tarjeta-meta"><span class="xr-pastilla" data-tipo="confianza">explícito</span><span class="xr-pastilla" data-estado="vigente">vigente</span></span><span class="xr-tarjeta-desc">Registro de todas las operaciones, del estado emocional y de la evolución del trading, junto con análisis y revisión periódica.</span></a>
+<a class="xr-tarjeta" href="../conceptos/trailing-stop-dinamico"><span class="xr-tarjeta-titulo">Trailing (stop dinámico)</span><span class="xr-tarjeta-meta"><span class="xr-pastilla" data-tipo="confianza">explícito</span><span class="xr-pastilla" data-estado="vigente">vigente</span></span><span class="xr-tarjeta-desc">Mover el stop a favor del trade mientras avanza: «trailing agresivo» para proteger beneficios cuando el precio deja mechas grandes en un data high (qu…</span></a>
 </div>

@@ -6,11 +6,11 @@ confianza: "explícito"
 estado: "vigente"
 video: ""
 timestamp: ""
-corte: "2026-12-17"
+corte: "2026-12-26"
 ---
 
 
-**Corte de la metodología: 2026-12-17.** Sigue este orden; cada etapa enlaza a la clase y al minuto donde se explica.
+**Corte de la metodología: 2026-12-26.** Sigue este orden; cada etapa enlaza a la clase y al minuto donde se explica.
 
 > [!warning] La ruta, no el archivo
 > Esto es lo que Xavi hace, en el orden en que lo hace. El resto del sitio es la evidencia.

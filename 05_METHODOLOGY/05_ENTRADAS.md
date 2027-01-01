@@ -506,3 +506,14 @@ En la sesión de backtesting (42:39):
 - **Muestra:** dice que la sesión salió en torno a un 73 % de win rate y RR ~1,3 [41:20–41:50]; advierte que la primera operación no contó en el balance y que hizo "algo de trampillas" respecto a su propósito de coger solo A+ [41:50–42:22]. Son cifras de un ejemplo, no estándares.
 
 **Certeza:** OBSERVADO en los recaps; EXPLÍCITO cuando hay formulación literal (regla de cierre, A+ por día, break-even condicionado, «no es un sistema de entrada como tal»).
+
+### Backtesting del 26 de diciembre — discreción, SMT y continuaciones (`4n-gbAD_ujk`, 2026-12-26)
+
+- **Entrada discrecional tras el stop hunt:** «Yo con este stop hunt aquí entra un poquito mi discreción» [09:59]; el trade terminó en stop y Xavi lo comenta: «muchas veces este alto acaba estando sin proteger... cuando alguien tira de discreción, pues puedes estar equivocado y no pasa nada» [12:01–12:32].
+- **SMT + cierre de vela sin inversión completa de 1m:** «las 9:45 manipula este bajo y luego te da un SMT con una inversión casi... Es más discrecional, sé que no ha acabado de dar el invers de un minuto, pero con este cierre de vela y con el SMT creo que es una muy buena entrada» [15:14]. El trade acabó en break-even [17:17]. Se registra como tensión con el IFVG obligatorio (`11_PREGUNTAS_ABIERTAS.md` §15).
+- **Continuación con invers de 30 segundos:** «Hemos tenido acumulación, manipulación, ahora hemos tenido un invers de 30 segundos... take profit super sencillo. Hemos cerrado el trade en un gap de tres minutos, por eso no quería alargar» [18:19–18:50].
+- **Condiciones de 15 minutos en acumulación del HTF:** «Cuando estamos en acumulaciones del high time frame, como estamos en backtesting, lo que voy a hacer es ponerme condiciones de 15 minutos» [14:42].
+- **Entrada después de las 10 con invers de 1 minuto y stop hunt:** «Tocamos gap de una hora. Ahora sí que da un inverse de un minuto con stop hunt después de las 10... Hemos tocado un key level con stop hunt y después del stop hunt hemos dado esa distribución» [25:34–26:42].
+- **No cambiar de sesgo sin alineación HTF:** «quiero esperarme porque yo quiero ir alineado con mi high time frame, entonces prefiero esperarme a una reversión de las 10 más arriba» [19:57]; si se busca la reversión completa: «Días así no vas break even ni vas nada, confías en que tu stop esté protegido» [20:27].
+
+**Certeza:** EXPLÍCITO / OBSERVADO. Fuente secundaria (backtesting).

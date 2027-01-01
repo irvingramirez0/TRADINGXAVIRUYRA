@@ -43,4 +43,6 @@ En fondeo no lo ha confirmado; puede depender de la cuenta.
 ## Evidencia
 
 - «si nos llevamos dos loses... simplemente nos llevamos dos loses y para casa» — `sKSAh5gky1M` @ 11:34 (explícito)
+- «Dos stops, tío. Dos stops.» — `4n-gbAD_ujk` @ 32:20 (explícito)
+- «en vez de petar la cuenta el mismo día, descansas el finde, lunes no operas porque no ves nada y ahora que ves una buena operación, pum, TP» — `4n-gbAD_ujk` @ 46:43 (explícito)
 

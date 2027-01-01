@@ -214,3 +214,13 @@ Lo que no forma parte de su metodología. Se registran para no atribuírselos.
 **Reglas nuevas (12).** Empezar con una sola cuenta y una sola empresa; escalar las cuentas dentro de la misma empresa (1 → 2 → … → 5); no empezar copiando cuentas ajenas; reto de 30 días sin romper una regla; seguir el plan, revisar el journal y eliminar el ruido; si dudas en negativo, dejar que el trade haga lo suyo y anotarlo; si te das cuenta de que un trade rompe tus reglas, ciérralo al momento; un IFVG con mecha más grande que el cuerpo es una señal débil; evitar operar en día de Opex; A+ se decide por día, no por setup; si el stop está protegido y hay LRL a favor, no hace falta ir a break-even; Lucid Live: mantener el balance por encima de 2.100 $ tras retirar para conservar el MLL de 2.000 $.
 
 **Recuento.** Tras el merge de 2026-12-19 el total de conceptos pasa de 75 a 78 (19 CORE, 24 SUPPORTING, 24 CONTEXTUAL, 11 NOT USED); las reglas pasan de 196 a 208. Ninguna clasificación anterior cambia.
+
+## Actualización 2026-12-31 — vídeo de backtesting (`4n-gbAD_ujk`)
+
+- **Trailing (stop dinámico)** — SUPPORTING, EXPLÍCITO. Mover el stop a favor: trailing agresivo tras mechas grandes en un data high (rejection block) y hard trail para asegurar el 1:1 [`4n-gbAD_ujk` 23:01–23:31, 45:08–45:41].
+
+**Conceptos existentes que se amplían.** `Break-even estructural` recibe el ejemplo del gap de 15/30 minutos [28:20] y el BE tras tocar un gap de 3 minutos [44:05]; `Reversión de las 10` recibe el ejemplo de esperar alineado al HTF [19:57] y de no ir a BE si se busca la reversión completa [20:27]; `SMT` recibe la entrada discrecional con SMT y cierre de vela sin inversión completa de 1m [15:14]; `FOMO` recibe el «Xavi, estás actuando en FOMO» [31:32–32:20]; `Internal / External Liquidity`, `Rejection Block`, `Condiciones`, `Continuación` y `Open de las 10:00` reciben ejemplos. No se reclasifica ningún concepto.
+
+**Reglas nuevas (7).** Trailing agresivo tras mechas grandes en un data high (rejection block); hard trail al 1:1 cuando no se espera la reversión; tras un Judas Swing, cerrar el 1:1 y no estirar el TP a 1:10; en acumulación del HTF, fijar condiciones de 15 minutos; backtesting con mes al azar y resultado publicado sin editar; en backtesting como capital propio, buscar RR alto en los días claros; las entradas discrecionales pueden fallar: asumir el stop.
+
+**Recuento.** Tras el merge de 2026-12-31 el total de conceptos pasa de 78 a 79 (19 CORE, 25 SUPPORTING, 24 CONTEXTUAL, 11 NOT USED); las reglas pasan de 208 a 215. Ninguna clasificación anterior cambia.

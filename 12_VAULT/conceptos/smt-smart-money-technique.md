@@ -40,6 +40,8 @@ Usar cualquier divergencia; ignorar si el nivel está en una zona; no comprobar 
 - «¿Son obligatorias las SMTs? No.» — `sTS-iWJvTf0` @ 03:11 (explícito)
 - «SMT al canto, doble SMT alineado con el dólar.» — `VE5H1qX50zA` @ 04:41 (explícito)
 - «Paráfrasis: si el SP500 barre un high/low que no está dentro de un FVG, el SMT no vale.» — `F3anMVV-VlI` @ 05:11 (explícito)
+- «las 9:45 manipula este bajo y luego te da un SMT con una inversión casi» — `4n-gbAD_ujk` @ 15:14 (observado)
+- «sé que no ha acabado de dar el invers de un minuto, pero con este cierre de vela y con el SMT creo que es una muy buena entrada» — `4n-gbAD_ujk` @ 15:14 (observado)
 
 ## Fragmentos visuales
 

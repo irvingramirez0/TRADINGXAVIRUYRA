@@ -37,4 +37,6 @@ Entrar por una 'confirmación' que no es estrategia; perseguir el movimiento; pe
 - «FOMO es fear of missing out... es miedo a perderte algo.» — `2kBd2-bLuwU` @ 00:32 (explícito)
 - «¿Cómo dejo de tener FOMO? Pues no entres si no se presenta tu estrategia.» — `2kBd2-bLuwU` @ 01:35 (explícito)
 - «Cada vez que te saltas una regla y te sale bien, te estás matando a ti mismo.» — `2kBd2-bLuwU` @ 05:45 (explícito)
+- «Xavi, estás actuando en FOMO. Tiene que bajar ahora.» — `4n-gbAD_ujk` @ 31:32 (observado)
+- «No quiero tener FOMO» — `4n-gbAD_ujk` @ 40:12 (observado)
 

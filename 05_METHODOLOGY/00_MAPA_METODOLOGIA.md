@@ -347,3 +347,27 @@ Se analizan los nueve vídeos sueltos del canal que faltaban por transcribir. **
 **Tensiones conservadas.** (1) El vídeo del 2026-12-17 pide **mínimo 2 años de backtesting** al plan [01:33], mientras el Día 36 pedía **mínimo un año** [10:37–11:38]: no se reconcilia, ver `11_PREGUNTAS_ABIERTAS.md` §14. (2) En la sesión de backtesting dice que "cuando lo tengo clarísimo, no necesito true manipulation" [31:09–31:41], como intuición de oficio: se registra sin convertirlo en regla. (3) En el trade de las 8:30 de Londres dice "no me espero al primer invers" [05:42]: se registra como excepción observada, no generalizada. (4) La gestión de break-even se matiza: un ejemplo sube el stop a +300 $ defendiendo un FVG de 2m (menor que el umbral de 3m+ del Día 26) y en backtesting decide no mover a BE cuando el stop está protegido. (5) La teoría de que las firmas mueven a live por el balance agregado y no por los cinco retiros es del autor y no está confirmada [02:35–03:37].
 
 **Límite.** Son fuentes secundarias: los recaps describen operativa real del autor y se registran como OBSERVADO cuando no hay formulación literal; ninguna de estas reglas se presenta como clase del bootcamp. Los vídeos de diciembre (11, 14 y 17) son los primeros publicados tras el cierre del bootcamp; los de noviembre (11, 18, 19, 19, 20 y 24) son vídeos del canal intercalados durante la serie del bootcamp y estaban sin transcribir.
+
+## 16. Diciembre 26 — backtesting de febrero de 2023: «mi modelo para 2027» (incorporado 2026-12-31)
+
+Sesión de backtesting en FX Replay sobre febrero de 2023 (`4n-gbAD_ujk`, 47:47), fuera del bootcamp y tratada como **fuente secundaria**. El mes lo elige el chat al azar (año entre 2022 y 2026 y un mes) [00:01–00:33]. Resultado que declara al cierre: 62,5 % de win rate y +7 % en el mes [45:41–47:15].
+
+| Aporte | Tipo | Cita |
+|---|---|---|
+| Mes al azar elegido por el chat; publica el mes tal cual sale sin repetirlo hasta sacar un 90 % | EXPLÍCITO | 00:01–00:33, 47:15 |
+| Trailing agresivo tras mechas grandes en un data high (pueden actuar como rejection block) | EXPLÍCITO | 23:01–23:31 |
+| Hard trail al 1:1 cuando no son las 10:00 y hay velas de 5m fuertes | EXPLÍCITO | 45:08–45:41 |
+| Tras un Judas Swing contra un low de 1H/4H/diario, cerrar el 1:1 y no estirar el TP a 1:10 | EXPLÍCITO | 34:03 |
+| En acumulación del HTF, fijarse condiciones de 15 minutos | EXPLÍCITO | 14:42 |
+| En backtesting, operar «como cuenta de capital propio» y buscar RR alto (1:2,5 en un ejemplo) | EXPLÍCITO | 21:53–23:01 |
+| Las entradas discrecionales pueden fallar: el alto que parecía protegido puede no estarlo | EXPLÍCITO | 11:31–12:32 |
+| Tras dos stops, parar; descansar y volver solo con un setup claro | EXPLÍCITO | 32:20, 46:43–47:15 |
+| Break-even en el gap de 30 y el de 15 minutos | EXPLÍCITO | 28:20 |
+
+**Conceptos nuevos.** `Trailing (stop dinámico)` (SUPPORTING).
+
+**Reglas nuevas (7).** Trailing agresivo tras mechas grandes en un data high (rejection block); hard trail al 1:1 cuando no se espera la reversión; tras un Judas Swing, cerrar el 1:1 y no estirar el TP a 1:10; en acumulación del HTF, fijar condiciones de 15 minutos; backtesting con mes al azar y resultado publicado sin editar; en backtesting como capital propio, buscar RR alto en los días claros; las entradas discrecionales pueden fallar: asumir el stop.
+
+**Tensiones.** El RR alto (1:2,5) frente al target habitual 1:1 y 1:1,5 en evaluación [21:53–23:01]; una entrada con SMT y cierre de vela sin inversión de 1 minuto completa [15:14]; un mes de 62,5 % de win rate presentado como «realista» frente al umbral de acierto >65 % del Día 36. Ver `11_PREGUNTAS_ABIERTAS.md` §15.
+
+**Límite.** Fuente secundaria: es una sesión de backtesting grabada en directo; las cifras son del simulador y no están auditadas.

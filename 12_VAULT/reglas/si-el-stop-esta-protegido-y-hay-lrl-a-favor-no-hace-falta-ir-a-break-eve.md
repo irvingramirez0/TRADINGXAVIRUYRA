@@ -60,6 +60,7 @@ Sesión de backtesting del 2026-12-11 [30:38, 35:04]. Precisión de la gestión 
 
 ## Evidencia
 
+- «si os soy sincero, no hay motivos para ir break even» — `4n-gbAD_ujk` @ 16:15 (explícito)
 - «yo no voy break even porque para mí el bajo está protegido» — `dqls2omtc40` @ 30:39 (explícito)
 - «si tu stop está protegido y tienes el el los resistance liquidity, no hay nada que frene tu trade» — `dqls2omtc40` @ 35:05 (explícito)
 

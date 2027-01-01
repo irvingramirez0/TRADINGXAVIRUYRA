@@ -47,6 +47,7 @@ Cuatro niveles. No saltes al siguiente sin el anterior: cada nota cita el vídeo
 <a class="xr-tarjeta" href="../conceptos/ruido-externo-psicologia"><span class="xr-tarjeta-titulo">Ruido externo (psicología)</span><span class="xr-tarjeta-desc">Conjunto de opiniones y noticias ajenas (que el trading es gambling, que no funciona, que han expuesto a un mentor) que pueden hacer dudar a</span></a>
 <a class="xr-tarjeta" href="../conceptos/sesion-de-londres"><span class="xr-tarjeta-titulo">Sesión de Londres</span><span class="xr-tarjeta-desc">Sesión europea; Xavi la usa para pasar evaluaciones.</span></a>
 <a class="xr-tarjeta" href="../conceptos/swing-high-swing-low"><span class="xr-tarjeta-titulo">Swing High / Swing Low</span><span class="xr-tarjeta-desc">Máximo o mínimo prominente en los extremos de un rango. En el Día 4: un high se forma con una vela alcista seguida de una bajista; se marca </span></a>
+<a class="xr-tarjeta" href="../conceptos/trailing-stop-dinamico"><span class="xr-tarjeta-titulo">Trailing (stop dinámico)</span><span class="xr-tarjeta-desc">Mover el stop a favor del trade mientras avanza: «trailing agresivo» para proteger beneficios cuando el precio deja mechas grandes en un dat</span></a>
 <a class="xr-tarjeta" href="../conceptos/volumen"><span class="xr-tarjeta-titulo">Volumen</span><span class="xr-tarjeta-desc">Indicador de volumen.</span></a>
 </div>
 

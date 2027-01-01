@@ -40,6 +40,7 @@ Entrar antes de las 10:00 (ej. 9:59:45); usar el color de la primera vela sin sw
 
 - «Paráfrasis: las 10:00 son el open de la vela de 4H y de 1H.» — `vz4rhIi5Joo` @ 09:23 (explícito)
 - «Si queréis buscar largos, tenéis que tener un open low... y un open high para buscar cortos.» — `vz4rhIi5Joo` @ 10:54 (explícito)
+- «La apertura de las 10 ha dejado estas dos mechas y yo considero que están protegidas» — `4n-gbAD_ujk` @ 16:45 (observado)
 
 ## Fragmentos visuales
 

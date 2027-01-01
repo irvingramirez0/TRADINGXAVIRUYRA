@@ -696,3 +696,18 @@ En el vídeo de psicología del 2026-12-17, para quien ya tiene estrategia, hora
 ## 20. Noviembre 20 — Filtro de calendario: Opex (`eHoSWGJ8q8I`, 2026-11-20)
 
 Al bloque de filtros de calendario del Día 10 (No News Monday, Bank Holiday, FOMC, NFP/CPI) se añade un caso observado en un recap: **día de Opex**. "Es el vencimiento de opciones, por lo tanto, no me gusta" [`eHoSWGJ8q8I` 00:02]; "un día donde el precio suele moverse muy mal, suele haber mucha volatilidad, muchos movimientos raros" [00:34]; "directamente he querido evitar la sesión" [01:04–01:35]. Es un solo ejemplo; no se documenta si aplica a todas las sesiones o a los vencimientos trimestrales. Ver `11_PREGUNTAS_ABIERTAS.md` §14.
+
+---
+
+## 21. Diciembre 26 — Backtesting del mes de febrero de 2023 (`4n-gbAD_ujk`, 2026-12-26)
+
+Sesión de backtesting de 47:47, fuera del bootcamp. El procedimiento y las reglas concretas están en `04_ANALYSIS/backtesting_sessions.md` §11 y `07_GESTION_RIESGO.md` §19.
+
+1. **Mes al azar:** «Vamos a backtestear una data del año random... Chat, dime un año random entre 2022 y 2026 y un mes también» [00:01–00:33]. Sale febrero de 2023; abre FX Replay, Forex Factory y la sesión de Nueva York [01:05–01:36].
+2. **Contexto HTF:** 4 horas, diario y 1 hora; marca gaps de 15m, 30m, 1h y 4h como zonas y condiciones [02:07–02:38]. En acumulación del HTF se fija condiciones de 15 minutos [14:42].
+3. **Secuencia del día:** stop hunt de las 9:45 o apertura de las 10 → invers de 1 minuto o 30 segundos → objetivo 1:1 [09:59, 15:14, 18:19, 25:34].
+4. **Gestión:** trailing agresivo tras mechas grandes en un data high [23:01–23:31]; hard trail al 1:1 cuando no son las 10 y hay velas de 5m fuertes [45:08–45:41]; BE en el gap de 30/15 minutos [28:20]; no ir a BE si el stop está protegido [16:15].
+5. **Límite diario:** tras dos stops para el día [32:20] y descansa; el lunes no opera si no ve nada [46:43–47:15].
+6. **Resultado:** 62,5 % de win rate y +7 % en el mes [45:41–47:15]; dice que suscribiría el mes tal cual y que en enero va a operar así [47:15].
+
+**Certeza:** EXPLÍCITO en el procedimiento y en las reglas citadas; OBSERVADO en los trades.

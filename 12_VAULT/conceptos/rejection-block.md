@@ -33,4 +33,5 @@ Introducirlo como si fuera parte del sistema.
 ## Evidencia
 
 - «Paráfrasis: los rejection blocks los estaba probando; no los operaría en fondeo.» — `5aBdJLMDGJc` @ 19:16 (explícito)
+- «muchas veces pueden actuar como un rejection block» — `4n-gbAD_ujk` @ 23:31 (observado)
 

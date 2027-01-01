@@ -968,3 +968,14 @@ Tras mover a break-even en una zona de conflicto, el precio vuela sin él: "Se h
 Entra por impulso, se da cuenta al instante y cierra: "tal como he entrado he dicho, Xavi, no, tienes que seguir tus reglas" [00:02]. Aunque el precio acabó yendo al TP, prefiere la pérdida: "mejor haberme quedado con la pérdida y no haberme llevado ese mal hábito de conseguir un take profit saltándome las reglas" [00:33]. Se registra como regla nueva en `populate_kb.py`.
 
 **Certeza:** OBSERVADO en 17.1 y 17.2 (conducta mostrada); EXPLÍCITO en 17.3 (lo formula como decisión consciente).
+
+## 18. Diciembre 26 — Discreción, FOMO y descanso en backtesting (`4n-gbAD_ujk`, 2026-12-26)
+
+- **Discreción y error:** «muchas veces me veis hacer entradas más discrecionales, entradas donde yo creo que un alto está protegido, pero muchas veces este alto acaba estando sin proteger... cuando alguien tira de discreción, pues puedes estar equivocado y no pasa nada» [12:01–12:32].
+- **FOMO detectado a sí mismo:** «Xavi, estás actuando en FOMO. Tiene que bajar ahora...» [31:32–32:20]; después: «No pasa nada. Calma. Next. Dos stops» [32:20].
+- **Días sin operar:** «día de no trades... estamos viendo claramente como pasan cosas que nosotros queremos, pero nos aguantamos. Y eso mola porque es el trading real» [08:49]; «No hace falta operar cada día, ya lo sabemos» [35:43].
+- **Tras dos stops, descansar:** «en vez de petar la cuenta el mismo día, descansas el finde, lunes no operas porque no ves nada y ahora que ves una buena operación, pum, TP» [46:43–47:15].
+- **No alargar el TP por creerse la reversión completa:** «en vez de cerrar un uno a uno como yo he hecho, se os va la flapa y empezáis a alargar el TP y a buscar un uno a diez. Ahí tenéis que ser conscious» [34:03].
+- **Mostrar el resultado real:** «podría parar la grabación, hacerme el loco, decirle a ChatGPT que me dé este mes y que no lo veáis... pero a mí me gusta que veáis esto» [47:15]; «es un mes realista. Y a mí me gusta eso» [46:43–47:15].
+
+**Certeza:** EXPLÍCITO en las formulaciones; OBSERVADO en la conducta. Fuente secundaria.

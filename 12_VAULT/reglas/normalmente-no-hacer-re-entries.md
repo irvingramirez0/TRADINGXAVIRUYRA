@@ -42,4 +42,5 @@ Tensión con Imr4TPKUD-c 21:14; no reconciliada.
 - «Voy a arriesgar 600 para recuperar la pérdida.» — `eH7QCo2d0TU` @ 01:34 (explícito)
 - «la verdad normalmente no hago re-entries» — `mCMpxc0NaN4` @ 16:29 (explícito)
 - «Paráfrasis: normalmente hace un trade al día, pero con tan poco riesgo puede reentrar si tras el sweep aparece otra estructura bajista.» — `Imr4TPKUD-c` @ 21:14 (observado)
+- «Si se da stop hunting, voy a re-entro.» — `4n-gbAD_ujk` @ 40:12 (explícito)
 

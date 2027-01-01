@@ -39,4 +39,5 @@ Predecir la reacción, reaccionar a una vela grande sin plan, o confundir el FVG
 
 - «Las condiciones son cosas que nosotros nos decimos a nosotros mismos o son cosas que nosotros nos marcamos cuando realmente no sabemos lo que va a pasar.» — `E3uwP18EYWI` @ 01:03 (explícito)
 - «La temporalidad de 5 y 15 minutos la vamos a usar siempre para condiciones.» — `E3uwP18EYWI` @ 03:05 (explícito)
+- «me voy a poner una condición de 15 minutos que va a ser esta de aquí» — `4n-gbAD_ujk` @ 43:34 (observado)
 

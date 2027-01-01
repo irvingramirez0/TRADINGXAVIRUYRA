@@ -608,3 +608,18 @@ Se analizan los nueve vídeos sueltos del canal que faltaban por transcribir. No
 ### 14.2. Lo que estos vídeos no resuelven
 
 Siguen abiertas la lista de los cuatro conceptos del Día 5, la definición de RDR, el doble SMT (cerrado operativamente en el Día 17), la plantilla de Gann, el stop exacto por setup, la consistencia 40 vs 50 y el payout de la 25k. Los nueve vídeos no contienen ninguna formulación sobre esos puntos.
+
+## 15. Actualización 2026-12-26 — backtesting de febrero de 2023 (`4n-gbAD_ujk`)
+
+Sesión de backtesting con mes al azar (fuente secundaria). No cierra preguntas de las secciones anteriores; añade tensiones.
+
+1. **RR alto en backtesting frente al target habitual:** en la sesión dice operar «como si fuese una cuenta de capital propio» y buscar «este RR tan alto» [22:28], con un trade a 1:2,5 [23:01]. El Día 26 mantiene 1:1 habitual y 1:1,5 en evaluación [02:05–04:40]. No se sabe si es solo práctica de backtesting o un cambio de objetivo. **NO CONFIRMADO.**
+2. **Entrada con SMT y cierre de vela sin inversión de 1 minuto completa:** «sé que no ha acabado de dar el invers de un minuto, pero con este cierre de vela y con el SMT creo que es una muy buena entrada» [15:14]. Choca con «IFVG obligatorio» y con la inversión en 3–4 velas (Días 13 y 17). Él la llama discrecional. **NO CONFIRMADO** como excepción general.
+3. **Win rate del 62,5 %:** presenta el mes como «muy realista» y con buena curva [45:41–47:15], por debajo del «acierto >65 %» que pide en el Día 36 [10:37–11:38]. **NO CONFIRMADO** si 62,5 % es suficiente o solo un mes flojo.
+4. **Break-even en el gap de 15 y 30 minutos:** «Gap de 30 minutos y de 15 minutos es mi breakeven» [28:20], frente al umbral de 3m+ del Día 26 y al ejemplo de FVG de 2m de `zRq1paZfyfo`. Sigue sin formularse una regla única. **NO CONFIRMADO.**
+5. **Trailing agresivo:** la regla del data high y del rejection block aparece en un solo ejemplo [23:01–23:31]; no hay criterio medible de «mecha grande». **NO CONFIRMADO.**
+6. **Reentry tras stop hunting:** un solo ejemplo [40:12]; encaja con la excepción contextual ya documentada en la regla de reentries, sin umbral. **NO CONFIRMADO.**
+
+### 15.1. Lo que este vídeo no resuelve
+
+Siguen abiertas la lista de los cuatro conceptos del Día 5, RDR, la plantilla de Gann, el stop exacto por setup, la consistencia 40 vs 50 y el payout de la 25k. El vídeo no contiene ninguna formulación sobre esos puntos.

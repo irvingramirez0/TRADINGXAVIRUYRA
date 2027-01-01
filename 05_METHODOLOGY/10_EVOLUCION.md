@@ -524,3 +524,40 @@ El bootcamp terminó en el Día 40. Se analizan los nueve vídeos sueltos del ca
 - **Break-even:** un ejemplo sube el stop a +300 $ defendiendo un FVG de 2m (`zRq1paZfyfo` 12:17), menor que el umbral de 3m+ del Día 26; y en backtesting no mueve a BE si el stop está protegido (`dqls2omtc40` 30:38, 35:04).
 - **Programa live:** la teoría de que las firmas mueven a live por el balance agregado y no por cinco retiros es del autor (`t59Q6xmocJA` 02:35–03:37) y no está confirmada.
 - Los recaps son operativa real del autor; las cifras (P&L, win rate, 10.000 $/mes con 5 cuentas) son afirmaciones suyas no auditadas.
+
+---
+
+## 18. Diciembre 26 — backtesting de febrero de 2023: «mi modelo para 2027» (incorporado 2026-12-31)
+
+Sesión de backtesting en FX Replay (`4n-gbAD_ujk`, 47:47), fuera del bootcamp. **Fuente secundaria.** El mes (febrero de 2023) lo elige el chat al azar; al cierre declara 62,5 % de win rate y +7 % en el mes [45:41–47:15].
+
+### 18.1. Conceptos nuevos (1)
+
+- **Trailing (stop dinámico)** — SUPPORTING, EXPLÍCITO. Trailing agresivo tras mechas grandes en un data high (rejection block) y hard trail para asegurar el 1:1 [`4n-gbAD_ujk` 23:01–23:31, 45:08–45:41].
+
+### 18.2. Reglas nuevas (7)
+
+1. Trailing agresivo tras mechas grandes en un data high (rejection block) [`4n-gbAD_ujk` 23:31].
+2. Hard trail al 1:1 cuando no se espera la reversión [`4n-gbAD_ujk` 45:08–45:41].
+3. Tras un Judas Swing, cerrar el 1:1 y no estirar el TP a 1:10 [`4n-gbAD_ujk` 34:03].
+4. En acumulación del HTF, fijar condiciones de 15 minutos [`4n-gbAD_ujk` 14:42].
+5. Backtesting con mes al azar y resultado publicado sin editar [`4n-gbAD_ujk` 00:01–00:33, 47:15].
+6. En backtesting como capital propio, buscar RR alto en los días claros [`4n-gbAD_ujk` 21:53–23:01].
+7. Las entradas discrecionales pueden fallar: asumir el stop [`4n-gbAD_ujk` 11:31–12:32].
+
+### 18.3. Cambios sobre conceptos y reglas existentes
+
+| Tema | Estado anterior | Estado nuevo | Tipo | Fuente |
+|---|---|---|---|---|
+| Dos pérdidas consecutivas: parar (backtesting) | Dos stops y para casa | Confirma el corte y añade: descansar; el lunes no operar si no hay setup | Precisado | `4n-gbAD_ujk` 32:20, 46:43 |
+| No hacer re-entries | Norma; excepción con riesgo bajo y DOL claro | Añade: si se da stop hunting, reentra | Precisado | `4n-gbAD_ujk` 40:12 |
+| Break-even estructural | BE en high/low dentro de FVG/gap de 3m+ o zona de conflicto | Ejemplo: gap de 30 y 15 minutos como referencia de BE; tras tocar un gap de 3 minutos, BE | Precisado | `4n-gbAD_ujk` 28:20, 44:05 |
+| Reversión de las 10 | No automática; exige narrativa, HTF y liquidez | Esperar alineado al HTF la reversión de las 10; si se busca la reversión completa, no se va a BE | Ampliado (ejemplo) | `4n-gbAD_ujk` 19:57–20:27 |
+| FOMO | Definido en el Día 18 | Se detecta a sí mismo: «Xavi, estás actuando en FOMO»; tras dos stops, para | Observado | `4n-gbAD_ujk` 31:32–32:20 |
+
+### 18.4. Tensiones / límites
+
+- **RR alto frente al target 1:1:** «yo ahora estoy operando como si fuese una cuenta de capital propio. Estoy buscando movimientos supergrandes... este RR tan alto» [22:28]; trade a 1:2,5 [23:01]. El Día 26 mantiene 1:1 habitual y 1:1,5 en evaluación. No se reconcilia (ver `11_PREGUNTAS_ABIERTAS.md` §15).
+- **Entrada sin inversión completa de 1 minuto:** «sé que no ha acabado de dar el invers de un minuto, pero con este cierre de vela y con el SMT creo que es una muy buena entrada» [15:14]. Choca con el IFVG obligatorio y la inversión en 3–4 velas (Días 13 y 17); se registra como excepción observada, no como regla.
+- **Acierto del 62,5 %:** lo presenta como «un mes realista» con buena curva [45:41–47:15], por debajo del >65 % que él mismo pide en el Día 36 [10:37–11:38]. No dice que 62,5 % sea suficiente.
+- Las cifras (win rate, +7 %, 1:2,5) son de la plataforma de backtesting y no están auditadas.

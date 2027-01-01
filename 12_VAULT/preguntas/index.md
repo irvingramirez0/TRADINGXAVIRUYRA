@@ -9,12 +9,12 @@ timestamp: ""
 ---
 
 
-**36 preguntas** que el material no cierra. No se responden aquí: se dejan formuladas con lo que sí se sabe y con lo que haría falta para resolverlas.
+**37 preguntas** que el material no cierra. No se responden aquí: se dejan formuladas con lo que sí se sabe y con lo que haría falta para resolverlas.
 
 > [!note] La regla del proyecto es no inventar
 > Una pregunta abierta no es un fallo del sitio: es el sitio negándose a rellenar un hueco.
 
-## No Confirmado (11)
+## No Confirmado (12)
 
 <div class="xr-tarjetas">
 <a class="xr-tarjeta" href="../preguntas/pregunta-1-cuales-son-exactamente-los-cuatro-conceptos"><span class="xr-tarjeta-titulo">¿Cuáles son exactamente los cuatro conceptos?</span><span class="xr-tarjeta-meta"><span class="xr-pastilla" data-estado="no confirmado">no confirmado</span><span class="xr-pastilla" >`mBHtx-BfWWg`</span></span></a>
@@ -27,6 +27,7 @@ timestamp: ""
 <a class="xr-tarjeta" href="../preguntas/pregunta-34-bootcamp-syllabus"><span class="xr-tarjeta-titulo">Bootcamp syllabus</span><span class="xr-tarjeta-meta"><span class="xr-pastilla" data-estado="no confirmado">no confirmado</span><span class="xr-pastilla" >`WHz8ySmAcnQ`</span></span></a>
 <a class="xr-tarjeta" href="../preguntas/pregunta-35-preguntas-nuevas-o-tensiones"><span class="xr-tarjeta-titulo">Preguntas nuevas o tensiones</span><span class="xr-tarjeta-meta"><span class="xr-pastilla" data-estado="no confirmado">no confirmado</span><span class="xr-pastilla" >`6SluhjnRTw8`</span></span></a>
 <a class="xr-tarjeta" href="../preguntas/pregunta-36-lo-que-estos-videos-no-resuelven"><span class="xr-tarjeta-titulo">Lo que estos vídeos no resuelven</span><span class="xr-tarjeta-meta"><span class="xr-pastilla" data-estado="no confirmado">no confirmado</span></span></a>
+<a class="xr-tarjeta" href="../preguntas/pregunta-37-lo-que-este-video-no-resuelve"><span class="xr-tarjeta-titulo">Lo que este vídeo no resuelve</span><span class="xr-tarjeta-meta"><span class="xr-pastilla" data-estado="no confirmado">no confirmado</span></span></a>
 <a class="xr-tarjeta" href="../preguntas/pregunta-9-herramienta-y-configuracion-del-equilibrium-gann-fibonacci"><span class="xr-tarjeta-titulo">Herramienta y configuración del equilibrium (Gann → Fibonacci)</span><span class="xr-tarjeta-meta"><span class="xr-pastilla" data-estado="no confirmado">no confirmado</span><span class="xr-pastilla" >`AacVWPPYK8Y`</span></span></a>
 </div>
 

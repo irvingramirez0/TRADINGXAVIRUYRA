@@ -34,6 +34,7 @@ Confundir ambos; targetear solo external y no ver los internos.
 ## Evidencia
 
 - «Paráfrasis: liquidez interna = highs/lows dentro del rango; externa = fuera.» — `u-fG6bYvK7k` @ 13:00 (explícito)
+- «Es típico internal high, tengo que decir. Típico que hace que se gire el precio.» — `4n-gbAD_ujk` @ 33:33 (observado)
 
 ## Fragmentos visuales
 
