@@ -95,21 +95,33 @@ check("dia-21: no enlaza al segundo 0", await A.ev("!/[?&]t=0s/.test((document.q
 check("dia-21: apunte del curriculum marcado como historial", await A.ev("/cuando se catalogó/i.test(document.body.textContent)"))
 A.cerrar()
 
+// 1-bis. La ruta principal tiene que ser navegable: sin estos enlaces,
+// «Empieza aquí» es una lista de palabras y la verificación anterior daba 200
+// a una página inútil.
+A=await abrir(u("/00-empieza-aqui"),"qa-entrada",9414)
+check("empieza aquí: enlaces reales a la metodología", await A.ev("document.querySelectorAll('article a[href*=\"/conceptos/\"]').length>=5"))
+A.cerrar()
+
 // 3-ter. Recorre las páginas reales del índice en UNA sola instancia de
 // Chrome. Abrir y cerrar 29 procesos agotaba el tiempo del QA en Windows.
-const urlsDia = await A.ev("[...document.querySelectorAll('.xr-dia-titulo')].map(a=>a.getAttribute('href')).filter(Boolean)")
+const paginaIndice = await abrir(u("/bootcamp/"),"qa-indice",9415)
+const urlsDia = await paginaIndice.ev("[...document.querySelectorAll('.xr-dia-titulo')].map(a=>a.getAttribute('href')).filter(Boolean)")
+check(`bootcamp: ${urlsDia.length} días recorribles desde el índice`, urlsDia.length>=29)
 let botonesCero = 0
-const paginaClase = await abrir(u("/bootcamp/"),"qa-todas",9413)
+let segundosIncorrectos = 0
 for (const href of urlsDia) {
   const nombre = href.split("/").pop().replace(/\.html$/, "")
   const destino = ARCHIVOS_PLANOS ? "/bootcamp/" + nombre + ".html" : "/bootcamp/" + nombre
-  await paginaClase.ev(`location.href=${JSON.stringify(u(destino))}`)
+  const esperado = await paginaIndice.ev(`(()=>{const a=[...document.querySelectorAll('.xr-dia')].find(x=>x.querySelector('.xr-dia-titulo')?.getAttribute('href')===${JSON.stringify(href)});const b=a?.querySelector('.xr-dia-ver');const m=(b?.getAttribute('href')||'').match(/[?&]t=(\\d+)s/);return m?Number(m[1]):null})()`)
+  await paginaIndice.ev(`location.href=${JSON.stringify(u(destino))}`)
   await dormir(60)
-  botonesCero += await paginaClase.ev("[...document.querySelectorAll('.xr-boton-fuente')].filter(a=>/[?&]t=0s/.test(a.href||'')).length")
+  const ficha = await paginaIndice.ev("/[?&]t=(\\d+)s/.exec((document.querySelector('.xr-boton-fuente')||{}).href||'')?.[1] ?? null")
+  if (ficha === null || (esperado !== null && esperado !== ficha)) segundosIncorrectos++
+  botonesCero += await paginaIndice.ev("[...document.querySelectorAll('.xr-boton-fuente')].filter(a=>/[?&]t=0s/.test(a.href||'')).length")
 }
-paginaClase.cerrar()
+paginaIndice.cerrar()
 check(`bootcamp: ningún botón abre el segundo 0 (${urlsDia.length} clases revisadas)`, botonesCero===0)
-A.cerrar()
+check(`bootcamp: el minuto del índice coincide con la ficha (${segundosIncorrectos} diferencias)`, segundosIncorrectos===0)
 A=await abrir(B+"/conceptos/","qa-core",9411)
 check("conceptos: ruta por dependencia publicada", await A.ev("!!document.querySelector('a[href*=\"ruta\"]')"))
 A.cerrar()

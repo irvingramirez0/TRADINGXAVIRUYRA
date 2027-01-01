@@ -69,7 +69,10 @@ def ensure_dirs():
 def connect():
     con = sqlite3.connect(DB)
     con.execute("PRAGMA journal_mode=DELETE")
-    con.execute("PRAGMA locking_mode=EXCLUSIVE")
+    # NORMAL, no EXCLUSIVE: en el montaje FUSE del proyecto el bloqueo
+    # exclusivo deja journals huérfanos y errores "disk I/O error" si una
+    # ejecución se corta. Los commits siguen siendo explícitos.
+    con.execute("PRAGMA locking_mode=NORMAL")
     con.execute("PRAGMA synchronous=OFF")
     return con
 

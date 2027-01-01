@@ -34,7 +34,15 @@ URLS_PATH = os.path.join(BASE, "reels_xaviruyra.txt")
 REPORT_PATH = os.path.join(BASE, "10_REPORTS", "instagram_reels_capture.txt")
 DEFAULT_PROFILE = "xaviruyra"
 DEFAULT_USER_ID = "77867812474"
+# Variante con sesión iniciada.
 PAGINATION_DOC_ID = "28937525862583478"
+# Variante logged-out: la sirve la web cuando las cookies no traen `sessionid`.
+# Comprobada el 2026-11-16: pagina en `data.node.polaris_clips_connection`.
+LOGGED_OUT_FRIENDLY = (
+    "PolarisLoggedOutDesktopWWWProfileReelsTabContentQuery_connection"
+)
+# id numérico del perfil que espera la consulta logged-out.
+LOGGED_OUT_USER_ID = "17841477894233476"
 
 
 def load_cookie_dicts(path, domain_filter="instagram.com"):
@@ -96,14 +104,21 @@ def main():
     parser.add_argument("--max-steps", type=int, default=120)
     parser.add_argument("--wait-ms", type=int, default=1000)
     parser.add_argument("--stable-limit", type=int, default=15)
+    parser.add_argument(
+        "--require-session", action="store_true",
+        help="exigir sessionid (por defecto se admite la variante logged-out)",
+    )
     args = parser.parse_args()
 
     from playwright.sync_api import sync_playwright
 
     cookies = load_cookie_dicts(args.cookies)
-    if not any(c["name"] == "sessionid" for c in cookies):
+    has_session = any(c["name"] == "sessionid" for c in cookies)
+    if not has_session and args.require_session:
         print("El archivo no contiene sessionid para instagram.com.")
         return 2
+    if not has_session:
+        print("Sin sessionid: se usa la variante logged-out de la pestaña de reels.")
 
     codes = load_codes()
     print(f"Shortcodes previos: {len(codes)}")
@@ -114,11 +129,19 @@ def main():
         req = route.request
         if "api/graphql" in req.url and req.post_data:
             q = urllib.parse.parse_qs(req.post_data, keep_blank_values=True)
-            if (q.get("doc_id") or [""])[0] == PAGINATION_DOC_ID:
+            friendly = (q.get("fb_api_req_friendly_name") or [""])[0]
+            is_session_query = (q.get("doc_id") or [""])[0] == PAGINATION_DOC_ID
+            if is_session_query or friendly == LOGGED_OUT_FRIENDLY:
                 try:
                     variables = json.loads((q.get("variables") or ["{}"])[0])
                     variables["first"] = 50
-                    variables.setdefault("data", {})["page_size"] = 50
+                    if is_session_query:
+                        # La consulta con sesión espera el tamaño de página aquí.
+                        variables.setdefault("data", {})["page_size"] = 50
+                    else:
+                        # La variante logged-out solo acepta after/first/id;
+                        # cualquier clave extra hace que no devuelva reels.
+                        variables.setdefault("id", LOGGED_OUT_USER_ID)
                     q["variables"] = [json.dumps(variables, separators=(",", ":"))]
                     route.continue_(post_data=urllib.parse.urlencode(q, doseq=True))
                     return
@@ -134,15 +157,19 @@ def main():
             data = resp.json()
         except Exception:
             return
-        conn = ((data.get("data") or {}).get("fetch__XDTUserDict") or {}).get(
-            "clips_connection"
-        ) or {}
+        root = data.get("data") or {}
+        # Con sesión: data.fetch__XDTUserDict.clips_connection
+        # Logged-out:  data.node.polaris_clips_connection
+        conn = (root.get("fetch__XDTUserDict") or {}).get("clips_connection") or {}
+        if not conn:
+            conn = (root.get("node") or {}).get("polaris_clips_connection") or {}
         edges = conn.get("edges") or []
         if not edges:
             return
         new = 0
         for edge in edges:
-            media = (edge.get("node") or {}).get("media") or {}
+            node = edge.get("node") or {}
+            media = node.get("media") or node
             code = media.get("code")
             if code and code not in codes:
                 codes.add(code)
@@ -183,10 +210,17 @@ def main():
         stable = 0
         for step in range(args.max_steps):
             before = len(codes)
+            # La pestaña de reels no se desplaza con window: el contenedor real
+            # es un div interno. Se busca el de mayor scrollHeight y se baja.
             page.evaluate(
-                "window.scrollTo(0, document.body.scrollHeight);"
-                "if(document.scrollingElement)"
-                " document.scrollingElement.scrollTop=document.scrollingElement.scrollHeight;"
+                "() => {"
+                "  const els = [...document.querySelectorAll('*')]"
+                "    .filter(e => e.scrollHeight > e.clientHeight + 300);"
+                "  els.sort((a, b) => b.scrollHeight - a.scrollHeight);"
+                "  const el = els[0];"
+                "  if (el) { el.scrollTop = el.scrollHeight; }"
+                "  else { window.scrollTo(0, document.body.scrollHeight); }"
+                "}"
             )
             page.wait_for_timeout(args.wait_ms)
             if len(codes) == before:
@@ -195,6 +229,9 @@ def main():
                 stable = 0
             if step % 10 == 0:
                 print(f"paso {step}: {len(codes)} reels, stable={stable}")
+            if last_page_info.get("has_next_page") is False and not stable:
+                print("Última página alcanzada (has_next_page=false); paro.")
+                break
             if stable >= args.stable_limit:
                 print(f"Sin novedades durante {stable} pasos; paro.")
                 break

@@ -158,11 +158,25 @@ def generar_reels(con):
     ):
         citas.setdefault(e["reel_code"], []).append(e)
     publicados = [f for f in filas if citas.get(f["code"])]
+    publicados_codigos = {f["code"] for f in publicados}
+
+    def enlace(e):
+        nombre = e["nombre"]
+        if not nombre:
+            return "nota no disponible"
+        # `verificar_vault.py` resuelve wikilinks por stem del archivo, no por
+        # título visible: sin slug, toda cita sería un enlace roto.
+        return f"[[{slug(nombre)}|{nombre}]]"
+
+    def confianza(valor):
+        mapa = {"EXPLICITO": "explícito", "OBSERVADO": "observado",
+                "INFERIDO": "inferido", "NO CONFIRMADO": "no confirmado"}
+        return mapa.get((valor or "").upper(), "no confirmado")
 
     lineas = [
         frontmatter({"tipo": "indice", "title": "Reels citados", "titulo": "Reels citados",
                      "confianza": "explícito", "estado": "vigente", "video": "", "timestamp": ""}),
-        "", "", "# Reels citados", "",
+        "", "",
         f"**{len(publicados)} reels** con cita verificable. No alimentan el catálogo de vídeos: "
         "cada uno apunta a su publicación en Instagram y al minuto citado.", "",
         "> [!note] Jerarquía de fuentes",
@@ -175,11 +189,10 @@ def generar_reels(con):
         lineas += [f"## {code}", "",
                    f"- Fuente: {f['url']}",
                    f"- Fecha: {f['date_utc'] or 'desconocida'}",
-                   f"- Certeza: {f['certainty']}", ""]
-        for e in evidencias:
+                   f"- Certeza: {confianza(f['certainty'])}", ""]
+        for e in sorted(evidencias, key=lambda x: x["timestamp_sec"]):
             minuto = reloj(e["timestamp_sec"])
-            enlace = f"[[{e['nombre']}|{e['nombre']}]]" if e["nombre"] else "nota no disponible"
-            lineas.append(f"- `{minuto}` — «{e['quote']}» → {enlace}")
+            lineas.append(f"- `{minuto}` — «{e['quote']}» → {enlace(e)}")
         lineas.append("")
     escribir("reels", "index.md", "\n".join(lineas))
 
@@ -190,17 +203,33 @@ def generar_reels(con):
         nota = [
             frontmatter({
                 "tipo": "reel", "title": f"Reel {code}", "titulo": f"Reel {code}",
-                "confianza": (f["certainty"] or "no confirmado").lower(),
+                "confianza": confianza(f["certainty"]),
                 "estado": "vigente", "video": f"IG:{code}", "timestamp": minuto,
+                "fuente_url": f["url"],
             }),
-            "", "", f"# Reel {code}", "",
+            "", "",
             f"Cita observada en `{minuto}` de [{code}]({f['url']}).", "",
         ]
-        for e in citas[code]:
-            enlace = f"[[{e['nombre']}|{e['nombre']}]]" if e["nombre"] else "nota no disponible"
-            nota.append(f"- `{reloj(e['timestamp_sec'])}` «{e['quote']}» → {enlace}")
+        for e in sorted(citas[code], key=lambda x: x["timestamp_sec"]):
+            if e["timestamp_sec"] is None:
+                continue  # nunca inventar `0:00` para una cita sin minuto
+            nota.append(f"- `{reloj(e['timestamp_sec'])}` «{e['quote']}» → {enlace(e)}")
         nota.append("")
         escribir("reels", f"{code}.md", "\n".join(nota))
+
+    # Un reel que pasa a DESCARTADO no puede dejar una nota publicada.
+    carpeta = os.path.join(VAULT, "reels")
+    if os.path.isdir(carpeta):
+        for name in os.listdir(carpeta):
+            if not name.endswith(".md") or name == "index.md":
+                continue
+            if name[:-3] in publicados_codigos:
+                continue
+            with open(os.path.join(carpeta, name), encoding="utf-8") as fh:
+                texto = fh.read()
+            fm = texto.split("---", 2)[1] if texto.startswith("---") and texto.count("---") >= 2 else ""
+            if 'tipo: "reel"' in fm:
+                os.remove(os.path.join(carpeta, name))
     return len(publicados)
 
 
@@ -353,10 +382,14 @@ def _temas_curso(f):
 def a_segundos(ts):
     """Convierte 'm:ss' o 'h:mm:ss' a segundos para el parámetro `t` de YouTube."""
     try:
-        return sum(int(x) * m for x, m in zip(
-            reversed(ts.split(":")), [1, 60, 3600][-len(ts.split(":")):]
-        ))
-    except (AttributeError, ValueError, IndexError):
+        partes = [int(x) for x in ts.split(":")]
+        if not 1 <= len(partes) <= 3:
+            return 0
+        total = 0
+        for parte in partes:
+            total = total * 60 + parte
+        return total
+    except (AttributeError, ValueError, TypeError):
         return 0
 
 
@@ -625,7 +658,7 @@ def generar_ruta_conceptos(con, slugs_concepto):
     lineas = [frontmatter({
         "tipo": "indice", "title": "Ruta de conceptos", "titulo": "Ruta de conceptos",
         "confianza": "explícito", "estado": "vigente", "video": "", "timestamp": "",
-    }), "", "# Ruta de conceptos", "",
+    }), "", "",
         "Cuatro niveles. No saltes al siguiente sin el anterior: cada nota cita el vídeo y el minuto donde Xavi la usa.", ""]
     titulos = {1: "Nivel 1 — liquidez, swings y estructura de velas",
                2: "Nivel 2 — FVG, PO3, equilibrium",
@@ -860,10 +893,6 @@ def generar_indice_preguntas(con):
     «PARCIAL»…), no de una clasificación nueva.
     """
     filas = []
-    for r in con.execute("SELECT id, name, notes FROM rules ORDER BY id"):
-        pass
-    for c in con.execute("SELECT * FROM concepts ORDER BY id"):
-        pass
     # Las preguntas viven como notas ya generadas; se leen de su frontmatter.
     d = os.path.join(VAULT, "preguntas")
     if not os.path.isdir(d):
@@ -938,7 +967,7 @@ def generar_indice_preguntas(con):
             tarjeta(
                 f"../preguntas/{s}",
                 t or s,
-                pastilla(estado.lower().replace("_", " "), estado="obsoleta")
+                pastilla(estado.lower().replace("_", " "), estado=estado.lower())
                 + (pastilla(f"`{v}`") if v else ""),
             )
             for s, t, _, v, _ in grupo

@@ -99,6 +99,30 @@ def hay_conflicto():
     )
 
 
+def preparar_commit_vault():
+    """Añade solo los archivos nuevos del vault antes del commit selectivo.
+
+    `git commit -- 12_VAULT` no incluye archivos untracked: las notas nuevas de
+    reels quedarían fuera del push aunque el build local las viera. `git add`
+    se limita a las rutas que `git status` marca como `??` dentro del vault;
+    nunca se usa `git add -A` ni se toca trabajo ajeno.
+    """
+    diff = git("status", "--porcelain", VAULT)
+    nuevos = [
+        linea[3:].strip()
+        for linea in diff.stdout.splitlines()
+        if len(linea) >= 4 and linea[:2] == "??"
+    ]
+    if nuevos:
+        git("add", "--", *nuevos)
+    return nuevos
+
+
+def rama_actual():
+    r = git("rev-parse", "--abbrev-ref", "HEAD")
+    return (r.stdout or "").strip() if r.returncode == 0 else ""
+
+
 def node_disponible():
     """¿Se puede compilar aquí?
 
@@ -152,6 +176,13 @@ def main():
 
         if hay_conflicto():
             print("El repositorio tiene conflictos sin resolver. No se publica.")
+            return 3
+        # GitHub Pages solo despliega pushes a `main`. Sin este freno, un push
+        # a una rama de trabajo devuelve 0 y el script decía «Publicado» aunque
+        # la web no se hubiera movido.
+        if rama_actual() != "main":
+            print(f"Rama actual: {rama_actual()}. GitHub Pages solo despliega "
+                  "desde `main`. No se publica.")
             return 3
     except TimeoutExpirado as e:
         print(f"FALLO por timeout al inspeccionar git: {e}")
@@ -228,11 +259,14 @@ def main():
         return 0
 
     print("=== Publicando ===")
-    # `git commit -- 12_VAULT` en vez de `add` + `commit`: el pathspec hace que
-    # solo entre el vault aunque haya otros archivos modificados en el índice.
+    # `git commit -- 12_VAULT` mantiene el commit selectivo aunque haya otros
+    # archivos modificados en el índice. Antes hay que `git add` SOLO las notas
+    # nuevas del vault: un pathspec de commit no incluye archivos untracked.
     # La tarea programada deja `05_METHODOLOGY/` y `populate_kb.py` tocados
     # cada día (son su trabajo), y no deben viajar en el commit de publicación.
     try:
+        for ruta in preparar_commit_vault():
+            print(f"  Añadido al commit: {ruta}")
         r = git("commit", "-m", mensaje_commit(cambiados), "--", VAULT)
         if r.returncode != 0:
             print("FALLO al commitear:")

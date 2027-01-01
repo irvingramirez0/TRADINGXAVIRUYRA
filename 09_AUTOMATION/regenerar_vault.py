@@ -1014,8 +1014,13 @@ def parse_preguntas():
 
 
 def generate_preguntas():
+    destino = os.path.join(VAULT, "preguntas")
+    os.makedirs(destino, exist_ok=True)
+    generados = set()
     for i, q in enumerate(parse_preguntas(), 1):
         s = slug(f"pregunta-{i}-{q['titulo']}")
+        nombre = f"{s}.md"
+        generados.add(nombre)
         nota = Nota("pregunta", q["titulo"], s, "preguntas")
         conf = "no confirmado"
         if "EXPLÍCITO" in q["estado"].upper():
@@ -1032,8 +1037,12 @@ def generate_preguntas():
             "id": i,
         })
         nota.cuerpo += [f"> **Estado de la pregunta:** {q['estado']}", "", q["cuerpo"]]
-        with open(os.path.join(VAULT, "preguntas", f"{s}.md"), "w", encoding="utf-8") as fh:
+        with open(os.path.join(destino, nombre), "w", encoding="utf-8") as fh:
             fh.write(nota.render())
+    for nombre in os.listdir(destino):
+        if (nombre.endswith(".md") and nombre not in generados
+                and re.match(r"^pregunta-\d+-", nombre)):
+            os.remove(os.path.join(destino, nombre))
 
 
 def leer_bloque_metodologia():
@@ -1046,20 +1055,34 @@ def leer_bloque_metodologia():
     return texto[ini:fin].strip()
 
 
+ETAPAS_EMPIEZA = (
+    ("4H/1H", "sesion-de-nueva-york"),
+    ("DOL", "draw-on-liquidity-dol"),
+    ("liquidez", "liquidez-bsl-ssl"),
+    ("PO3", "po3-power-of-3"),
+    ("entradas", "fair-value-gap-fvg"),
+    ("gestión", "riesgo-1-principiante-2-intermedio-4-solo-con-proteccion"),
+    ("riesgo", "riesgo-1-principiante-2-intermedio-4-solo-con-proteccion"),
+    ("psicología", "gambling-vs-trading-psicologia"),
+)
+
+
 def generar_empieza_aqui(slugs_concepto, fecha_corte):
     """Publica el bloque metodológico real como ruta principal."""
     bloque = leer_bloque_metodologia()
     lineas = [
         "---", "tipo: indice", 'title: "Empieza aquí"', 'titulo: "Empieza aquí"',
         'confianza: "explícito"', 'estado: "vigente"', 'video: ""', 'timestamp: ""',
-        f'corte: "{fecha_corte}"', "---", "", "", "# Empieza aquí", "",
+        f'corte: "{fecha_corte}"', "---", "", "",
         f"**Corte de la metodología: {fecha_corte}.** Sigue este orden; cada etapa enlaza a la clase y al minuto donde se explica.",
         "", "> [!warning] La ruta, no el archivo",
         "> Esto es lo que Xavi hace, en el orden en que lo hace. El resto del sitio es la evidencia.", "",
     ]
-    for sec in ["4H/1H", "DOL", "liquidez", "PO3", "entradas", "gestión", "riesgo", "psicología"]:
-        slug = slugs_concepto.get(sec)
-        lineas.append(f"- [[{slug}|{sec}]]" if slug else f"- {sec}")
+    # `slugs_concepto` está indexado por id numérico; usar las etiquetas como
+    # clave devolvía None y publicaba ocho viñetas sin un solo enlace. Las
+    # etapas se mapean a slugs reales verificados contra el vault publicado.
+    for etiqueta, destino in ETAPAS_EMPIEZA:
+        lineas.append(f"- [[{destino}|{etiqueta}]]")
     lineas += ["", "## El mapa, paso a paso", "", bloque, "",
                "## Cómo leer los enlaces", "",
                "Cada botón «Ver en YouTube» abre el vídeo en el minuto citado. Si una etapa no "
@@ -1406,7 +1429,6 @@ def generar_contradciones():
         "---", "tipo: indice", 'title: "Contradicciones"',
         'titulo: "Contradicciones"', 'confianza: "no confirmado"',
         'estado: "vigente"', 'video: ""', 'timestamp: ""', "---", "",
-        "# Contradicciones documentadas", "",
         "Dos versiones conviven. Ninguna se borra: se marca cuál manda hoy.", "",
         "| Tema | Vigente | Histórica | Estado |", "|---|---|---|---|",
     ]

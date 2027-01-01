@@ -125,7 +125,8 @@ se conservan en `datos` pero dejan de mostrarse. Si el campo se vuelve a crear c
 | `resultado` | text check | `win` \| `loss` \| `be`. Obligatorio. |
 | `riesgo_usd` | numeric(12,2) | Obligatorio, > 0. |
 | `riesgo_pct` | smallint null | 1 \| 2 \| 4, opcional. |
-| `rr` | numeric(6,2) | Obligatorio, > 0. Ratio riesgo:beneficio planificado. |
+| `rr` | numeric(6,2) | Obligatorio, > 0. Ratio riesgo:beneficio planificado. No multiplica dinero. |
+| `resultado_usd` | numeric(12,2) null | Real, con signo. Ausente en entradas anteriores a la migración 0010: cuenta cero. |
 | `datos` | jsonb | Valores de los campos variables: `{ "<campo_id>": valor }`. |
 | `compartida` | boolean, default false | |
 | `creado_en` | timestamptz | |
@@ -174,10 +175,12 @@ png, webp y heic (convertido a webp en el servidor).
   contra filtraciones casuales, no contra un atacante decidido. Si algún día eso importa, la salida
   es la misma que abajo: cuentas reales. Se puede subir el mínimo de PIN a 6 dígitos sin cambiar
   nada más.
-- **El reinicio de PIN por otro miembro es un agujero de confianza.** Se eligió así para no perder
-  el perfil. Consecuencia literal: cualquiera de los tres, logueado y conociendo el PIN del otro,
-  puede reiniciarlo y quedarse con su perfil. Se mitiga pidiendo que quien reinicia demuestre su
-  propio PIN y confirmando la acción, pero no se elimina.
+- **El reinicio de PIN por otro miembro es un agujero de confianza cerrado a la mitad.** Se
+  eligió así para no perder el perfil. Durante la construcción se comprobó que exigir solo el PIN
+  de quien reinicia permitía a cualquier miembro apropiarse del diario de otro sin conocer nada
+  suyo, así que **ahora hacen falta los dos: el PIN propio y el PIN actual del perfil que se
+  reinicia**. Lo que queda: si dos personas comparten PIN a propósito, pueden reiniciarse entre
+  ellas. Eso ya es un acuerdo explícito entre ellas, no una puerta abierta.
 - Si algún día la privacidad tiene que ser real entre vosotros, la salida es migrar a Supabase Auth
   (enlace al correo). El modelo admite el cambio: `perfiles` ganaría `auth_user_id` y el PIN pasaría
   a ser un atajo opcional. No se construye ahora.
@@ -188,12 +191,17 @@ png, webp y heic (convertido a webp en el servidor).
 (variable de entorno `INVITACION_CODIGO`, comparada en el servidor). La app no dice si el nombre
 existe o no al crear; solo "no se pudo crear con esos datos".
 
-**Entrar:** elegir perfil → PIN → sesión. Si el perfil está bloqueado, se informa y se ofrece el
-tiempo restante del bloqueo.
+**Entrar:** elegir perfil → PIN → sesión. Antes de comprobar el PIN, el servidor pide permiso a
+la base con `reservar_intento_pin`: una sola llamada que mira la fila con `for update skip locked`
+y autoriza o deniega con el tiempo de espera. Así el bloqueo cuenta intentos, no escaneos de
+JavaScript, y mil peticiones simultáneas no prueban mil PIN. Si el PIN no coincide,
+`registrar_fallo_pin` sube el contador y calcula el bloqueo: 60 s al quinto fallo, doblando en cada
+tanda de cinco, con techo de 24 h. El contador **solo lo reinicia un acierto**; al vencer un
+bloqueo no se toca, para que el escalado no se quede plano.
 
-**Reiniciar PIN:** dentro de la app, un miembro con sesión introduce el nombre del perfil a
-reiniciar, su propio PIN y confirma. Se incrementa `token_version` del perfil afectado, así que sus
-sesiones abiertas se caen.
+**Reiniciar PIN:** dentro de la app, un miembro con sesión introduce el perfil a reiniciar, **su
+propio PIN y el PIN actual de ese perfil**, y confirma. Se incrementa `token_version` del perfil
+afectado, así que sus sesiones abiertas se caen.
 
 **Salir:** borra la cookie.
 
@@ -246,12 +254,17 @@ llamada invalida la fórmula al guardar la plantilla, con el error señalado en 
 Calculadas en el servidor sobre las entradas del autor; las del grupo, solo sobre las compartidas.
 No se guardan agregados: se calculan al pedir la pantalla, que es barato a esta escala.
 
-**Mis métricas básicas:** número de operaciones, win rate, media de RR, resultado acumulado en
-dólares y racha actual (victorias o derrotas consecutivas).
+**Mis métricas básicas:** número de operaciones, win rate, media del RR del plan, resultado
+acumulado en dólares y racha actual (victorias o derrotas consecutivas).
 
-**Curva de resultados:** para cada operación, en orden de fecha, una suma acumulada de:
-`+riesgo_usd × rr` si `win`, `−riesgo_usd` si `loss`, `0` si `be`. Eje X por operación; se puede
-cambiar a por día.
+**Resultado real vs. RR (corrección 2026-12-01):** el RR es el ratio *planificado*
+(1:1,5 se anota `1.5`), no un multiplicador del dinero. La app guarda `resultado_usd` con signo:
+lo que se ganó o perdió de verdad. El acumulado y la curva usan **solo** ese campo; una entrada
+sin él cuenta cero, nunca `riesgo_usd × rr`. Así una operación cerrada antes de tiempo no se
+contabiliza como un TP perfecto. La migración es `0010_resultado_usd.sql`.
+
+**Curva de resultados:** para cada operación, en orden de fecha, una suma acumulada de
+`resultado_usd` (positivo o negativo; ausente = 0). Eje X por operación; se puede cambiar a por día.
 
 **Comparativa de grupo:** tabla con una fila por autor y las mismas métricas, calculadas solo sobre
 lo que cada uno haya compartido. Si alguien no ha compartido nada, aparece con ceros y un aviso
@@ -277,8 +290,9 @@ Los números siempre se muestran con su denominador (`3 de 7`), no solo el porce
    para cualquiera que tenga el enlace".
 2. **Las imágenes de una entrada compartida también quedan visibles por enlace.** Al dejar de
    compartir, vuelven a ser privadas.
-3. **El reinicio de PIN permite apropiarse de un perfil** (ver §5). Es el coste de identificar con
-   PIN en vez de con cuenta real.
+3. **El reinicio de PIN necesita el PIN actual del perfil** (ver §5). Ya no basta con ser del
+   grupo: hay que conocer el PIN de quien lo olvidó. Si nadie lo sabe, ese perfil queda sin
+   acceso, y los perfiles no se borran.
 4. **Los perfiles no se borran.** Un perfil creado por error con el código de invitación se queda
    para siempre. Por eso el código de invitación es obligatorio.
 
@@ -303,7 +317,9 @@ Los números siempre se muestran con su denominador (`3 de 7`), no solo el porce
 5. Intentar acceder a la entrada privada de otro perfil con sesión propia: debe fallar con un
    mensaje que no revele si existe.
 6. Cinco PIN incorrectos seguidos: bloqueo durante 60 segundos.
-7. Reiniciar el PIN desde otro perfil y comprobar que la sesión anterior del afectado se cae.
+7. Reiniciar el PIN desde otro perfil con el PIN actual del afectado, y comprobar que la sesión
+   anterior del afectado se cae. Repetir con un PIN equivocado del afectado: debe fallar sin
+   tocar nada, aunque quien lo intenta tenga sesión y PIN válidos.
 8. Cambiar la plantilla (añadir un campo, quitar otro) y comprobar que las entradas antiguas
    conservan sus valores y que el campo readded recupera los suyos.
 9. Comprobar que la curva de resultados coincide con el cálculo manual de cinco operaciones de

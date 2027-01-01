@@ -1,6 +1,6 @@
 # 13 — SITIO DE CONOCIMIENTO (OBSIDIAN + QUARTZ + GITHUB PAGES)
 
-**Estado:** publicado en <https://irvingramirez0.github.io/TRADINGXAVIRUYRA> y verificado en navegador (27/27 casos de uso). Actualizado a 2026-11-24.
+**Estado:** publicado en <https://irvingramirez0.github.io/TRADINGXAVIRUYRA>. El QA de navegador quedó incompleto; no se afirma un número de casos verificado. Actualizado a 2026-11-25.
 **Coste:** cero (GitHub Pages en repositorio público + Quartz estático).
 
 ---
@@ -30,7 +30,7 @@ El sitio se construye **directamente** desde `12_VAULT/`; no hay copia intermedi
 | `/cambios/` | Índice cronológico de cambios de criterio. |
 | `/preguntas/` | Índice agrupado por estado real de cada pregunta. |
 | `/contradicciones` | Versiones vigente e histórica de cada criterio que cambió. |
-| `/reels/` | Reels citados, con enlace a Instagram y al minuto; nunca alimentan el catálogo de vídeos. |
+| `/reels/` | Generados localmente con citas verificables, pero **sin publicar**: la Fase 2 sigue en la rama de trabajo. |
 | `/comprobador/` | Página de auditoría: qué no tiene respaldo, dicho en voz alta. |
 
 Cada nota lleva además:
@@ -226,7 +226,7 @@ Frontmatter mínimo en cada nota: `tipo`, `titulo`/`title`, `confianza`
 ## 4. Exclusiones deliberadas
 
 - Transcripciones completas (`02_TRANSCRIPTS/`): fuera.
-- Reels de Instagram: fuera.
+- Reels de Instagram: el catálogo y las transcripciones quedan fuera; solo se publica `/reels/` con los reels aceptados que tengan cita verificable y enlace a una nota existente.
 - Vídeos descargados y copias de backup de la base: fuera del repo vía `.gitignore`.
 - Datos personales: no se ha encontrado ninguno en el texto que se publica
   (revisión de `trades`, `concepts`, `rules`, `evidence` y `changes`).
@@ -276,13 +276,13 @@ Cada push a `main` compila y publica. Para volver a desplegar sin cambiar nada:
 | `fotogramas reutilizados` | **0**: 38 imágenes = 38 fotogramas distintos (antes 9 fotogramas se repetían en 2–3 notas) |
 | `vetar_fotogramas.py --listar` | 21 vetos visuales, cada uno con su motivo y su concepto |
 | **Revisión visual de las 38 publicadas** | 38 de 38 miradas una a una contra su definición; 0 sin revisar |
-| `verificar_sitio.mjs` | **27/27** casos de uso contra el sitio publicado (navegador real, no grep). Incluye el Día 21 y cinco comprobaciones de lectura, contraste, foco de teclado y movimiento. |
+| `verificar_sitio.mjs` | El QA quedó incompleto en el cierre anterior; **no se afirma 27/27**. El harness fue corregido y ampliado, pero no se ha vuelto a ejecutar contra producción. |
 | `quartz build` | 817 archivos, grafo y búsqueda activos |
 | **Anotaciones en navegador real** | Chrome headless: 14 secciones detectadas, anotación publicada y persistida en `localStorage` |
 | **Sitio en producción** | 200 en `/`, en las notas y en los `.webp`; grafo y búsqueda presentes |
-| `publicar_sitio.py` | Probado de punta a punta: regeneró, verificó, compiló y publicó solo. Solo commitea `12_VAULT`: comprobado con dos archivos ajenos modificados, el commit llevó únicamente el vault. |
+| `publicar_sitio.py` | Regenera, verifica, compila y publica. El commit es selectivo: solo `12_VAULT`, con `git add --` explícito para los archivos nuevos (un `git commit -- 12_VAULT` por sí solo no incluye untracked). No se usa `git add -A`. |
 | **Ciclo diario** | `sync_bootcamp.py --download --process` detecta, transcribe e indexa; `publicar_sitio.py` regenera, verifica, compila y publica **al final**, tras el análisis. El flag `--publicar` fue retirado: publicar antes del análisis dejaba la clase como «sin analizar» para siempre. |
 | **Ciclo de una clase nueva** | Documentado en [`CICLO_DE_UNA_CLASE.md`](CICLO_DE_UNA_CLASE.md): qué es automático, qué no, y los tres fallos silenciosos que se corrigieron el 2026-11-15 |
-| Auditoría de contenido | ninguna cita > 246 caracteres; ningún dato personal; sin Reels |
+| Auditoría de contenido | ninguna cita > 246 caracteres; ningún dato personal; `/reels/` solo con citas verificables en el build local |
 | Imágenes | 38 WebP; la mayoría a 1200 px de ancho y sin la interfaz del gráfico |
 | Repositorio local | sin vídeos, transcripciones, base ni modelos |

@@ -1,7 +1,7 @@
 # Especificación: ciclo diario automatizado (bootcamp + reels + sitio) — diseño
 
 **Fecha:** 2026-11-24
-**Estado:** DESIGN — pendiente de revisión y aprobación del usuario. No se ha implementado.
+**Estado:** APROBADO. Implementado en la rama `plan-rediseno-ciclo-2026-11-25`; pendiente de publicación de la Fase 2.
 **Fuente:** auditoría del repo y de las tareas de Claude Desktop + `Workflow` de diseño con 3 enfoques y 3 jurados (7/7 agentes completados).
 
 ---

@@ -1,7 +1,7 @@
 # Especificación: rediseño del sitio como recorrido de aprendizaje — diseño
 
 **Fecha:** 2026-11-24
-**Estado:** DESIGN — pendiente de revisión. No se ha implementado.
+**Estado:** APROBADO. Implementado en la rama `plan-rediseno-ciclo-2026-11-25`; Fase 1 publicada y Fase 2 pendiente de publicación.
 **Fuente:** workflow `cuestionar-diseno-sitio` (5/5 agentes, 496.555 tokens) + 20 decisiones confirmadas por el usuario en ronda de preguntas.
 
 ---
@@ -51,7 +51,7 @@ El jurado lo dice sin rodeos: **el sitio es un archivo, no un método**. Tiene 4
 
 `4H/1H → DOL → liquidez (BSL/SSL) → PO3/tiempo → entradas (FVG/IFVG) → gestión → riesgo → psicología`
 
-El frontmatter incluye `corte` con la fecha real de `MAX(upload_date)` de vídeos con evidencia. La portada (`12_VAULT/index.md`) pone esta página como **primera tarjeta**; el panel de cifras pasa a的状态 secundario. Cuando el mapa local cambie, la página se regenera: ya no habrá cifras desincronizadas.
+El frontmatter incluye `corte` con la fecha real de `MAX(upload_date)` de vídeos con evidencia. La portada (`12_VAULT/index.md`) pone esta página como **primera tarjeta**; el panel de cifras pasa a un estado secundario. Cuando el mapa local cambie, la página se regenera: ya no habrá cifras desincronizadas.
 
 ### 3.2 Ruta de conceptos por dependencia
 

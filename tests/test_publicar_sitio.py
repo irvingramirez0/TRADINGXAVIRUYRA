@@ -18,6 +18,31 @@ def test_correr_timeout_es_fallo(monkeypatch):
         ps.correr(["x"], timeout=1)
 
 
+def test_commit_incluye_archivos_nuevos_del_vault(monkeypatch):
+    """`git commit -- 12_VAULT` no incluye untracked: hay que añadirlos antes."""
+    añadidos = []
+
+    class R:
+        returncode = 0
+        stdout = "?? 12_VAULT/reels/ABC123.md"
+        stderr = ""
+
+    monkeypatch.setattr(ps, "git", lambda *a, **kw: (añadidos.append(a), R())[1])
+    ps.preparar_commit_vault()
+    assert any(a[:2] == ("add", "--") and "12_VAULT/reels/ABC123.md" in a
+               for a in añadidos)
+
+
+def test_publicar_exige_rama_main(monkeypatch):
+    class Rama:
+        returncode = 0
+        stdout = "plan-rediseno-ciclo-2026-11-25"
+        stderr = ""
+
+    monkeypatch.setattr(ps, "git", lambda *a, **kw: Rama())
+    assert ps.rama_actual() != "main"
+
+
 def test_timeout_en_fase_bloquea_publicacion(monkeypatch, capsys):
     # Aislar argparse: pytest pasa sus propios argumentos a sys.argv.
     monkeypatch.setattr(sys, "argv", ["publicar_sitio.py"])
@@ -32,6 +57,8 @@ def test_timeout_en_fase_bloquea_publicacion(monkeypatch, capsys):
 
     def git_falso(*a, **kw):
         commits.append(a)
+        if a[:3] == ("rev-parse", "--abbrev-ref", "HEAD"):
+            return type("Rama", (), {"returncode": 0, "stdout": "main", "stderr": ""})()
         return GitVacio()
 
     monkeypatch.setattr(ps, "git", git_falso)
