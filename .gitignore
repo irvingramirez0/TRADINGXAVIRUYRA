@@ -63,3 +63,11 @@ __pycache__/
 *.part
 *.part-Frag*
 .DS_Store
+
+# Artefactos locales de depuración: no forman parte del proyecto.
+.work/
+.disk_write_*
+.merge_backup_main_sha
+13_SITE/quartz/server.pid
+*.dump
+xavi_ruyra_probe*.db
