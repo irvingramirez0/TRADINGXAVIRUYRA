@@ -4647,7 +4647,7 @@ RULES = [
         "notes": "Vídeo del 2026-12-17 [04:39-05:12].",
     },
     {
-        "name": "Reto de 30 días sin romper una regla",
+        "name": "Hacer el reto de 30 días sin romper ninguna regla",
         "description": "Reto que Xavi recomienda para medir la disciplina: 30 días sin romper ninguna regla, buscando la sensación de haber hecho las cosas bien al terminar de operar, independientemente del resultado.",
         "context": "Disciplina y psicología (2026-12-17).",
         "conditions": "Se quiere mejorar la disciplina o comprobar si se puede seguir el plan.",
@@ -5388,8 +5388,8 @@ EVIDENCE = [
     # fSQbP8vxoKk — No GANAS dinero con el TRADING por estas razones (2026-12-17)
     ("concept", "Reto de 30 días sin romper una regla", "fSQbP8vxoKk", 33, "no romper sus reglas, por ejemplo, durante 30 días que es un reto que yo recomiendo que mucha gente haga", "EXPLICITO", "00:32. Primer enunciado del reto."),
     ("concept", "Reto de 30 días sin romper una regla", "fSQbP8vxoKk", 745, "30 días sin romper ni una regla, lo que te recomiendo es que busques la sensación cuando acabes de operar de que has hecho las cosas bien", "EXPLICITO", "12:24–12:54. Objetivo del reto."),
-    ("rule", "Reto de 30 días sin romper una regla", "fSQbP8vxoKk", 33, "durante 30 días que es un reto que yo recomiendo que mucha gente haga", "EXPLICITO", "00:32."),
-    ("rule", "Reto de 30 días sin romper una regla", "fSQbP8vxoKk", 745, "30 días sin romper ni una regla", "EXPLICITO", "12:24."),
+    ("rule", "Hacer el reto de 30 días sin romper ninguna regla", "fSQbP8vxoKk", 33, "durante 30 días que es un reto que yo recomiendo que mucha gente haga", "EXPLICITO", "00:32."),
+    ("rule", "Hacer el reto de 30 días sin romper ninguna regla", "fSQbP8vxoKk", 745, "30 días sin romper ni una regla", "EXPLICITO", "12:24."),
     ("rule", "Empezar con una sola cuenta y una sola empresa", "fSQbP8vxoKk", 249, "no te hace falta tener más de una sola cuenta al principio", "EXPLICITO", "04:08–04:39."),
     ("rule", "Empezar con una sola cuenta y una sola empresa", "fSQbP8vxoKk", 498, "si estás empezando, tienes que ir solo con una cuenta y una empresa", "EXPLICITO", "08:16–08:47."),
     ("rule", "Escalar las cuentas dentro de la misma empresa (1 → 2 → … → 5)", "fSQbP8vxoKk", 279, "Es una empresa, una cuenta. Sacas payout, misma empresa, dos cuentas. Y con la misma hasta que no tengas cinco cuentas. Y con cinco cuentas de una sola empresa puedes estar sacándole más de 10.000 al mes.", "EXPLICITO", "04:39. Cifra de 10.000 $/mes NO CONFIRMADA."),

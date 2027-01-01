@@ -1,7 +1,7 @@
 ---
 tipo: "regla"
-titulo: "Reto de 30 días sin romper una regla"
-title: "Reto de 30 días sin romper una regla"
+titulo: "Hacer el reto de 30 días sin romper ninguna regla"
+title: "Hacer el reto de 30 días sin romper ninguna regla"
 confianza: "explícito"
 estado: "vigente"
 video: "fSQbP8vxoKk"
@@ -55,7 +55,6 @@ Vídeo del 2026-12-17 [00:32, 12:24-12:54].
 ### Conceptos relacionados
 
 - [[trading-journal-diario-de-trading|Trading Journal (diario de trading)]]
-- [[reto-de-30-dias-sin-romper-una-regla|Reto de 30 días sin romper una regla]]
 
 ## Evidencia
 
