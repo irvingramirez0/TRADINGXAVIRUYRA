@@ -1,0 +1,1461 @@
+//@version=6
+// XR Suite — indicadores para la metodología de Xavi Ruyra
+// Modo Discreción: esto es contexto, no una señal. No emite flechas, LONG/SHORT ni alertas de entrada.
+// Base: 05_METHODOLOGY/00–12, 04_ANALYSIS y docs/indicadores/2026-12-20-analisis-indicadores-xavi-ruyra.md
+indicator("XR Suite — Xavi Ruyra", shorttitle="XR Suite", overlay=true, max_lines_count=500, max_labels_count=500, max_boxes_count=500, max_polylines_count=100, max_bars_back=1000)
+
+// =====================================================================
+// 1 · ENTRADAS
+// =====================================================================
+
+// --- 1 · Módulos ---
+showTime = input.bool(true, "XR Time · reloj, ventana y compuerta", group="1 · Módulos")
+showCore = input.bool(true, "XR Core · FVG/IFVG, contexto HTF y equilibrium", group="1 · Módulos")
+showLevels = input.bool(true, "XR Levels · liquidez, key levels, DOL y barridos", group="1 · Módulos")
+showRisk = input.bool(true, "XR Risk · calculadora, límites y cuentas", group="1 · Módulos")
+showProcess = input.bool(true, "XR Process · checklist y plan del día", group="1 · Módulos")
+showTrigger = input.bool(false, "XR Trigger · gate IFVG y plantillas (entregado desactivado por defecto)", group="1 · Módulos")
+showSMT = input.bool(true, "XR SMT · divergencia NQ/ES", group="1 · Módulos")
+showMainPanel = input.bool(true, "Mostrar panel principal (Time + estado)", group="1 · Módulos")
+showRiskPanel = input.bool(false, "Mostrar panel de riesgo", group="1 · Módulos")
+showLevelsPanel = input.bool(false, "Mostrar panel de niveles/DOL", group="1 · Módulos")
+showProcessPanel = input.bool(false, "Mostrar panel de proceso/checklist", group="1 · Módulos")
+showTriggerPanel = input.bool(false, "Mostrar panel de trigger", group="1 · Módulos")
+alertsOn = input.bool(true, "Alertas de contexto (nunca de entrada)", group="1 · Módulos")
+
+// --- 2 · Tiempo ---
+showSessionBg = input.bool(true, "Fondo de sesión/ventana", group="2 · Tiempo")
+showKeyOpenLines = input.bool(true, "Líneas verticales de key opens (9:30, 9:45, 10:00, 10:15, 10:30)", group="2 · Tiempo")
+block944 = input.bool(false, "Bloquear también 9:44 (tensión: Día 35 opera 9:44; estatus abierto)", group="2 · Tiempo")
+block929 = input.bool(false, "Aviso 9:29 (Día 30: «9:43, 9:42, 9:29, 10:58 no entréis»)", group="2 · Tiempo")
+block958 = input.bool(false, "Aviso 9:58–9:59 (unión NO CONFIRMADA continuación/Mech-MC; en modo Continuación es automático)", group="2 · Tiempo")
+block1013 = input.bool(false, "Aviso 10:13–10:14 (unión NO CONFIRMADA continuación/Mech-MC; en modo Continuación es automático)", group="2 · Tiempo")
+block1058 = input.bool(false, "Aviso 10:58 (NO CONFIRMADO: choca con «después de 10:30 ya no opero»)", group="2 · Tiempo")
+news1Type = input.string("Ninguna", "Noticia 1 · tipo", options=["Ninguna", "FOMC", "NFP", "CPI", "Otra"], group="2 · Tiempo")
+news1Hour = input.int(8, "Noticia 1 · hora NY", minval=0, maxval=23, group="2 · Tiempo")
+news1Min = input.int(30, "Noticia 1 · minuto", minval=0, maxval=59, group="2 · Tiempo")
+news2Type = input.string("Ninguna", "Noticia 2 · tipo", options=["Ninguna", "FOMC", "NFP", "CPI", "Otra"], group="2 · Tiempo")
+news2Hour = input.int(10, "Noticia 2 · hora NY", minval=0, maxval=23, group="2 · Tiempo")
+news2Min = input.int(0, "Noticia 2 · minuto", minval=0, maxval=59, group="2 · Tiempo")
+news3Type = input.string("Ninguna", "Noticia 3 · tipo", options=["Ninguna", "FOMC", "NFP", "CPI", "Otra"], group="2 · Tiempo")
+news3Hour = input.int(14, "Noticia 3 · hora NY", minval=0, maxval=23, group="2 · Tiempo")
+news3Min = input.int(0, "Noticia 3 · minuto", minval=0, maxval=59, group="2 · Tiempo")
+newsBuffer = input.int(3, "Minutos de bloqueo antes de la noticia (3–5)", minval=1, maxval=15, group="2 · Tiempo")
+bankHoliday = input.bool(false, "Hoy es Bank Holiday (EE. UU.): no hay mercado", group="2 · Tiempo")
+opexManual = input.bool(false, "Hoy es día de Opex (un solo ejemplo observado; no prohibición universal)", group="2 · Tiempo")
+noNewsMonday = input.bool(false, "Hoy es lunes sin noticias (No News Monday: cautela)", group="2 · Tiempo")
+manualLockout = input.bool(false, "Lockout: estoy confundido (no operar)", group="2 · Tiempo")
+
+// --- 3 · Core ---
+showChartFVG = input.bool(true, "Dibujar FVG/IFVG de la temporalidad del gráfico", group="3 · Core")
+showHTFFVG = input.bool(true, "Dibujar FVG/IFVG HTF (15m, 1H, 4H, D)", group="3 · Core")
+htf15On = input.bool(true, "Incluir FVG de 15m (condición/key level si esponsorado)", group="3 · Core")
+htf60On = input.bool(true, "Incluir FVG de 1H (key level si tiene liquidez dentro)", group="3 · Core")
+htf240On = input.bool(true, "Incluir FVG de 4H (key level)", group="3 · Core")
+htfDailyOn = input.bool(true, "Incluir FVG diario (solo contexto en el panel; en intradía no se dibuja)", group="3 · Core")
+maxFvgChart = input.int(30, "Máximo de FVG en la TF del gráfico", minval=5, maxval=40, group="3 · Core")
+maxFvgHTF = input.int(40, "Máximo de FVG HTF (por TF; ojo al cupo de 500 etiquetas)", minval=5, maxval=40, group="3 · Core")
+showEquilibrium = input.bool(true, "Dibujar equilibrium 0.5 (premium/descuento)", group="3 · Core")
+eqMode = input.string("Manual", "Anclaje del equilibrium", options=["Manual", "Auto (INFERIDO)"], group="3 · Core")
+eqHighInput = input.float(0.0, "Equilibrium manual · High del rango (0 = usar auto)", group="3 · Core")
+eqLowInput = input.float(0.0, "Equilibrium manual · Low del rango (0 = usar auto)", group="3 · Core")
+eqAutoLen = input.int(100, "Equilibrium auto · barras del rango (INFERIDO)", minval=10, maxval=500, group="3 · Core")
+tradeDirection = input.string("Ninguna", "Dirección que busco (solo para avisos de zona)", options=["Ninguna", "Largo", "Corto"], group="3 · Core")
+showIFVGQuality = input.bool(false, "Marcar calidad del IFVG (mecha > cuerpo; observación NO CONFIRMADA)", group="3 · Core")
+
+// --- 4 · Levels ---
+showSwings = input.bool(true, "Dibujar swings BSL/SSL (TF del gráfico)", group="4 · Levels")
+swingLeft = input.int(5, "Swings · barras a la izquierda (NO CONFIRMADO)", minval=1, maxval=30, group="4 · Levels")
+swingRight = input.int(5, "Swings · barras a la derecha (NO CONFIRMADO)", minval=1, maxval=30, group="4 · Levels")
+showKeyLevelLabels = input.bool(true, "Etiquetar FVG HTF como key level (15m/1H/4H)", group="4 · Levels")
+showNWOG = input.bool(true, "Dibujar NWOG (gap viernes → domingo/lunes)", group="4 · Levels")
+showNDOG = input.bool(false, "Dibujar NDOG (gap de apertura diaria)", group="4 · Levels")
+showEqual = input.bool(true, "Marcar equal / relative equal highs y lows (requiere showSwings)", group="4 · Levels")
+equalTolTicks = input.int(0, "Tolerancia equal / relative equal (ticks; 0 = exacto al tick; NO CONFIRMADO)", minval=0, maxval=50, group="4 · Levels")
+equalLookback = input.int(100, "Equal · ventana en barras (NO CONFIRMADO)", minval=10, maxval=500, group="4 · Levels")
+showLRL = input.bool(false, "Marcar LRL (heurístico; NO CONFIRMADO; requiere showSwings)", group="4 · Levels")
+lrlMinExt = input.int(3, "LRL · mínimo de extremos en el clúster (NO CONFIRMADO)", minval=2, maxval=10, group="4 · Levels")
+lrlLookback = input.int(80, "LRL · ventana en barras (NO CONFIRMADO)", minval=10, maxval=500, group="4 · Levels")
+showPDHPDL = input.bool(false, "Dibujar PDH/PDL (opcional; «skippeable»)", group="4 · Levels")
+dataHighInput = input.float(0.0, "Data High manual (0 = no dibujar)", group="4 · Levels")
+dataLowInput = input.float(0.0, "Data Low manual (0 = no dibujar)", group="4 · Levels")
+showSweeps = input.bool(true, "Marcar barridos de niveles (heurístico)", group="4 · Levels")
+sweepMode = input.string("Mecha cruza y cierra de vuelta", "Definición de barrido (NO CONFIRMADO)", options=["Mecha cruza y cierra de vuelta", "Cualquier cruce", "Cierre más allá"], group="4 · Levels")
+showProtected = input.bool(false, "Marcar alto/bajo protegido candidato (heurístico; requiere sweep)", group="4 · Levels")
+sweep10Manual = input.bool(false, "Vela 10:00 · sweep confirmado a mano (alternativa al sweep automático de 10 barras)", group="4 · Levels")
+openHLPct = input.float(0.7, "Vela 10:00 · umbral open high/low (fracción del rango; INFERIDO/NO CONFIRMADO)", minval=0.5, maxval=0.95, step=0.05, group="4 · Levels")
+maxLevels = input.int(60, "Máximo de niveles dibujados", minval=10, maxval=80, group="4 · Levels")
+
+// --- 5 · Risk ---
+accountSize = input.float(50000.0, "Tamaño de cuenta ($)", minval=0, step=1000, group="5 · Risk")
+phase = input.string("Principiante (1%)", "Perfil / fase", options=["Principiante (1%)", "Intermedio (2%, evaluación)", "Fondeada 1% (con consistencia)", "Fondeada 4% (sin consistencia, con protección)", "Personalizado"], group="5 · Risk")
+riskCustomPct = input.float(1.0, "Riesgo personalizado (%)", minval=0.1, maxval=10, step=0.1, group="5 · Risk")
+useRiskUsd = input.bool(false, "Usar riesgo fijo en $ (en vez de %)", group="5 · Risk")
+riskUsdInput = input.float(500.0, "Riesgo fijo ($)", minval=0, step=50, group="5 · Risk")
+instrument = input.string("MNQ", "Instrumento", options=["MNQ", "NQ", "MES", "ES", "Personalizado"], group="5 · Risk")
+pointValueOverride = input.float(0.0, "Valor por punto (0 = automático)", minval=0, group="5 · Risk")
+entryPrice = input.float(0.0, "Entrada", group="5 · Risk")
+stopPrice = input.float(0.0, "Stop", group="5 · Risk")
+targetPrice = input.float(0.0, "Objetivo", group="5 · Risk")
+showRiskLines = input.bool(true, "Dibujar líneas de entrada/stop/objetivo", group="5 · Risk")
+tradesToday = input.int(0, "Trades ejecutados hoy (manual)", minval=0, maxval=10, group="5 · Risk")
+slToday = input.int(0, "Stops hoy (manual)", minval=0, maxval=10, group="5 · Risk")
+enforceTradeLimit = input.bool(true, "Aplicar límite 1 trade/día en la compuerta (manual)", group="5 · Risk")
+enforceSlLimit = input.bool(false, "Aplicar límite 1 SL/día en la compuerta (explícito solo plan 25k)", group="5 · Risk")
+tpDoneInput = input.bool(false, "Hoy ya hice TP (después del TP, fuera)", group="5 · Risk")
+dolDoneInput = input.bool(false, "DOL ya cumplido antes de entrar (parar)", group="5 · Risk")
+pfEnabled = input.bool(false, "Mostrar cuadro de cuenta de fondeo (preset editable)", group="5 · Risk")
+pfStart = input.float(50000.0, "Fondeo · balance inicial ($)", group="5 · Risk")
+pfBalance = input.float(50000.0, "Fondeo · balance actual ($)", group="5 · Risk")
+pfPeak = input.float(50000.0, "Fondeo · pico EOD del balance ($)", group="5 · Risk")
+pfDayStart = input.float(50000.0, "Fondeo · balance al inicio del día ($)", group="5 · Risk")
+pfTarget = input.float(53000.0, "Fondeo · profit target ($)", group="5 · Risk")
+pfMLL = input.float(2000.0, "Fondeo · MLL ($)", group="5 · Risk")
+pfDLL = input.float(1200.0, "Fondeo · DLL ($)", group="5 · Risk")
+pfConsistency = input.float(50.0, "Fondeo · consistencia (% del target)", minval=0, maxval=100, group="5 · Risk")
+pfPayoutDays = input.int(0, "Fondeo · días ≥ umbral de payout (manual)", minval=0, maxval=60, group="5 · Risk")
+pfPayoutDayMin = input.float(150.0, "Fondeo · umbral diario de payout ($)", group="5 · Risk")
+pfPayoutDaysReq = input.int(5, "Fondeo · días requeridos para payout", minval=1, maxval=30, group="5 · Risk")
+pfPayoutMin = input.float(500.0, "Fondeo · payout mínimo ($)", group="5 · Risk")
+pfPayoutMax = input.float(2000.0, "Fondeo · payout máximo ($)", group="5 · Risk")
+showBE = input.bool(true, "Avisar BE candidato (nunca mover el stop automáticamente)", group="5 · Risk")
+beMinTfSec = input.int(300, "BE · TF mínima del FVG/gap en segundos (300 = 5m; 180 = 3m histórico)", minval=60, maxval=3600, group="5 · Risk")
+
+// --- 6 · Process ---
+narrativeInput = input.string("", "Narrativa del día (bias + DOL + condiciones + tiempo)", group="6 · Process")
+aPlusVerdict = input.string("Sin evaluar", "Veredicto A+ del día (manual)", options=["Sin evaluar", "Día A+", "No A+", "No operar"], group="6 · Process")
+chkDol = input.bool(false, "Checklist 1 · DOL claro (un solo lado)", group="6 · Process")
+chkHtf = input.bool(false, "Checklist 2 · HTF PD array de 15m o más", group="6 · Process")
+chkTrueManip = input.bool(false, "Checklist 3 · True manipulation (NQ + ES)", group="6 · Process")
+chkSweep = input.bool(false, "Checklist 4 · Liquidity sweep", group="6 · Process")
+chkStructure = input.bool(false, "Checklist 5 · Estructura / LRL a favor", group="6 · Process")
+chkTargetNotDone = input.bool(false, "Checklist 7 · El objetivo no se ha cumplido ya", group="6 · Process")
+chkNotLowProb = input.bool(false, "Checklist 8 · No es día de baja probabilidad", group="6 · Process")
+chkGapNotInverted = input.bool(false, "Checklist 9 · El gap que sostenía la idea no está invertido", group="6 · Process")
+chkNotLate = input.bool(false, "Checklist 10 · La entrada no llega demasiado tarde", group="6 · Process")
+chkNotAgainstLRL = input.bool(false, "Checklist 11 · No opero contra LRL", group="6 · Process")
+chkNotWicky = input.bool(false, "Checklist 12 · Día sin exceso de mechas y con FVGs", group="6 · Process")
+chkNoDoubt = input.bool(false, "Checklist 13 · «Si se piensa, no se entra»", group="6 · Process")
+streakCleanDays = input.int(0, "Reto 30 días · días seguidos sin romper reglas", minval=0, maxval=30, group="6 · Process")
+ruleBreaksToday = input.int(0, "Rupturas de regla hoy (manual)", minval=0, maxval=10, group="6 · Process")
+
+// --- 7 · Trigger ---
+triggerMode = input.string("Ninguno", "Modo de plantilla (ventanas orientativas)", options=["Ninguno", "Judas 9:30–9:45", "Open 10:00", "Continuación"], group="7 · Trigger")
+showTriggerLabels = input.bool(true, "Etiquetar IFVG y eventos de trigger", group="7 · Trigger")
+checkIfvgAge = input.bool(false, "Comprobar edad 3–4 velas del IFVG (NO CONFIRMADO)", group="7 · Trigger")
+ifvgMaxAge = input.int(4, "Edad máxima del IFVG en velas", minval=3, maxval=4, group="7 · Trigger")
+checkDisplacement = input.bool(false, "Heurística de desplazamiento fuerte (NO CONFIRMADO)", group="7 · Trigger")
+dispAtrMult = input.float(1.8, "Desplazamiento fuerte · múltiplo de ATR(14) (NO CONFIRMADO)", minval=0.5, maxval=5.0, step=0.1, group="7 · Trigger")
+legHighInput = input.float(0.0, "Manipulation leg · extremo alto (manual)", group="7 · Trigger")
+legLowInput = input.float(0.0, "Manipulation leg · extremo bajo (manual)", group="7 · Trigger")
+showCISD = input.bool(false, "Badge CISD 1m (residual, opcional)", group="7 · Trigger")
+showTPFVG = input.bool(true, "Mostrar TP candidato en FVG sin tocar", group="7 · Trigger")
+tpExtendHtf = input.bool(false, "TP FVG: permitir también 1H/4H (extensión NO CONFIRMADA)", group="7 · Trigger")
+ifvgRecencyMin = input.int(30, "IFVG · antigüedad máxima en el gate (min; heurístico/INFERIDO)", minval=1, maxval=240, group="7 · Trigger")
+
+// --- 8 · SMT ---
+smtSymbol = input.string("ES1!", "Símbolo correlacionado (ES/MES)", group="8 · SMT")
+smtPivot = input.int(3, "Pivote SMT (barras)", minval=1, maxval=20, group="8 · SMT")
+smtTrueManip1 = input.bool(false, "True manipulation 1/4 · ambos índices en spot de distribución (manual)", group="8 · SMT")
+smtTrueManip2 = input.bool(false, "True manipulation 2/4 · uno tocó key level (manual)", group="8 · SMT")
+smtTrueManip3 = input.bool(false, "True manipulation 3/4 · el otro está en FVG 5m o superior (manual)", group="8 · SMT")
+smtTrueManip4 = input.bool(false, "True manipulation 4/4 · sin LRL en contra dentro del stop (manual)", group="8 · SMT")
+showSMTLabels = input.bool(false, "Etiquetar SMT en el gráfico (heurístico; requiere true manipulation)", group="8 · SMT")
+showSMTPanel = input.bool(false, "Mostrar panel SMT/true manipulation", group="8 · SMT")
+esEntryInput = input.float(0.0, "SMT · precio ES en la entrada (0 = usar ES actual al ver el panel)", group="8 · SMT")
+
+// =====================================================================
+// 2 · TIPOS, COLORES Y ARRAYS
+// =====================================================================
+color COL_BULL = color.green
+color COL_BEAR = color.red
+color COL_IFVG_BULL = color.lime
+color COL_IFVG_BEAR = color.orange
+color COL_TXT = color.white
+color COL_PANEL = color.new(color.black, 15)
+color COL_PANEL2 = color.new(color.gray, 60)
+
+type Zona
+    float top
+    float bot
+    int dir
+    string tf
+    int tfSec
+    string origen
+    int estado
+    int creadaBar
+    int creadaTime
+    box caja
+    label etq
+    int tocadaBar
+    int invertidaBar
+    bool esIFVG
+    bool invWeak
+    bool dispFuerte
+    float invBody
+    float invWick
+
+type Nivel
+    float precio
+    string tipo
+    string tf
+    string etqTxt
+    string cert
+    int creadoTime
+    line ln
+    label etq
+    bool barrido
+
+var array<Zona> zonas = array.new<Zona>()
+var array<Nivel> niveles = array.new<Nivel>()
+var array<float> swHighP = array.new<float>()
+var array<int> swHighT = array.new<int>()
+var array<float> swLowP = array.new<float>()
+var array<int> swLowT = array.new<int>()
+var array<line> keyLines = array.new<line>()
+var array<label> smtLabels = array.new<label>()
+var array<label> cisdLabels = array.new<label>()
+
+// =====================================================================
+// 3 · FUNCIONES AUXILIARES
+// =====================================================================
+f_pad2(int n) =>
+    (n < 10 ? "0" : "") + str.tostring(n)
+
+f_num(float x) =>
+    str.tostring(x, "#.##")
+
+f_timeHM(int ts) =>
+    f_pad2(hour(ts, "America/New_York")) + ":" + f_pad2(minute(ts, "America/New_York"))
+
+f_tfLabel() =>
+    int s = timeframe.in_seconds()
+    string r = timeframe.period
+    if s < 60
+        r := str.tostring(s) + "s"
+    else if s < 3600
+        r := str.tostring(int(s / 60)) + "m"
+    else if s < 86400
+        r := str.tostring(int(s / 3600)) + "H"
+    else if s == 86400
+        r := "D"
+    else
+        r := str.tostring(int(s / 86400)) + "D"
+    r
+
+f_isHighTipo(string t) =>
+    t == "BSL" or t == "EQH" or t == "PDH" or t == "DATAH" or t == "LRLH" or t == "PROTH"
+
+f_esKeyLevelSec(int s) =>
+    s == 900 or s == 3600 or s == 14400
+
+f_apilarLabel(array<label> arr, label lb, int cap) =>
+    array.push(arr, lb)
+    while array.size(arr) > cap and array.size(arr) > 0
+        label.delete(array.shift(arr))
+    true
+
+f_limpiarZonas(int tfSec, int maxN, string origenF) =>
+    int cnt = 0
+    for zz in zonas
+        if zz.tfSec == tfSec and zz.origen == origenF
+            cnt += 1
+    while cnt >= maxN and array.size(zonas) > 0
+        int idx = -1
+        for i = 0 to array.size(zonas) - 1
+            Zona zz = array.get(zonas, i)
+            if idx == -1 and zz.tfSec == tfSec and zz.origen == origenF
+                idx := i
+        if idx >= 0
+            Zona zz = array.get(zonas, idx)
+            if not na(zz.caja)
+                box.delete(zz.caja)
+            if not na(zz.etq)
+                label.delete(zz.etq)
+            array.remove(zonas, idx)
+            cnt -= 1
+        else
+            cnt := 0
+    true
+
+f_addZona(float top, float bot, int dir, string tf, int tfSec, string origen, int creadaBar, int creadaTime) =>
+    int lim = 10
+    if origen == "FVG"
+        lim := tfSec == timeframe.in_seconds() ? maxFvgChart : maxFvgHTF
+    f_limpiarZonas(tfSec, lim, origen)
+    color col = dir > 0 ? COL_BULL : COL_BEAR
+    box bx = na
+    label lb = na
+    bool dibujar = showCore and not (tf == "D" and timeframe.in_seconds() < 86400)
+    if dibujar
+        bx := box.new(creadaTime, top, time, bot, xloc=xloc.bar_time, border_color=color.new(col, 40), bgcolor=color.new(col, 90), border_width=1)
+        if (showKeyLevelLabels and f_esKeyLevelSec(tfSec)) or origen == "NWOG" or origen == "NDOG"
+            string etqTxt = origen == "FVG" ? (tf == "15m" ? "FVG 15m (condición/key level si esponsorado)" : (tf == "1H" or tf == "4H" ? "Key level FVG " + tf + " (si liquidez dentro)" : "Key level FVG " + tf)) : origen
+            string ttip = origen == "FVG" ? ("[" + origen + " " + tf + "] EXPLÍCITO: FVG = 3 velas, mechas 1 y 3 no se tocan (02_FVG_IFVG §1; u-fG6bYvK7k 00:32–02:04). Key level solo FVG 15m/1H/4H (nunca 5m) con liquidez interna/esponsorado (J7Dh-aj9-e0 02:09); la comprobación exacta es discrecional. No es una señal.") : ("[" + origen + "] EXPLÍCITO: gap de apertura semanal/diario (01_LIQUIDEZ §8.2–8.3; OtYATAfCfRA 12:59–13:29); horas exactas NO CONFIRMADAS; actúa como FVG. No es una señal.")
+            lb := label.new(creadaTime, top, etqTxt, xloc=xloc.bar_time, yloc=yloc.price, color=color.new(col, 55), style=label.style_label_down, textcolor=color.white, size=size.tiny, tooltip=ttip)
+    Zona z = Zona.new(top, bot, dir, tf, tfSec, origen, 0, creadaBar, creadaTime, bx, lb, na, na, false, false, false, na, na)
+    array.push(zonas, z)
+    z
+
+f_addNivel(float precio, string tipo, string tf, string etqTxt, string cert, int creadoTime) =>
+    color col = f_isHighTipo(tipo) ? color.new(color.red, 20) : color.new(color.teal, 20)
+    line ln = na
+    label lb = na
+    if showLevels and precio > 0
+        ln := line.new(creadoTime, precio, time + 1, precio, xloc=xloc.bar_time, extend=extend.right, color=col, style=line.style_dotted, width=1)
+        lb := label.new(time, precio, etqTxt, xloc=xloc.bar_time, yloc=yloc.price, style=label.style_label_left, color=color.new(col, 75), textcolor=color.white, size=size.tiny, tooltip="[" + cert + "] " + etqTxt + " · " + tf)
+    Nivel n = Nivel.new(precio, tipo, tf, etqTxt, cert, creadoTime, ln, lb, false)
+    array.push(niveles, n)
+    while array.size(niveles) > maxLevels and array.size(niveles) > 0
+        Nivel old = array.shift(niveles)
+        if old.tipo == "DATAH" or old.tipo == "DATAL"
+            array.push(niveles, old)
+        else
+            if not na(old.ln)
+                line.delete(old.ln)
+            if not na(old.etq)
+                label.delete(old.etq)
+    n
+
+f_tcell(table t, int col, int row, string txt, color fg, color bg) =>
+    table.cell(t, col, row, txt, text_color=fg, bgcolor=bg, text_size=size.tiny, text_halign=text.align_left, text_valign=text.align_center)
+
+// =====================================================================
+// 4 · BASE: TIEMPO, SESIÓN, CALENDARIO MANUAL Y COMPUERTA
+// =====================================================================
+int chartSec = timeframe.in_seconds()
+string chartTf = f_tfLabel()
+float atr14 = ta.atr(14)
+
+int nyHour = hour(time, "America/New_York")
+int nyMin = minute(time, "America/New_York")
+int nyMins = nyHour * 60 + nyMin
+int nySec = nyHour * 3600 + nyMin * 60 + second(time, "America/New_York")
+int barLenSec = math.max(1, chartSec)
+int nyDow = dayofweek(time, "America/New_York")
+bool isWeekday = nyDow >= 2 and nyDow <= 6
+int curNyHour = hour(timenow, "America/New_York")
+int curNyMin = minute(timenow, "America/New_York")
+int curNyMins = curNyHour * 60 + curNyMin
+bool contMode = triggerMode == "Continuación"
+
+// f_toca(aSec, bSec): la barra [time, time + duración) solapa el intervalo NY [aSec, bSec) (también si cruza medianoche)
+f_toca(int aSec, int bSec) =>
+    (nySec < bSec and nySec + barLenSec > aSec) or (nySec < bSec + 86400 and nySec + barLenSec > aSec + 86400)
+
+// f_contiene(instSec): la barra contiene el instante NY instSec (también si cruza medianoche)
+f_contiene(int instSec) =>
+    (nySec <= instSec and nySec + barLenSec > instSec) or (nySec <= instSec + 86400 and nySec + barLenSec > instSec + 86400)
+
+bool inSession = isWeekday and f_toca(570 * 60, 660 * 60)
+bool inEntryWindow = isWeekday and f_toca(570 * 60, 630 * 60)
+bool newWeek = not na(time("W")[1]) and time("W") != time("W")[1]
+bool newDay = not na(time("D")[1]) and time("D") != time("D")[1]
+
+bool enVentanaModo = true
+string modoBloqueo = ""
+if triggerMode == "Judas 9:30–9:45"
+    enVentanaModo := isWeekday and f_toca(570 * 60, 585 * 60)
+    modoBloqueo := "fuera de ventana orientativa Judas 9:30–9:45; "
+else if triggerMode == "Open 10:00"
+    enVentanaModo := isWeekday and f_toca(600 * 60, 615 * 60)
+    modoBloqueo := "fuera de ventana orientativa Open 10:00 (10:00–10:15); "
+else if triggerMode == "Continuación"
+    enVentanaModo := isWeekday and f_toca(570 * 60, 630 * 60)
+    modoBloqueo := "fuera de ventana de continuación (9:30–10:30); "
+
+bool news1On = news1Type != "Ninguna"
+bool news2On = news2Type != "Ninguna"
+bool news3On = news3Type != "Ninguna"
+int news1M = news1Hour * 60 + news1Min
+int news2M = news2Hour * 60 + news2Min
+int news3M = news3Hour * 60 + news3Min
+bool news1Buf = news1On and f_toca((news1M - newsBuffer) * 60, (news1M + 1) * 60)
+bool news2Buf = news2On and f_toca((news2M - newsBuffer) * 60, (news2M + 1) * 60)
+bool news3Buf = news3On and f_toca((news3M - newsBuffer) * 60, (news3M + 1) * 60)
+bool isNewsBlackout = news1Buf or news2Buf or news3Buf
+bool isFOMC = news1Type == "FOMC" or news2Type == "FOMC" or news3Type == "FOMC"
+bool isNFP = news1Type == "NFP" or news2Type == "NFP" or news3Type == "NFP"
+bool isCPI = news1Type == "CPI" or news2Type == "CPI" or news3Type == "CPI"
+bool hasNews = news1On or news2On or news3On
+bool isOpex = opexManual
+bool isCaution = isNFP or isCPI or noNewsMonday or isOpex
+
+bool is944 = isWeekday and f_toca(584 * 60, 585 * 60)
+bool forbCore = isWeekday and f_toca(581 * 60, 584 * 60)
+bool forb944 = block944 and isWeekday and f_toca(584 * 60, 585 * 60)
+bool forb929 = block929 and isWeekday and f_toca(569 * 60, 570 * 60)
+bool forb958 = (block958 or contMode) and isWeekday and f_toca(598 * 60, 600 * 60)
+bool forb1013 = (block1013 or contMode) and isWeekday and f_toca(613 * 60, 615 * 60)
+bool forb1058 = block1058 and isWeekday and f_toca(658 * 60, 659 * 60)
+bool isForbidden = forbCore or forb944 or forb929 or forb958 or forb1013 or forb1058
+
+string forbTxt = ""
+if forbCore
+    forbTxt := "9:41–9:43"
+else if forb944
+    forbTxt := "9:44"
+else if forb929
+    forbTxt := "9:29"
+else if forb958
+    forbTxt := "9:58–9:59"
+else if forb1013
+    forbTxt := "10:13–10:14"
+else if forb1058
+    forbTxt := "10:58"
+
+bool tradeLimitHit = enforceTradeLimit and tradesToday >= 1
+bool slLimitHit = enforceSlLimit and slToday >= 1
+bool hardBlock = isFOMC or bankHoliday or manualLockout or aPlusVerdict == "No operar"
+bool isBlocked = not inSession or not inEntryWindow or isForbidden or isNewsBlackout or isFOMC or bankHoliday or manualLockout or tpDoneInput or dolDoneInput or aPlusVerdict == "No operar" or tradeLimitHit or slLimitHit
+bool alertAllowed = not isBlocked and inEntryWindow
+
+string blockReason = ""
+if not isWeekday
+    blockReason := "fin de semana"
+else if not inSession
+    blockReason := "fuera de sesión NY (9:30–11:00)"
+else if not inEntryWindow
+    blockReason := "fuera de ventana 9:30–10:30 (sesión hasta 11:00)"
+else if isForbidden
+    blockReason := "minuto prohibido (" + forbTxt + ")"
+else if isNewsBlackout
+    blockReason := "noticia en " + str.tostring(newsBuffer) + " min o menos"
+else if isFOMC
+    blockReason := "FOMC"
+else if bankHoliday
+    blockReason := "Bank Holiday"
+else if manualLockout
+    blockReason := "lockout manual"
+else if aPlusVerdict == "No operar"
+    blockReason := "veredicto A+ del día: No operar"
+else if tpDoneInput
+    blockReason := "TP hecho: fuera por hoy"
+else if dolDoneInput
+    blockReason := "DOL cumplido: parar"
+else if tradeLimitHit
+    blockReason := "límite 1 trade/día alcanzado (manual)"
+else if slLimitHit
+    blockReason := "límite 1 SL/día alcanzado (manual)"
+
+string newsTxt = "sin noticias cargadas"
+if hasNews
+    newsTxt := ""
+    if news1On
+        newsTxt := newsTxt + news1Type + " " + f_pad2(news1Hour) + ":" + f_pad2(news1Min) + " "
+    if news2On
+        newsTxt := newsTxt + news2Type + " " + f_pad2(news2Hour) + ":" + f_pad2(news2Min) + " "
+    if news3On
+        newsTxt := newsTxt + news3Type + " " + f_pad2(news3Hour) + ":" + f_pad2(news3Min)
+
+int relMins = barstate.isrealtime ? curNyMins : nyMins
+string nextOpenTxt = "—"
+if isWeekday
+    if relMins < 570
+        nextOpenTxt := "9:30 (" + str.tostring(570 - relMins) + " min)"
+    else if relMins < 585
+        nextOpenTxt := "9:45 (" + str.tostring(585 - relMins) + " min)"
+    else if relMins < 600
+        nextOpenTxt := "10:00 (" + str.tostring(600 - relMins) + " min)"
+    else if relMins < 615
+        nextOpenTxt := "10:15 (" + str.tostring(615 - relMins) + " min)"
+    else if relMins < 630
+        nextOpenTxt := "10:30 (" + str.tostring(630 - relMins) + " min)"
+    else
+        nextOpenTxt := "sin key opens (ventana cerrada)"
+
+int keyOpenMin = -1
+if isWeekday
+    if f_contiene(570 * 60)
+        keyOpenMin := 570
+    else if f_contiene(585 * 60)
+        keyOpenMin := 585
+    else if f_contiene(600 * 60)
+        keyOpenMin := 600
+    else if f_contiene(615 * 60)
+        keyOpenMin := 615
+    else if f_contiene(630 * 60)
+        keyOpenMin := 630
+bool isKeyOpenBar = keyOpenMin >= 0
+bool is920Bar = isWeekday and chartSec <= 300 and f_contiene(560 * 60)
+
+if showTime and showKeyOpenLines and barstate.isconfirmed and isKeyOpenBar
+    color kc = keyOpenMin == 600 ? color.new(color.orange, 20) : (keyOpenMin == 570 ? color.new(color.blue, 20) : color.new(color.gray, 50))
+    int keyOffMs = (keyOpenMin * 60 - nySec + 86400) % 86400
+    int keyTime = time + keyOffMs * 1000
+    line kl = line.new(keyTime, low, keyTime, high, xloc=xloc.bar_time, extend=extend.both, color=kc, style=line.style_dotted, width=1)
+    array.push(keyLines, kl)
+    if array.size(keyLines) > 25
+        line oldK = array.shift(keyLines)
+        line.delete(oldK)
+
+bgcolor(showTime and showSessionBg ? (isForbidden ? color.new(color.red, 86) : inEntryWindow ? color.new(color.blue, 94) : inSession ? color.new(color.gray, 96) : na) : na, title="Sesión NY")
+
+bool keyOpenAlertOk = isKeyOpenBar and inSession and not hardBlock and not isForbidden and not isNewsBlackout and not tpDoneInput and not dolDoneInput and not tradeLimitHit and not slLimitHit
+if showTime and alertsOn and barstate.isconfirmed
+    if keyOpenAlertOk
+        alert("XR Time: key open " + f_pad2(int(keyOpenMin / 60)) + ":" + f_pad2(keyOpenMin % 60) + " NY — contexto, no señal", alert.freq_once_per_bar)
+    if is920Bar and not hardBlock
+        alert("XR Time: análisis 9:20 NY (15 min antes de la apertura) — rutina previa, no es una señal", alert.freq_once_per_bar)
+    if isForbidden
+        alert("XR Time: aviso minuto " + forbTxt + " " + f_pad2(nyHour) + ":" + f_pad2(nyMin) + " NY — no entrar", alert.freq_once_per_bar)
+
+// =====================================================================
+// 5 · DATOS HTF Y CORRELACIONADO (no repintante: [n] + lookahead_on)
+// =====================================================================
+bool useHTF15 = showHTFFVG and htf15On and chartSec < 900
+bool useHTF60 = showHTFFVG and htf60On and chartSec < 3600
+bool useHTF240 = showHTFFVG and htf240On and chartSec < 14400
+bool useHTFD = showHTFFVG and htfDailyOn and chartSec < 86400
+
+[h3_15, l3_15, l1_15, h1_15, c1_15, o1_15, t3_15, t1_15] = request.security(syminfo.tickerid, "15", [high[3], low[3], low[1], high[1], close[1], open[1], time[3], time[1]], lookahead=barmerge.lookahead_on, ignore_invalid_symbol=true)
+[h3_60, l3_60, l1_60, h1_60, c1_60, o1_60, t3_60, t1_60] = request.security(syminfo.tickerid, "60", [high[3], low[3], low[1], high[1], close[1], open[1], time[3], time[1]], lookahead=barmerge.lookahead_on, ignore_invalid_symbol=true)
+[h3_240, l3_240, l1_240, h1_240, c1_240, o1_240, t3_240, t1_240] = request.security(syminfo.tickerid, "240", [high[3], low[3], low[1], high[1], close[1], open[1], time[3], time[1]], lookahead=barmerge.lookahead_on, ignore_invalid_symbol=true)
+[h3_D, l3_D, l1_D, h1_D, c1_D, o1_D, t3_D, t1_D] = request.security(syminfo.tickerid, "D", [high[3], low[3], low[1], high[1], close[1], open[1], time[3], time[1]], lookahead=barmerge.lookahead_on, ignore_invalid_symbol=true)
+float pdh = h1_D
+float pdl = l1_D
+[esHigh, esLow, esClose] = request.security(smtSymbol, timeframe.period, [high, low, close], ignore_invalid_symbol=true)
+
+var int lastT15 = 0
+var int lastT60 = 0
+var int lastT240 = 0
+var int lastTD = 0
+bool newHTF15 = not na(t1_15) and t1_15 != lastT15
+bool newHTF60 = not na(t1_60) and t1_60 != lastT60
+bool newHTF240 = not na(t1_240) and t1_240 != lastT240
+bool newHTFD = not na(t1_D) and t1_D != lastTD
+
+// =====================================================================
+// 6 · XR CORE · FVG/IFVG, CONTEXTO HTF, EQUILIBRIUM, CISD Y SMT
+// =====================================================================
+var int lastIfvgTime = 0
+var int lastIfvgCreadaBar = na
+var int lastIfvgCreadaTime = na
+var bool lastIfvgRoto = false
+var string lastIfvgTf = ""
+var int lastIfvgTfSec = 0
+var int lastIfvgDir = 0
+var bool lastIfvgWeak = false
+var int lastIfvgAge = -1
+var bool lastIfvgDisp = false
+var float lastIfvgTop = na
+var float lastIfvgBot = na
+var string pendTouchAlert = ""
+
+if barstate.isconfirmed or newHTF15 or newHTF60 or newHTF240 or newHTFD
+    // --- FVG de la temporalidad del gráfico ---
+    if barstate.isconfirmed and showCore and showChartFVG
+        if low > high[2] and not na(high[2])
+            f_addZona(low, high[2], 1, chartTf, chartSec, "FVG", bar_index, time[2])
+        if high < low[2] and not na(low[2])
+            f_addZona(low[2], high, -1, chartTf, chartSec, "FVG", bar_index, time[2])
+    // --- FVG HTF: se detectan al cerrar la vela HTF (últimas 3 velas cerradas) ---
+    if newHTF15
+        if showCore and useHTF15 and not na(t3_15)
+            if l1_15 > h3_15
+                f_addZona(l1_15, h3_15, 1, "15m", 900, "FVG", bar_index, t3_15)
+            if h1_15 < l3_15
+                f_addZona(l3_15, h1_15, -1, "15m", 900, "FVG", bar_index, t3_15)
+        lastT15 := t1_15
+    if newHTF60
+        if showCore and useHTF60 and not na(t3_60)
+            if l1_60 > h3_60
+                f_addZona(l1_60, h3_60, 1, "1H", 3600, "FVG", bar_index, t3_60)
+            if h1_60 < l3_60
+                f_addZona(l3_60, h1_60, -1, "1H", 3600, "FVG", bar_index, t3_60)
+        lastT60 := t1_60
+    if newHTF240
+        if showCore and useHTF240 and not na(t3_240)
+            if l1_240 > h3_240
+                f_addZona(l1_240, h3_240, 1, "4H", 14400, "FVG", bar_index, t3_240)
+            if h1_240 < l3_240
+                f_addZona(l3_240, h1_240, -1, "4H", 14400, "FVG", bar_index, t3_240)
+        lastT240 := t1_240
+    if newHTFD
+        if showCore and useHTFD and not na(t3_D)
+            if l1_D > h3_D
+                f_addZona(l1_D, h3_D, 1, "D", 86400, "FVG", bar_index, t3_D)
+            if h1_D < l3_D
+                f_addZona(l3_D, h1_D, -1, "D", 86400, "FVG", bar_index, t3_D)
+        lastTD := t1_D
+    // --- Actualización de estados: intacta → tocada → invertida (IFVG) → rota ---
+    string zoneIfvgAlert = ""
+    string zoneTouchAlert = ""
+    if showCore and array.size(zonas) > 0
+        int nZ = array.size(zonas)
+        for i = 0 to nZ - 1
+            Zona z = array.get(zonas, i)
+            if z.estado < 3
+                bool doUpd = false
+                float cU = na
+                float hU = na
+                float lU = na
+                float oU = na
+                if z.tfSec == chartSec
+                    cU := close
+                    hU := high
+                    lU := low
+                    oU := open
+                    doUpd := barstate.isconfirmed and z.creadaBar < bar_index
+                else if z.tfSec == 900 and newHTF15
+                    cU := c1_15
+                    hU := h1_15
+                    lU := l1_15
+                    oU := o1_15
+                    doUpd := true
+                else if z.tfSec == 3600 and newHTF60
+                    cU := c1_60
+                    hU := h1_60
+                    lU := l1_60
+                    oU := o1_60
+                    doUpd := true
+                else if z.tfSec == 14400 and newHTF240
+                    cU := c1_240
+                    hU := h1_240
+                    lU := l1_240
+                    oU := o1_240
+                    doUpd := true
+                else if z.tfSec == 86400 and newHTFD
+                    cU := c1_D
+                    hU := h1_D
+                    lU := l1_D
+                    oU := o1_D
+                    doUpd := true
+                if doUpd and not na(cU) and z.creadaBar < bar_index
+                    bool inv = false
+                    bool touched = false
+                    bool rota = false
+                    if z.dir == 1
+                        inv := cU < z.bot
+                        touched := lU <= z.top
+                        rota := cU > z.top
+                    else
+                        inv := cU > z.top
+                        touched := hU >= z.bot
+                        rota := cU < z.bot
+                    if z.estado < 2 and inv
+                        z.estado := 2
+                        z.esIFVG := true
+                        z.invertidaBar := bar_index
+                        z.invBody := math.abs(cU - oU)
+                        z.invWick := (hU - lU) - z.invBody
+                        z.invWeak := z.invWick > z.invBody
+                        z.dispFuerte := z.tfSec == chartSec and (hU - lU) > dispAtrMult * atr14
+                        if not na(z.caja)
+                            box.set_bgcolor(z.caja, z.dir == 1 ? color.new(COL_IFVG_BEAR, 85) : color.new(COL_IFVG_BULL, 85))
+                            box.set_border_color(z.caja, z.dir == 1 ? color.new(COL_IFVG_BEAR, 20) : color.new(COL_IFVG_BULL, 20))
+                            box.set_right(z.caja, z.tfSec == chartSec ? time + chartSec * 1000 : time)
+                        if z.origen == "FVG"
+                            if not na(z.etq)
+                                label.delete(z.etq)
+                                z.etq := na
+                            string ifvgTxt = "IFVG " + z.tf + (showIFVGQuality and z.invWeak ? " · débil (mecha>cuerpo; heurístico NO CONFIRMADO)" : "")
+                            if showTriggerLabels and not (z.tfSec == 86400 and chartSec < 86400)
+                                color ifvgCol = z.dir == 1 ? color.new(COL_IFVG_BEAR, 20) : color.new(COL_IFVG_BULL, 20)
+                                label lbIf = label.new(time, z.dir == 1 ? z.bot : z.top, ifvgTxt, xloc=xloc.bar_time, yloc=yloc.price, style=z.dir == 1 ? label.style_label_up : label.style_label_down, color=ifvgCol, textcolor=color.white, size=size.tiny, tooltip="IFVG — EXPLÍCITO: cierre de cuerpo completo al otro lado (02_FVG_IFVG §3; u-fG6bYvK7k 06:11–07:16). Mecha > cuerpo = observación NO CONFIRMADA, alcance limitado (O-bX4mfGQwo; anexo 02_FVG_IFVG). No es una señal.")
+                                z.etq := lbIf
+                            if z.tfSec == chartSec
+                                lastIfvgTime := time
+                                lastIfvgCreadaBar := z.creadaBar
+                                lastIfvgCreadaTime := z.creadaTime
+                                lastIfvgRoto := false
+                                lastIfvgTf := z.tf
+                                lastIfvgTfSec := z.tfSec
+                                lastIfvgDir := -z.dir
+                                lastIfvgWeak := z.invWeak
+                                lastIfvgAge := bar_index - z.creadaBar
+                                lastIfvgDisp := z.dispFuerte
+                                lastIfvgTop := z.top
+                                lastIfvgBot := z.bot
+                                if alertsOn and showTrigger and alertAllowed and enVentanaModo and chartSec >= 30 and chartSec <= 300
+                                    zoneIfvgAlert := zoneIfvgAlert + z.tf + " " + (z.dir == 1 ? "bajista" : "alcista") + " @" + f_num(z.dir == 1 ? z.bot : z.top) + "; "
+                        else
+                            if not na(z.etq)
+                                label.set_text(z.etq, z.origen + " invertido")
+                    else if z.estado == 0 and touched
+                        z.estado := 1
+                        z.tocadaBar := bar_index
+                        if alertsOn and showLevels and alertAllowed and z.origen == "FVG" and f_esKeyLevelSec(z.tfSec)
+                            zoneTouchAlert := zoneTouchAlert + z.tf + "; "
+                    else if z.estado == 2 and rota
+                        z.estado := 3
+                        if z.origen == "FVG" and z.tfSec == chartSec and z.creadaBar == lastIfvgCreadaBar and z.creadaTime == lastIfvgCreadaTime
+                            lastIfvgRoto := true
+                        if not na(z.caja)
+                            box.set_right(z.caja, z.tfSec == chartSec ? time + chartSec * 1000 : time)
+                            box.set_bgcolor(z.caja, color.new(color.gray, 92))
+                            box.set_border_color(z.caja, color.new(color.gray, 50))
+                        if not na(z.etq)
+                            label.set_text(z.etq, (z.origen == "FVG" ? "IFVG roto " : z.origen + " invertido/roto ") + (z.tf == z.origen ? "" : z.tf))
+                            label.set_textcolor(z.etq, color.gray)
+    if zoneTouchAlert != ""
+        pendTouchAlert := pendTouchAlert + zoneTouchAlert
+    if barstate.isconfirmed and alertsOn and showLevels and pendTouchAlert != ""
+        alert("XR Levels: toque de key level FVG " + pendTouchAlert + " — contexto, no señal", alert.freq_once_per_bar_close)
+        pendTouchAlert := ""
+    if alertsOn and showTrigger and zoneIfvgAlert != ""
+        alert("XR: IFVG " + zoneIfvgAlert + " — contexto, no señal", alert.freq_once_per_bar_close)
+
+// --- Extender cajas activas hasta la última barra (también intrabar) ---
+if barstate.islast and showCore
+    for z in zonas
+        if z.estado < 2 and not na(z.caja)
+            box.set_right(z.caja, z.tfSec == chartSec ? time + chartSec * 1000 : time)
+
+// --- Equilibrium 0.5 (manual por defecto; auto = INFERIDO) ---
+float autoEqHi = ta.highest(high, eqAutoLen)
+float autoEqLo = ta.lowest(low, eqAutoLen)
+float eqHi = 0.0
+float eqLo = 0.0
+if eqMode == "Manual"
+    eqHi := eqHighInput
+    eqLo := eqLowInput
+if eqMode == "Auto (INFERIDO)" or eqHi <= 0 or eqLo <= 0
+    eqHi := autoEqHi
+    eqLo := autoEqLo
+if eqHi < eqLo
+    float tmpEq = eqHi
+    eqHi := eqLo
+    eqLo := tmpEq
+float eqMid = (eqHi + eqLo) / 2.0
+bool eqValid = showCore and showEquilibrium and eqHi > eqLo and not na(eqMid)
+string eqModeReal = (eqMode == "Manual" and eqHighInput > 0 and eqLowInput > 0) ? "Manual" : "Auto (INFERIDO)"
+
+var line lnEq = na
+var box bxPrem = na
+var box bxDisc = na
+var label lbEq = na
+if barstate.islast and eqValid
+    int eqLook = eqModeReal == "Manual" ? 100 : eqAutoLen
+    int eqL = math.max(0, bar_index - eqLook)
+    int eqR = bar_index + 10
+    if na(lnEq)
+        lnEq := line.new(eqL, eqMid, eqR, eqMid, xloc=xloc.bar_index, color=color.new(color.gray, 10), style=line.style_dashed, width=1)
+        bxPrem := box.new(eqL, eqHi, eqR, eqMid, xloc=xloc.bar_index, bgcolor=color.new(color.red, 92), border_color=color.new(color.gray, 100))
+        bxDisc := box.new(eqL, eqMid, eqR, eqLo, xloc=xloc.bar_index, bgcolor=color.new(color.green, 92), border_color=color.new(color.gray, 100))
+        lbEq := label.new(eqR, eqMid, "Equilibrium 0.5 (" + eqModeReal + ")", xloc=xloc.bar_index, yloc=yloc.price, style=label.style_label_left, color=color.new(color.gray, 20), textcolor=color.white, size=size.tiny, tooltip="Equilibrium 0.5 — EXPLÍCITO: 06_EQUILIBRIO §2–§5; 56ES-W1d0xw 05:21–06:52. Manual: el rango lo eliges tú; Auto (INFERIDO): últimas eqAutoLen barras del gráfico. Premium arriba, descuento abajo. No es una señal.")
+    else
+        line.set_xy1(lnEq, eqL, eqMid)
+        line.set_xy2(lnEq, eqR, eqMid)
+        box.set_left(bxPrem, eqL)
+        box.set_right(bxPrem, eqR)
+        box.set_top(bxPrem, eqHi)
+        box.set_bottom(bxPrem, eqMid)
+        box.set_left(bxDisc, eqL)
+        box.set_right(bxDisc, eqR)
+        box.set_top(bxDisc, eqMid)
+        box.set_bottom(bxDisc, eqLo)
+        label.set_xy(lbEq, eqR, eqMid)
+        label.set_text(lbEq, "Equilibrium 0.5 (" + eqModeReal + ")")
+
+// --- CISD 1m residual (opcional; el Día 13 lo excluye del bootcamp) ---
+var int lastCisdDir = 0
+var int lastCisdTime = 0
+var float lastBullClose = na
+var float lastBearClose = na
+if barstate.isconfirmed and showTrigger and showCISD and chartSec == 60
+    if newDay
+        lastCisdDir := 0
+        lastCisdTime := 0
+        lastBullClose := na
+        lastBearClose := na
+    if not na(lastBullClose) and not na(close[1])
+        if close > lastBullClose and close[1] < lastBullClose
+            lastCisdDir := 1
+            lastCisdTime := time
+            if showTriggerLabels
+                f_apilarLabel(cisdLabels, label.new(time, low, "CISD alcista 1m", xloc=xloc.bar_time, yloc=yloc.price, style=label.style_label_up, color=color.new(color.teal, 30), textcolor=color.white, size=size.tiny, tooltip="CISD — EXPLÍCITO (05_ENTRADAS §4; _drb5sSmQZE 00:33–02:08). Vela de referencia: cuerpo de la última vela del mismo signo (INFERIDO). Residual: el Día 13 lo excluye del bootcamp. Solo en gráfico de 1m. No es una señal."), 20)
+    if not na(lastBearClose) and not na(close[1])
+        if close < lastBearClose and close[1] > lastBearClose
+            lastCisdDir := -1
+            lastCisdTime := time
+            if showTriggerLabels
+                f_apilarLabel(cisdLabels, label.new(time, high, "CISD bajista 1m", xloc=xloc.bar_time, yloc=yloc.price, style=label.style_label_down, color=color.new(color.orange, 30), textcolor=color.white, size=size.tiny, tooltip="CISD — EXPLÍCITO (05_ENTRADAS §4; _drb5sSmQZE 00:33–02:08). Vela de referencia: cuerpo de la última vela del mismo signo (INFERIDO). Residual: el Día 13 lo excluye del bootcamp. Solo en gráfico de 1m. No es una señal."), 20)
+    if close > open
+        lastBullClose := close
+    if close < open
+        lastBearClose := close
+
+// --- SMT NQ/ES: pivotes simultáneos (heurístico; solo válido con true manipulation) ---
+float esPH = ta.pivothigh(esHigh, smtPivot, smtPivot)
+float esPL = ta.pivotlow(esLow, smtPivot, smtPivot)
+float nqPH = ta.pivothigh(high, smtPivot, smtPivot)
+float nqPL = ta.pivotlow(low, smtPivot, smtPivot)
+var float prevNqPH = na
+var float prevEsPH = na
+var float prevNqPL = na
+var float prevEsPL = na
+if barstate.isconfirmed and showSMT and not na(esClose)
+    if not na(nqPH) and not na(esPH)
+        if not na(prevNqPH) and not na(prevEsPH)
+            bool nqEq = nqPH == prevNqPH
+            bool esEq = esPH == prevEsPH
+            bool nqHH = nqPH > prevNqPH
+            bool esHH = esPH > prevEsPH
+            string nqTx = nqEq ? "EQ" : (nqHH ? "HH" : "LH")
+            string esTx = esEq ? "EQ" : (esHH ? "HH" : "LH")
+            if nqHH != esHH and not nqEq and not esEq and showSMTLabels
+                string txt = "SMT bajista (highs, heurístico; requiere TM): NQ " + nqTx + " / ES " + esTx
+                f_apilarLabel(smtLabels, label.new(time[smtPivot], nqPH, txt, xloc=xloc.bar_time, yloc=yloc.price, style=label.style_label_down, color=color.new(color.red, 25), textcolor=color.white, size=size.tiny, tooltip="SMT — EXPLÍCITO (03_DOL_BIAS §7; sTS-iWJvTf0 10:04–13:43). Solo válido con true manipulation; no es obligatorio ni señal. Pivotes simultáneos en la misma barra: heurístico (si no coinciden, no se compara)."), 30)
+        prevNqPH := nqPH
+        prevEsPH := esPH
+    if not na(nqPL) and not na(esPL)
+        if not na(prevNqPL) and not na(prevEsPL)
+            bool nqEqL = nqPL == prevNqPL
+            bool esEqL = esPL == prevEsPL
+            bool nqLL = nqPL < prevNqPL
+            bool esLL = esPL < prevEsPL
+            string nqTxL = nqEqL ? "EQ" : (nqLL ? "LL" : "HL")
+            string esTxL = esEqL ? "EQ" : (esLL ? "LL" : "HL")
+            if nqLL != esLL and not nqEqL and not esEqL and showSMTLabels
+                string txt = "SMT alcista (lows, heurístico; requiere TM): NQ " + nqTxL + " / ES " + esTxL
+                f_apilarLabel(smtLabels, label.new(time[smtPivot], nqPL, txt, xloc=xloc.bar_time, yloc=yloc.price, style=label.style_label_up, color=color.new(color.green, 25), textcolor=color.white, size=size.tiny, tooltip="SMT — EXPLÍCITO (03_DOL_BIAS §7; sTS-iWJvTf0 10:04–13:43). Solo válido con true manipulation; no es obligatorio ni señal. Pivotes simultáneos en la misma barra: heurístico (si no coinciden, no se compara)."), 30)
+        prevNqPL := nqPL
+        prevEsPL := esPL
+
+// =====================================================================
+// 7 · XR LEVELS · SWINGS, BSL/SSL, EQUAL/LRL, NWOG/NDOG, PDH/PDL, BARRIDOS
+// =====================================================================
+float phPivot = ta.pivothigh(high, swingLeft, swingRight)
+float plPivot = ta.pivotlow(low, swingLeft, swingRight)
+int swMax = math.max(equalLookback, lrlLookback) + 10
+var string tenTxt = "pendiente vela 10:00 (hoy)"
+var bool dataDrawn = false
+var float runMaxHigh = na
+var float runMinLow = na
+float lowPrev10 = ta.lowest(low, 10)[1]
+float highPrev10 = ta.highest(high, 10)[1]
+
+if barstate.isconfirmed and showLevels
+    if newDay
+        tenTxt := chartSec <= 300 ? "pendiente vela 10:00 (hoy)" : "TF > 5m: no se lee la vela 10:00 en el gráfico"
+    if not na(runMaxHigh)
+        runMaxHigh := math.max(runMaxHigh, high)
+    if not na(runMinLow)
+        runMinLow := math.min(runMinLow, low)
+    // --- Swings, equal/relative equal y LRL (heurístico) ---
+    if showSwings and not na(phPivot)
+        int tPivH = time[swingRight]
+        f_addNivel(phPivot, "BSL", chartTf, "BSL swing", "EXPLÍCITO 01_LIQUIDEZ §3–4; 7HOAf7vHMqU 01:08–02:11; prominencia de pivote NO CONFIRMADA", tPivH)
+        int eqCntH = 0
+        int lrlCntH = 0
+        float eqMaxH = phPivot
+        bool exactH = true
+        for [j, p] in swHighP
+            int t = array.get(swHighT, j)
+            int tickDist = math.abs(math.round(p / syminfo.mintick) - math.round(phPivot / syminfo.mintick))
+            if tickDist <= equalTolTicks
+                if (tPivH - t) <= equalLookback * chartSec * 1000
+                    eqCntH += 1
+                    eqMaxH := math.max(eqMaxH, p)
+                    if tickDist != 0
+                        exactH := false
+                if (tPivH - t) <= lrlLookback * chartSec * 1000
+                    lrlCntH += 1
+        float tolH = equalTolTicks * syminfo.mintick
+        bool limpioH = na(runMaxHigh) or runMaxHigh <= eqMaxH + tolH
+        if showEqual and eqCntH >= 1 and limpioH
+            f_addNivel(eqMaxH, "EQH", chartTf, exactH ? "EQH" : "REL EQH", "EXPLÍCITO 01_LIQUIDEZ §8.4; OtYATAfCfRA 03:40–04:42; tolerancia y «sin quitar» heurísticos NO CONFIRMADOS", tPivH)
+        if showLRL and lrlCntH + 1 >= lrlMinExt and limpioH
+            f_addNivel(eqMaxH, "LRLH", chartTf, "LRL highs (heurístico)", "EXPLÍCITO definición 01_LIQUIDEZ §8.5; PzkT4SC47Jo 12:28–12:58; detección NO CONFIRMADA", tPivH)
+        array.push(swHighP, phPivot)
+        array.push(swHighT, tPivH)
+        if array.size(swHighP) > swMax
+            array.shift(swHighP)
+            array.shift(swHighT)
+        runMaxHigh := phPivot
+    if showSwings and not na(plPivot)
+        int tPivL = time[swingRight]
+        f_addNivel(plPivot, "SSL", chartTf, "SSL swing", "EXPLÍCITO 01_LIQUIDEZ §3–4; 7HOAf7vHMqU 01:08–02:11; prominencia de pivote NO CONFIRMADA", tPivL)
+        int eqCntL = 0
+        int lrlCntL = 0
+        float eqMinL = plPivot
+        bool exactL = true
+        for [j, p] in swLowP
+            int t = array.get(swLowT, j)
+            int tickDist = math.abs(math.round(p / syminfo.mintick) - math.round(plPivot / syminfo.mintick))
+            if tickDist <= equalTolTicks
+                if (tPivL - t) <= equalLookback * chartSec * 1000
+                    eqCntL += 1
+                    eqMinL := math.min(eqMinL, p)
+                    if tickDist != 0
+                        exactL := false
+                if (tPivL - t) <= lrlLookback * chartSec * 1000
+                    lrlCntL += 1
+        float tolL = equalTolTicks * syminfo.mintick
+        bool limpioL = na(runMinLow) or runMinLow >= eqMinL - tolL
+        if showEqual and eqCntL >= 1 and limpioL
+            f_addNivel(eqMinL, "EQL", chartTf, exactL ? "EQL" : "REL EQL", "EXPLÍCITO 01_LIQUIDEZ §8.4; OtYATAfCfRA 03:40–04:42; tolerancia y «sin quitar» heurísticos NO CONFIRMADOS", tPivL)
+        if showLRL and lrlCntL + 1 >= lrlMinExt and limpioL
+            f_addNivel(eqMinL, "LRLL", chartTf, "LRL lows (heurístico)", "EXPLÍCITO definición 01_LIQUIDEZ §8.5; PzkT4SC47Jo 12:28–12:58; detección NO CONFIRMADA", tPivL)
+        array.push(swLowP, plPivot)
+        array.push(swLowT, tPivL)
+        if array.size(swLowP) > swMax
+            array.shift(swLowP)
+            array.shift(swLowT)
+        runMinLow := plPivot
+    // --- NWOG / NDOG ---
+    if showNWOG and newWeek and not na(close[1])
+        float gapW = open - close[1]
+        if math.abs(gapW) > syminfo.mintick
+            f_addZona(math.max(open, close[1]), math.min(open, close[1]), gapW > 0 ? 1 : -1, "NWOG", chartSec, "NWOG", bar_index, time)
+    if showNDOG and newDay and not newWeek and not na(close[1])
+        float gapD = open - close[1]
+        if math.abs(gapD) > syminfo.mintick
+            f_addZona(math.max(open, close[1]), math.min(open, close[1]), gapD > 0 ? 1 : -1, "NDOG", chartSec, "NDOG", bar_index, time)
+    // --- PDH / PDL (opcional) ---
+    if showPDHPDL and newDay
+        if not na(pdh)
+            f_addNivel(pdh, "PDH", "D", "PDH", "EXPLÍCITO 01_LIQUIDEZ §8.1; OtYATAfCfRA 01:36–02:07; opcional/skippeable", time)
+        if not na(pdl)
+            f_addNivel(pdl, "PDL", "D", "PDL", "EXPLÍCITO 01_LIQUIDEZ §8.1; OtYATAfCfRA 01:36–02:07; opcional/skippeable", time)
+    // --- Vela de las 10:00 (1m/5m; TF y umbral son INFERIDO/NO CONFIRMADO) ---
+    if chartSec <= 300 and isWeekday and f_contiene(600 * 60)
+        float rng10 = high - low
+        bool openHigh10 = rng10 > 0 and (open - low) >= openHLPct * rng10
+        bool openLow10 = rng10 > 0 and (high - open) >= openHLPct * rng10
+        bool sweepLow10 = (not na(lowPrev10) and low < lowPrev10) or sweep10Manual
+        bool sweepHigh10 = (not na(highPrev10) and high > highPrev10) or sweep10Manual
+        string col10 = openHigh10 ? " · open high" : openLow10 ? " · open low" : " · open normal"
+        string dir10 = close > open ? " · cierre alcista" : close < open ? " · cierre bajista" : ""
+        tenTxt := "10:00 " + (chartSec == 60 ? "" : "(barra " + chartTf + " que contiene las 10:00; aprox.) ") + "O " + f_num(open) + " H " + f_num(high) + " L " + f_num(low) + " C " + f_num(close) + col10 + dir10 + " · sweep " + (sweepLow10 or sweepHigh10 ? "sí" : "no") + " (heurístico)"
+        if showProtected and openHigh10 and close < open and sweepHigh10
+            f_addNivel(high, "PROTH", "10:00", "Protegido candidato (10:00 open high + sweep)", "EXPLÍCITO Día 34 (01_LIQUIDEZ §15; QXdfdN2QMbI 03:39–04:09); open high/low y sweep heurísticos INFERIDO/NO CONFIRMADO", time)
+        if showProtected and openLow10 and close > open and sweepLow10
+            f_addNivel(low, "PROTL", "10:00", "Protegido candidato (10:00 open low + sweep)", "EXPLÍCITO Día 34 (01_LIQUIDEZ §15; QXdfdN2QMbI 03:39–04:09); open high/low y sweep heurísticos INFERIDO/NO CONFIRMADO", time)
+    // --- Barridos de niveles (modo configurable; heurístico NO CONFIRMADO) ---
+    if showSweeps
+        string sweptAlert = ""
+        for n in niveles
+            if not n.barrido
+                bool hit = false
+                if f_isHighTipo(n.tipo)
+                    if sweepMode == "Cualquier cruce"
+                        hit := high > n.precio
+                    else if sweepMode == "Cierre más allá"
+                        hit := close > n.precio
+                    else
+                        hit := high > n.precio and close < n.precio
+                else
+                    if sweepMode == "Cualquier cruce"
+                        hit := low < n.precio
+                    else if sweepMode == "Cierre más allá"
+                        hit := close < n.precio
+                    else
+                        hit := low < n.precio and close > n.precio
+                if hit
+                    n.barrido := true
+                    if not na(n.ln)
+                        line.set_style(n.ln, line.style_solid)
+                        line.set_color(n.ln, color.new(color.gray, 50))
+                    if not na(n.etq)
+                        label.set_text(n.etq, n.etqTxt + " · barrido (heurístico)")
+                        label.set_textcolor(n.etq, color.gray)
+                    if alertsOn and alertAllowed
+                        sweptAlert := sweptAlert + n.tipo + " @ " + f_num(n.precio) + "; "
+        if alertsOn and alertAllowed and sweptAlert != ""
+            alert("XR Levels: barridos " + sweptAlert + " — contexto, no señal (heurístico)", alert.freq_once_per_bar_close)
+
+// --- Data highs/lows manuales (se dibujan en la última barra para que queden visibles) ---
+if barstate.islast and showLevels and not dataDrawn and (dataHighInput > 0 or dataLowInput > 0)
+    if dataHighInput > 0
+        f_addNivel(dataHighInput, "DATAH", "manual", "Data High (manual)", "EXPLÍCITO 01_LIQUIDEZ §8.6; oP7enoxXpfI 27:15; nivel manual", time)
+    if dataLowInput > 0
+        f_addNivel(dataLowInput, "DATAL", "manual", "Data Low (manual)", "EXPLÍCITO 01_LIQUIDEZ §8.6; oP7enoxXpfI 27:15; nivel manual", time)
+    dataDrawn := true
+
+// =====================================================================
+// 8 · XR RISK · CÁLCULOS
+// =====================================================================
+float riskPct = 1.0
+if phase == "Principiante (1%)"
+    riskPct := 1.0
+else if phase == "Intermedio (2%, evaluación)"
+    riskPct := 2.0
+else if phase == "Fondeada 1% (con consistencia)"
+    riskPct := 1.0
+else if phase == "Fondeada 4% (sin consistencia, con protección)"
+    riskPct := 4.0
+else
+    riskPct := riskCustomPct
+float riskBudget = useRiskUsd ? riskUsdInput : accountSize * riskPct / 100.0
+float pv = 0.0
+if instrument == "NQ"
+    pv := 20.0
+else if instrument == "MNQ"
+    pv := 2.0
+else if instrument == "ES"
+    pv := 50.0
+else if instrument == "MES"
+    pv := 5.0
+else
+    pv := syminfo.pointvalue
+if pointValueOverride > 0
+    pv := pointValueOverride
+if na(pv)
+    pv := 0.0
+float stopDist = (entryPrice > 0 and stopPrice > 0) ? math.abs(entryPrice - stopPrice) : 0.0
+bool isLongTrade = entryPrice > 0 and stopPrice > 0 and entryPrice > stopPrice
+bool rewardOk = stopDist > 0 and targetPrice > 0 and (isLongTrade ? targetPrice > entryPrice : targetPrice < entryPrice)
+float rewardDist = rewardOk ? math.abs(targetPrice - entryPrice) : 0.0
+float perContractRisk = stopDist * pv
+int contracts = perContractRisk > 0 ? int(math.floor(riskBudget / perContractRisk)) : 0
+float riskReal = contracts * perContractRisk
+float rr = rewardOk ? rewardDist / stopDist : na
+float riskPctEff = accountSize > 0 ? riskBudget / accountSize * 100.0 : 0.0
+string contractsTxt = "—"
+if stopDist > 0
+    if contracts < 1
+        contractsTxt := "0 (" + (instrument == "MNQ" or instrument == "MES" ? "riesgo insuficiente: baja el stop o reduce el riesgo" : "riesgo insuficiente: baja el stop o usa MNQ/MES") + ")"
+    else
+        contractsTxt := str.tostring(contracts) + " " + instrument
+        if instrument == "NQ"
+            contractsTxt := contractsTxt + " (= " + str.tostring(contracts * 10) + " MNQ)"
+        else if instrument == "ES"
+            contractsTxt := contractsTxt + " (= " + str.tostring(contracts * 10) + " MES)"
+
+var line lnEntry = na
+var line lnStop = na
+var line lnTarget = na
+var label lbEntry = na
+var label lbStop = na
+var label lbTarget = na
+if barstate.islast and showRisk and showRiskLines
+    if entryPrice > 0
+        if na(lnEntry)
+            lnEntry := line.new(time, entryPrice, time + 60000, entryPrice, xloc=xloc.bar_time, extend=extend.both, color=color.new(color.blue, 10), style=line.style_solid, width=1)
+            lbEntry := label.new(time, entryPrice, "Entrada " + f_num(entryPrice), xloc=xloc.bar_time, yloc=yloc.price, style=label.style_label_left, color=color.new(color.blue, 20), textcolor=color.white, size=size.tiny)
+        else
+            line.set_y1(lnEntry, entryPrice)
+            line.set_y2(lnEntry, entryPrice)
+            label.set_xy(lbEntry, time, entryPrice)
+            label.set_text(lbEntry, "Entrada " + f_num(entryPrice))
+    if stopPrice > 0
+        if na(lnStop)
+            lnStop := line.new(time, stopPrice, time + 60000, stopPrice, xloc=xloc.bar_time, extend=extend.both, color=color.new(color.red, 10), style=line.style_dashed, width=1)
+            lbStop := label.new(time, stopPrice, "Stop " + f_num(stopPrice), xloc=xloc.bar_time, yloc=yloc.price, style=label.style_label_left, color=color.new(color.red, 20), textcolor=color.white, size=size.tiny)
+        else
+            line.set_y1(lnStop, stopPrice)
+            line.set_y2(lnStop, stopPrice)
+            label.set_xy(lbStop, time, stopPrice)
+            label.set_text(lbStop, "Stop " + f_num(stopPrice))
+    if targetPrice > 0
+        if na(lnTarget)
+            lnTarget := line.new(time, targetPrice, time + 60000, targetPrice, xloc=xloc.bar_time, extend=extend.both, color=color.new(color.green, 10), style=line.style_dashed, width=1)
+            lbTarget := label.new(time, targetPrice, "Objetivo " + f_num(targetPrice), xloc=xloc.bar_time, yloc=yloc.price, style=label.style_label_left, color=color.new(color.green, 20), textcolor=color.white, size=size.tiny)
+        else
+            line.set_y1(lnTarget, targetPrice)
+            line.set_y2(lnTarget, targetPrice)
+            label.set_xy(lbTarget, time, targetPrice)
+            label.set_text(lbTarget, "Objetivo " + f_num(targetPrice))
+
+// =====================================================================
+// 9 · CONTEXTO FVG POR TEMPORALIDAD (evidencia, no bias)
+// =====================================================================
+f_contexto(string tfLabel) =>
+    int iBull = -1
+    int iBear = -1
+    int idx = 0
+    for z in zonas
+        if z.tf == tfLabel and z.estado < 3
+            if z.dir == 1
+                iBull := idx
+            else
+                iBear := idx
+        idx += 1
+    string r = "sin datos"
+    if iBull >= 0 or iBear >= 0
+        bool bullOk = false
+        bool bullInv = false
+        bool bearOk = false
+        bool bearInv = false
+        if iBull >= 0 and array.size(zonas) > 0
+            Zona zb = array.get(zonas, iBull)
+            bullOk := zb.estado <= 1
+            bullInv := zb.estado == 2
+        if iBear >= 0 and array.size(zonas) > 0
+            Zona zs = array.get(zonas, iBear)
+            bearOk := zs.estado <= 1
+            bearInv := zs.estado == 2
+        if bullOk and bearInv
+            r := "Alcista"
+        else if bearOk and bullInv
+            r := "Bajista"
+        else if bullOk or bearOk or bullInv or bearInv
+            r := "Mixto/parcial"
+    r
+
+// =====================================================================
+// 10 · PANELES (solo en la última barra) Y AUDITORÍA
+// =====================================================================
+if barstate.islast and (showMainPanel or showRiskPanel or showLevelsPanel or showProcessPanel or showTriggerPanel or showSMTPanel)
+    string ctxD = f_contexto("D")
+    string ctx240 = f_contexto("4H")
+    string ctx60 = f_contexto("1H")
+    bool ifvgDentroRecencia = lastIfvgTime > 0 and (time - lastIfvgTime - chartSec * 1000) <= ifvgRecencyMin * 60000
+    bool ifvgReciente = ifvgDentroRecencia and not lastIfvgRoto
+    string minTxt = isForbidden ? "Minutos: BLOQUEADO " + forbTxt : (is944 and not block944 ? "Minutos: OK · 9:44 en tensión (toggle OFF; la metodología lo cita; no bloqueado)" : (chartSec > 60 ? "Minutos: OK (bloqueo por solape de barra; exactitud máxima en 1m)" : "Minutos: OK"))
+
+    // --- Equilibrium: FVG alineado con 0.5 y aviso de zona contraria ---
+    string eqFvgTxt = "—"
+    bool eqFvgOk = false
+    string eqWarn = ""
+    if showMainPanel and eqValid
+        for z in zonas
+            if z.origen == "FVG" and z.estado < 3 and z.tfSec >= 900 and z.bot <= eqMid and z.top >= eqMid
+                eqFvgOk := true
+                eqFvgTxt := "FVG " + z.tf + " solapa 0.5"
+        if tradeDirection == "Largo"
+            for z in zonas
+                if z.origen == "FVG" and z.estado < 3 and z.tfSec >= 900 and z.bot > eqMid
+                    eqWarn := "FVG " + z.tf + " en premium (zona contraria para largos)"
+        if tradeDirection == "Corto"
+            for z in zonas
+                if z.origen == "FVG" and z.estado < 3 and z.tfSec >= 900 and z.top < eqMid
+                    eqWarn := "FVG " + z.tf + " en descuento (zona contraria para cortos)"
+
+    // --- Conteo de key levels activos (solo FVG 15m/1H/4H) ---
+    int nKL = 0
+    if showProcessPanel
+        for z in zonas
+            if z.origen == "FVG" and z.estado < 2 and f_esKeyLevelSec(z.tfSec)
+                nKL += 1
+
+    // --- IFVG reciente y gate ---
+    string ifvgTxt = "sin IFVG reciente"
+    if ifvgReciente
+        ifvgTxt := lastIfvgTf + " " + (lastIfvgDir == 1 ? "alcista" : "bajista") + " @ " + f_timeHM(lastIfvgTime) + " [" + f_num(lastIfvgBot) + "–" + f_num(lastIfvgTop) + "]" + (showIFVGQuality and lastIfvgWeak ? " · débil (NO CONFIRMADO)" : "")
+    else if lastIfvgRoto and ifvgDentroRecencia
+        ifvgTxt := "IFVG roto/invalidado " + lastIfvgTf + " @ " + f_timeHM(lastIfvgTime)
+    string gate = "—"
+    string gateMotivos = "sin IFVG reciente"
+    if lastIfvgRoto and ifvgDentroRecencia
+        gate := "BLOQUEO"
+        gateMotivos := "IFVG roto/invalidado (zona en estado 3); "
+    if ifvgReciente
+        gate := "SIN AVISOS"
+        gateMotivos := ""
+        if lastIfvgTfSec == 900
+            if contMode
+                gate := "AVISO"
+                gateMotivos := gateMotivos + "IFVG 15m: tensión en continuación (Día 13 excluye 15m como entrada general); "
+            else
+                gate := "BLOQUEO"
+                gateMotivos := gateMotivos + "IFVG 15m fuera de 30s–5m (Día 13); "
+        else if lastIfvgTfSec < 30 or lastIfvgTfSec > 300
+            gate := "BLOQUEO"
+            gateMotivos := gateMotivos + "TF fuera de 30s–5m (Día 13); "
+        if not enVentanaModo
+            gate := "BLOQUEO"
+            gateMotivos := gateMotivos + modoBloqueo
+        if not inEntryWindow
+            gate := "BLOQUEO"
+            gateMotivos := gateMotivos + "fuera de ventana 9:30–10:30; "
+        if isForbidden
+            gate := "BLOQUEO"
+            gateMotivos := gateMotivos + "minuto prohibido (" + forbTxt + "); "
+        if isBlocked
+            gate := "BLOQUEO"
+            gateMotivos := gateMotivos + "bloqueado: " + blockReason + "; "
+        if lastIfvgWeak and showIFVGQuality
+            if gate == "SIN AVISOS"
+                gate := "AVISO"
+            gateMotivos := gateMotivos + "mecha>cuerpo (débil; observación NO CONFIRMADA); "
+        if checkIfvgAge and lastIfvgAge > ifvgMaxAge
+            if gate == "SIN AVISOS"
+                gate := "AVISO"
+            gateMotivos := gateMotivos + "tardó " + str.tostring(lastIfvgAge) + " velas en invertir (> " + str.tostring(ifvgMaxAge) + ", NO CONFIRMADO); "
+        if checkDisplacement and lastIfvgDisp
+            if gate == "SIN AVISOS"
+                gate := "AVISO"
+            gateMotivos := gateMotivos + "posible pattern trade (desplazamiento fuerte, heurístico); "
+        if gateMotivos == ""
+            gateMotivos := "sin avisos automáticos; el checklist y la decisión son tuyos (no es una señal)"
+
+    // --- Manipulation leg manual: TF más alta con zona en el rango ---
+    string legTxt = "—"
+    if showTriggerPanel and legHighInput > 0 and legLowInput > 0
+        float legHi = math.max(legHighInput, legLowInput)
+        float legLo = math.min(legHighInput, legLowInput)
+        string bestTf = "ninguno"
+        int bestSec = 0
+        for z in zonas
+            if z.estado < 3 and z.bot <= legHi and z.top >= legLo and z.tfSec > bestSec
+                bestSec := z.tfSec
+                bestTf := z.tf
+        legTxt := f_num(legLo) + "–" + f_num(legHi) + " (" + f_num(legHi - legLo) + " pts) · mayor TF con zona en la leg: " + bestTf + " (aprox.)"
+
+    // --- TP candidato: FVG sin tocar más cercano (solo 5m/15m; 1H/4H opcional NO CONFIRMADO) ---
+    string tpFvgTxt = "—"
+    bool buscarArriba = isLongTrade or tradeDirection == "Largo"
+    bool hayDireccion = isLongTrade or (stopDist > 0 and not isLongTrade) or tradeDirection == "Largo" or tradeDirection == "Corto"
+    if showTrigger and showTriggerPanel and showTPFVG and hayDireccion
+        bool hayKL = false
+        for z in zonas
+            if z.origen == "FVG" and z.estado < 2 and f_esKeyLevelSec(z.tfSec)
+                hayKL := true
+        if not hayKL
+            tpFvgTxt := "falta key level / condición FVG 15m/1H/4H (Mech/MC)"
+        else
+            float bestP = na
+            string bestTf2 = ""
+            for z in zonas
+                bool tfOk = z.tfSec == 300 or z.tfSec == 900 or (tpExtendHtf and (z.tfSec == 3600 or z.tfSec == 14400))
+                if z.estado == 0 and z.origen == "FVG" and tfOk
+                    if buscarArriba and z.bot > close
+                        if na(bestP) or z.bot < bestP
+                            bestP := z.bot
+                            bestTf2 := z.tf
+                    if not buscarArriba and z.top < close
+                        if na(bestP) or z.top > bestP
+                            bestP := z.top
+                            bestTf2 := z.tf
+            if not na(bestP)
+                string rrTp = stopDist > 0 and entryPrice > 0 ? " · RR " + f_num(math.abs(bestP - entryPrice) / stopDist) : ""
+                tpFvgTxt := "FVG " + bestTf2 + " sin tocar @ " + f_num(bestP) + " (" + f_num(math.abs(bestP - close)) + " pts)" + rrTp
+            else
+                tpFvgTxt := "sin FVG 5m/15m sin tocar en esa dirección"
+
+    // --- Auditoría de stop y objetivo (heurística; no es veredicto) ---
+    string auditStopTxt = "Configura entrada y stop"
+    string auditTgtTxt = "—"
+    if showRisk and showRiskPanel and stopDist > 0
+        int nFvgStop = 0
+        int nNivStop = 0
+        for z in zonas
+            if z.estado < 3
+                bool dentro = false
+                if isLongTrade
+                    dentro := z.bot <= entryPrice and z.top >= stopPrice
+                else
+                    dentro := z.bot <= stopPrice and z.top >= entryPrice
+                if dentro
+                    nFvgStop += 1
+        for n in niveles
+            if not n.barrido
+                bool enR = false
+                if isLongTrade
+                    enR := n.precio >= stopPrice and n.precio <= entryPrice
+                else
+                    enR := n.precio >= entryPrice and n.precio <= stopPrice
+                if enR and (n.tipo == "EQH" or n.tipo == "EQL" or n.tipo == "LRLH" or n.tipo == "LRLL" or n.tipo == "BSL" or n.tipo == "SSL" or n.tipo == "PDH" or n.tipo == "PDL" or n.tipo == "DATAH" or n.tipo == "DATAL" or n.tipo == "PROTH" or n.tipo == "PROTL")
+                    nNivStop += 1
+        auditStopTxt := (nFvgStop + nNivStop) == 0 ? "Stop: sin conflictos detectados (revisar igualmente)" : "Stop: AVISOS → " + str.tostring(nFvgStop) + " zona(s) y " + str.tostring(nNivStop) + " nivel(es) en el rango del stop (heurístico; revisar)"
+        string tgtOk = ""
+        if targetPrice <= 0
+            tgtOk := "Sin objetivo: solo proyecciones de RR"
+        else if not rewardOk
+            tgtOk := "Objetivo en el lado incorrecto (revisar dirección)"
+        else
+            for z in zonas
+                if z.origen == "FVG" and z.estado == 0 and targetPrice >= z.bot and targetPrice <= z.top
+                    tgtOk := "TP dentro de FVG " + z.tf + " sin tocar ✔"
+            for n in niveles
+                if not n.barrido and (n.tipo == "LRLH" or n.tipo == "LRLL") and math.abs(n.precio - targetPrice) <= 0.25 * stopDist
+                    tgtOk := tgtOk + " TP cerca de " + n.tipo + " (BR; umbral 0,25×stop heurístico) ✔"
+            if tgtOk == ""
+                tgtOk := "TP: revisar zona de conflicto (FVG/LRL)"
+        auditTgtTxt := tgtOk
+
+    // --- BE candidato: high/low estructural dentro de FVG 5m+ (nunca automático) ---
+    string beTxt = "—"
+    if showBE and showRisk and showRiskPanel and stopDist > 0 and entryPrice > 0
+        bool enGanancia = isLongTrade ? close > entryPrice : close < entryPrice
+        if enGanancia
+            for z in zonas
+                bool origenBe = z.origen == "FVG" or z.origen == "NWOG" or z.origen == "NDOG"
+                bool tfBeOk = z.origen == "NWOG" or z.origen == "NDOG" or (z.tfSec >= beMinTfSec and z.tfSec < 86400)
+                if origenBe and z.estado < 2 and tfBeOk and close >= z.bot and close <= z.top
+                    bool tieneSwing = false
+                    for pSw in swHighP
+                        if pSw >= z.bot and pSw <= z.top
+                            tieneSwing := true
+                    for pSw in swLowP
+                        if pSw >= z.bot and pSw <= z.top
+                            tieneSwing := true
+                    if tieneSwing
+                        string zonaBe = z.origen == "FVG" ? ("FVG " + z.tf + " (≥ " + str.tostring(int(beMinTfSec / 60)) + "m)") : ("gap " + z.origen)
+                        if beTxt == "—" or z.origen == "FVG"
+                            beTxt := "BE candidato: precio en " + zonaBe + " con high/low estructural dentro — nunca automático; si stop protegido + LRL a favor, no es obligatorio"
+
+    // --- Fondeo ---
+    float pfFloor = math.min(math.max(pfStart - pfMLL, pfPeak - pfMLL), pfStart)
+    float pfDllFloor = pfDayStart - pfDLL
+    float pfDistMLL = pfBalance - pfFloor
+    float pfDistDLL = pfBalance - pfDllFloor
+    float pfTargetProfit = pfTarget - pfStart
+    float pfConsistencyCap = pfTargetProfit * pfConsistency / 100.0
+    float pfProfit = math.max(0.0, pfBalance - pfStart)
+    float pfMaxWithdraw = math.min(pfProfit * 0.5, pfPayoutMax)
+    if pfConsistency > 0
+        pfMaxWithdraw := math.min(pfMaxWithdraw, pfConsistencyCap)
+    bool pfWithdrawOk = pfMaxWithdraw >= pfPayoutMin
+    bool pfPayoutOk = pfPayoutDays >= pfPayoutDaysReq and pfWithdrawOk and pfBalance > pfStart
+
+    // --- Checklist ---
+    int chkCount = (chkDol ? 1 : 0) + (chkHtf ? 1 : 0) + (chkTrueManip ? 1 : 0) + (chkSweep ? 1 : 0) + (chkStructure ? 1 : 0) + (chkTargetNotDone ? 1 : 0) + (chkNotLowProb ? 1 : 0) + (chkGapNotInverted ? 1 : 0) + (chkNotLate ? 1 : 0) + (chkNotAgainstLRL ? 1 : 0) + (chkNotWicky ? 1 : 0) + (chkNoDoubt ? 1 : 0)
+
+    // --- SMT: precio en FVG 5m+ y salida SMT (proporcional; heurístico) ---
+    bool enZona5m = false
+    if showSMTPanel
+        for z in zonas
+            if z.origen == "FVG" and z.estado < 2 and z.tfSec >= 300 and close >= z.bot and close <= z.top
+                enZona5m := true
+    string smtExitTxt = "—"
+    float esRefPanel = esEntryInput > 0 ? esEntryInput : esClose
+    float esTarget = not na(esRefPanel) and entryPrice > 0 and targetPrice > 0 ? esRefPanel * (targetPrice / entryPrice) : na
+    if showSMTPanel and rewardOk and not na(esTarget) and not na(esHigh) and not na(esLow)
+        string rrTxt = f_num(rr) + (rr >= 1.0 ? " → con 1:1 valorar cierre (EXPLÍCITO 1C4dgloDQrY 38:07–39:39)" : " → sin 1:1: BE y dejar correr")
+        if isLongTrade
+            if esHigh >= esTarget and high < targetPrice
+                smtExitTxt := "El correlacionado alcanzó en esta vela su objetivo proporcional (aprox.) y el gráfico no · RR " + rrTxt + " · heurístico INFERIDO"
+        else
+            if esLow <= esTarget and low > targetPrice
+                smtExitTxt := "El correlacionado alcanzó en esta vela su objetivo proporcional (aprox.) y el gráfico no · RR " + rrTxt + " · heurístico INFERIDO"
+
+    // ===================== PANEL PRINCIPAL =====================
+    if showMainPanel
+        var table tblMain = table.new(position.top_right, 1, 15, bgcolor=COL_PANEL, border_color=COL_PANEL2, border_width=1, frame_color=COL_PANEL2, frame_width=1)
+        table.clear(tblMain, 0, 0, 0, 14)
+        int tfMinInt = math.max(1, int(chartSec / 60))
+        bool open10Alineado = chartSec > 0 and (600 % tfMinInt) == 0
+        string madHour = f_pad2(hour(timenow, "Europe/Madrid"))
+        string madMin = f_pad2(minute(timenow, "Europe/Madrid"))
+        f_tcell(tblMain, 0, 0, "XR SUITE · CONTEXTO — NO ES UNA SEÑAL", color.yellow, color.new(color.black, 0))
+        f_tcell(tblMain, 0, 1, "Reloj NY " + f_pad2(curNyHour) + ":" + f_pad2(curNyMin) + " · Madrid " + madHour + ":" + madMin + " · Barra NY " + f_pad2(nyHour) + ":" + f_pad2(nyMin), COL_TXT, COL_PANEL)
+        f_tcell(tblMain, 0, 2, "Sesión 9:30–11:00: " + (inSession ? "SÍ" : "NO") + " · Ventana 9:30–10:30: " + (inEntryWindow ? "SÍ" : "NO"), COL_TXT, COL_PANEL)
+        f_tcell(tblMain, 0, 3, "Próximo key open: " + nextOpenTxt, COL_TXT, COL_PANEL)
+        f_tcell(tblMain, 0, 4, minTxt, isForbidden ? color.red : COL_TXT, COL_PANEL)
+        f_tcell(tblMain, 0, 5, "Noticias: " + newsTxt + " · FOMC: " + (isFOMC ? "SÍ" : "no") + " · Bank Holiday: " + (bankHoliday ? "SÍ" : "no") + " · Cautela: " + (isCaution ? "SÍ" : "no") + " · Opex: " + (isOpex ? "SÍ (ejemplo único)" : "no"), COL_TXT, COL_PANEL)
+        f_tcell(tblMain, 0, 6, isBlocked ? "Estado: BLOQUEADO → " + blockReason : "Sin bloqueos temporales (no implica operar; el veredicto es tuyo)", isBlocked ? color.red : COL_TXT, COL_PANEL)
+        f_tcell(tblMain, 0, 7, "Contexto FVG (evidencia, no bias): D " + ctxD + " · 4H " + ctx240 + " · 1H " + ctx60, COL_TXT, COL_PANEL)
+        f_tcell(tblMain, 0, 8, "Equilibrium 0.5: " + (eqValid ? (eqModeReal + " · mid " + f_num(eqMid) + " · [" + f_num(eqLo) + "–" + f_num(eqHi) + "]") : "no dibujado"), COL_TXT, COL_PANEL)
+        f_tcell(tblMain, 0, 9, "FVG en 0.5: " + (eqFvgOk ? eqFvgTxt : "ninguno") + (eqWarn != "" ? " · " + eqWarn : ""), COL_TXT, COL_PANEL)
+        f_tcell(tblMain, 0, 10, "Vela 10:00: " + (showLevels ? tenTxt : "activa XR Levels para leer la vela 10:00"), COL_TXT, COL_PANEL)
+        f_tcell(tblMain, 0, 11, "IFVG reciente: " + ifvgTxt, COL_TXT, COL_PANEL)
+        f_tcell(tblMain, 0, 12, "Entorno: TF " + chartTf + " · tz símbolo " + syminfo.timezone + " · barra a las 10:00 NY: " + (open10Alineado ? "sí" : "no/depende del feed (usar 1m/5m)") + " · valor/punto $" + f_num(pv), COL_TXT, COL_PANEL)
+        f_tcell(tblMain, 0, 13, "Guía: 2·Tiempo→noticias/banderas · 3·Core→equilibrium · 4·Levels→capas · 5·Risk→cuenta/entrada-stop · 6·Process→checklist · 7·Trigger→modo · 8·SMT→símbolo ES", color.silver, COL_PANEL)
+        f_tcell(tblMain, 0, 14, "Modo Discreción: sin flechas ni alertas de entrada. Paneles y capas se activan en 1 · Módulos.", color.silver, COL_PANEL)
+
+    // ===================== PANEL DE RIESGO =====================
+    if showRisk and showRiskPanel
+        var table tblRisk = table.new(position.top_left, 1, 13, bgcolor=COL_PANEL, border_color=COL_PANEL2, border_width=1, frame_color=COL_PANEL2, frame_width=1)
+        table.clear(tblRisk, 0, 0, 0, 12)
+        f_tcell(tblRisk, 0, 0, "XR RISK · calculadora y límites (no ejecuta órdenes)", color.yellow, color.new(color.black, 0))
+        f_tcell(tblRisk, 0, 1, "Cuenta $" + f_num(accountSize) + " · " + (useRiskUsd ? "riesgo fijo $" + f_num(riskBudget) + " (" + f_num(riskPctEff) + "%)" : phase + " · riesgo " + f_num(riskPct) + "%"), COL_TXT, COL_PANEL)
+        f_tcell(tblRisk, 0, 2, "Riesgo objetivo: $" + f_num(riskBudget) + " · valor/punto $" + f_num(pv), COL_TXT, COL_PANEL)
+        f_tcell(tblRisk, 0, 3, "Entrada " + (entryPrice > 0 ? f_num(entryPrice) : "—") + " · Stop " + (stopPrice > 0 ? f_num(stopPrice) : "—") + " · Dist " + (stopDist > 0 ? f_num(stopDist) + " pts" : "—"), COL_TXT, COL_PANEL)
+        f_tcell(tblRisk, 0, 4, "Contratos: " + contractsTxt + " · Riesgo real: $" + f_num(riskReal), COL_TXT, COL_PANEL)
+        f_tcell(tblRisk, 0, 5, targetPrice > 0 and stopDist > 0 and not rewardOk ? "Objetivo " + f_num(targetPrice) + " en el lado incorrecto (revisar dirección)" : (targetPrice > 0 and stopDist == 0 ? "Objetivo " + f_num(targetPrice) + " · RR — (configura entrada y stop)" : "Objetivo " + (targetPrice > 0 ? f_num(targetPrice) : "—") + " · RR " + (na(rr) ? "—" : f_num(rr) + (rr >= 1.0 ? " (≥ 1:1 OK)" : " (MENOR QUE 1:1)"))), COL_TXT, COL_PANEL)
+        f_tcell(tblRisk, 0, 6, "BE candidato: " + (showSwings ? beTxt : "— (requiere showSwings para high/low estructural)"), COL_TXT, COL_PANEL)
+        f_tcell(tblRisk, 0, 7, "Auditor stop: " + auditStopTxt, COL_TXT, COL_PANEL)
+        f_tcell(tblRisk, 0, 8, "Auditor objetivo: " + auditTgtTxt, COL_TXT, COL_PANEL)
+        f_tcell(tblRisk, 0, 9, "Límites: trades hoy " + str.tostring(tradesToday) + (enforceTradeLimit ? " (activo)" : " (no aplicado)") + " · SL hoy " + str.tostring(slToday) + (enforceSlLimit ? " (activo)" : " (no aplicado)") + " · TP hoy " + (tpDoneInput ? "SÍ" : "no") + " · DOL " + (dolDoneInput ? "SÍ" : "no") + " · lockout " + (manualLockout ? "SÍ" : "no"), COL_TXT, COL_PANEL)
+        if pfEnabled
+            f_tcell(tblRisk, 0, 10, "Fondeo: piso MLL $" + f_num(pfFloor) + " · dist MLL $" + f_num(pfDistMLL) + " · dist DLL $" + f_num(pfDistDLL) + " · días ≥ $" + f_num(pfPayoutDayMin) + ": " + str.tostring(pfPayoutDays) + "/" + str.tostring(pfPayoutDaysReq) + " · payout: " + (pfPayoutOk ? "elegible" : "no elegible"), COL_TXT, COL_PANEL)
+            f_tcell(tblRisk, 0, 11, "Fondeo: consistencia máx $" + f_num(pfConsistencyCap) + " · retiro máx $" + f_num(pfMaxWithdraw) + " (50% beneficio, mín " + f_num(pfPayoutMin) + ", máx " + f_num(pfPayoutMax) + ")" + (pfWithdrawOk ? "" : " · por debajo del mínimo"), COL_TXT, COL_PANEL)
+        else
+            f_tcell(tblRisk, 0, 10, "Fondeo: activa el preset editable para ver piso MLL, DLL, consistencia y payout.", color.silver, COL_PANEL)
+            f_tcell(tblRisk, 0, 11, "Ejemplo editable 50k; 25k y Lucid Live se ajustan a mano. Cifras de la metodología, no universales.", color.silver, COL_PANEL)
+        f_tcell(tblRisk, 0, 12, "El estado de cuenta y órdenes es manual: Pine no lee el bróker.", color.silver, COL_PANEL)
+
+    // ===================== PANEL DE NIVELES / DOL =====================
+    if showLevels and showLevelsPanel
+        var table tblLevels = table.new(position.bottom_right, 1, 14, bgcolor=COL_PANEL, border_color=COL_PANEL2, border_width=1, frame_color=COL_PANEL2, frame_width=1)
+        table.clear(tblLevels, 0, 0, 0, 13)
+        f_tcell(tblLevels, 0, 0, "XR LEVELS · DOL candidatos (sin ranking)", color.yellow, color.new(color.black, 0))
+        int rowL = 1
+        for z in zonas
+            if rowL < 9 and z.estado < 2 and z.origen == "FVG" and f_esKeyLevelSec(z.tfSec)
+                int nInt = 0
+                for nn in niveles
+                    if not nn.barrido and (nn.tipo == "BSL" or nn.tipo == "SSL") and nn.precio >= z.bot and nn.precio <= z.top
+                        nInt += 1
+                f_tcell(tblLevels, 0, rowL, "KL FVG " + z.tf + " [" + f_num(z.bot) + "–" + f_num(z.top) + "] · liquidez interna ≈ " + str.tostring(nInt) + " (pivotes vivos; heurístico)", COL_TXT, COL_PANEL)
+                rowL += 1
+        int shownGaps = 0
+        for z in zonas
+            if rowL < 13 and shownGaps < 3 and z.origen != "FVG" and z.estado < 3
+                f_tcell(tblLevels, 0, rowL, "Gap " + z.origen + " [" + f_num(z.bot) + "–" + f_num(z.top) + "] (" + z.tf + ")", COL_TXT, COL_PANEL)
+                rowL += 1
+                shownGaps += 1
+        int shownLv = 0
+        int nLv = array.size(niveles)
+        if nLv > 0
+            for k = 0 to nLv - 1
+                if rowL < 13 and shownLv < 5
+                    int idx = nLv - 1 - k
+                    Nivel n = array.get(niveles, idx)
+                    if not n.barrido and n.tipo != "BSL" and n.tipo != "SSL"
+                        f_tcell(tblLevels, 0, rowL, "Candidato " + n.tipo + " @ " + f_num(n.precio) + " (" + n.tf + ")", COL_TXT, COL_PANEL)
+                        rowL += 1
+                        shownLv += 1
+        f_tcell(tblLevels, 0, 13, "Sin probabilidad ni elección automática: el DOL lo marcas tú.", color.silver, COL_PANEL)
+
+    // ===================== PANEL DE PROCESO =====================
+    if showProcess and showProcessPanel
+        var table tblProc = table.new(position.bottom_left, 1, 25, bgcolor=COL_PANEL, border_color=COL_PANEL2, border_width=1, frame_color=COL_PANEL2, frame_width=1)
+        table.clear(tblProc, 0, 0, 0, 24)
+        string narrTxt = narrativeInput == "" ? "(escríbela en Ajustes: bias + DOL + condiciones + tiempo)" : (str.length(narrativeInput) > 80 ? str.substring(narrativeInput, 0, 80) + "…" : narrativeInput)
+        bool item6Blocked = forbCore or forb944
+        string item6Prefix = item6Blocked ? "[BLOQUEADO] " : (is944 and not block944 ? "[TENSIÓN 9:44] " : "[OK] ")
+        f_tcell(tblProc, 0, 0, "XR PROCESS · análisis 9:20 NY (reconstrucción editable, no receta rígida)", color.yellow, color.new(color.black, 0))
+        f_tcell(tblProc, 0, 1, "1) Temporalidad: D / 4H / 1H → D " + ctxD + " · 4H " + ctx240 + " · 1H " + ctx60, COL_TXT, COL_PANEL)
+        f_tcell(tblProc, 0, 2, "2) ¿Qué hace el precio? (lo marcas tú; el indicador no lo decide)", COL_TXT, COL_PANEL)
+        f_tcell(tblProc, 0, 3, "3) ¿Qué invalida y qué respeta? → FVG 4H/1H: " + ctx240 + " / " + ctx60, COL_TXT, COL_PANEL)
+        f_tcell(tblProc, 0, 4, "4) Key levels activos (FVG 15m/1H/4H): " + str.tostring(nKL), COL_TXT, COL_PANEL)
+        f_tcell(tblProc, 0, 5, "Narrativa: " + narrTxt, COL_TXT, COL_PANEL)
+        f_tcell(tblProc, 0, 6, "Escenarios (ejemplo de backtest): A bajista · B alcista con retroceso · C continuación", COL_TXT, COL_PANEL)
+        f_tcell(tblProc, 0, 7, "Checklist de descarte (marca tú; lista INFERIDA de 05_ENTRADAS §7):", color.silver, COL_PANEL)
+        f_tcell(tblProc, 0, 8, (chkDol ? "[x] " : "[ ] ") + "1. DOL claro (un solo lado)", COL_TXT, COL_PANEL)
+        f_tcell(tblProc, 0, 9, (chkHtf ? "[x] " : "[ ] ") + "2. HTF PD array de 15m o más", COL_TXT, COL_PANEL)
+        f_tcell(tblProc, 0, 10, (chkTrueManip ? "[x] " : "[ ] ") + "3. True manipulation (NQ + ES)", COL_TXT, COL_PANEL)
+        f_tcell(tblProc, 0, 11, (chkSweep ? "[x] " : "[ ] ") + "4. Liquidity sweep", COL_TXT, COL_PANEL)
+        f_tcell(tblProc, 0, 12, (chkStructure ? "[x] " : "[ ] ") + "5. Estructura / LRL a favor", COL_TXT, COL_PANEL)
+        f_tcell(tblProc, 0, 13, item6Prefix + "6. No estar entre 9:41–9:43 (auto; 9:44 opcional)", item6Blocked ? color.red : (is944 and not block944 ? color.orange : COL_TXT), COL_PANEL)
+        f_tcell(tblProc, 0, 14, (chkTargetNotDone ? "[x] " : "[ ] ") + "7. El objetivo no se ha cumplido ya", COL_TXT, COL_PANEL)
+        f_tcell(tblProc, 0, 15, (chkNotLowProb ? "[x] " : "[ ] ") + "8. No es día de baja probabilidad", COL_TXT, COL_PANEL)
+        f_tcell(tblProc, 0, 16, (chkGapNotInverted ? "[x] " : "[ ] ") + "9. El gap que sostenía la idea no está invertido", COL_TXT, COL_PANEL)
+        f_tcell(tblProc, 0, 17, (chkNotLate ? "[x] " : "[ ] ") + "10. La entrada no llega demasiado tarde", COL_TXT, COL_PANEL)
+        f_tcell(tblProc, 0, 18, (chkNotAgainstLRL ? "[x] " : "[ ] ") + "11. No opero contra LRL", COL_TXT, COL_PANEL)
+        f_tcell(tblProc, 0, 19, (chkNotWicky ? "[x] " : "[ ] ") + "12. Día sin exceso de mechas y con FVGs", COL_TXT, COL_PANEL)
+        f_tcell(tblProc, 0, 20, (chkNoDoubt ? "[x] " : "[ ] ") + "13. «Si se piensa, no se entra»", COL_TXT, COL_PANEL)
+        f_tcell(tblProc, 0, 21, (isFOMC ? "[BLOQUEADO] " : "[OK] ") + "14. No es FOMC (auto)", isFOMC ? color.red : COL_TXT, COL_PANEL)
+        f_tcell(tblProc, 0, 22, "A+ del día (manual): " + aPlusVerdict + " · Marcados manualmente " + str.tostring(chkCount) + "/12 (puntos 6 y 14 automáticos; no es puntuación; el veredicto es tuyo)", COL_TXT, COL_PANEL)
+        f_tcell(tblProc, 0, 23, "Reto 30 días: " + str.tostring(streakCleanDays) + "/30 · Rupturas de regla hoy: " + str.tostring(ruleBreaksToday), COL_TXT, COL_PANEL)
+        f_tcell(tblProc, 0, 24, "El journal persistente vive en app externa: Pine no persiste ni lee el bróker.", color.silver, COL_PANEL)
+
+    // ===================== PANEL DE TRIGGER =====================
+    if showTrigger and showTriggerPanel
+        var table tblTrig = table.new(position.middle_right, 1, 14, bgcolor=COL_PANEL, border_color=COL_PANEL2, border_width=1, frame_color=COL_PANEL2, frame_width=1)
+        table.clear(tblTrig, 0, 0, 0, 13)
+        f_tcell(tblTrig, 0, 0, "XR TRIGGER · contexto, no señal", color.yellow, color.new(color.black, 0))
+        string gateMotCorto = str.length(gateMotivos) > 140 ? str.substring(gateMotivos, 0, 140) + "…" : gateMotivos
+        f_tcell(tblTrig, 0, 1, "IFVG reciente: " + ifvgTxt, COL_TXT, COL_PANEL)
+        f_tcell(tblTrig, 0, 2, "Gate: " + gate + (gateMotCorto != "" ? " → " + gateMotCorto : ""), gate == "BLOQUEO" ? color.red : gate == "AVISO" ? color.orange : COL_TXT, COL_PANEL)
+        f_tcell(tblTrig, 0, 3, "TF del gráfico: " + chartTf + " (" + str.tostring(chartSec) + "s) · válido para IFVG de entrada: 30s–5m", COL_TXT, COL_PANEL)
+        f_tcell(tblTrig, 0, 4, "Velas hasta invertir: " + (ifvgReciente and lastIfvgAge >= 0 ? str.tostring(lastIfvgAge) + " (regla máx. 3–4: NO CONFIRMADO; check " + (checkIfvgAge ? "ON" : "OFF") + ")" : "—"), COL_TXT, COL_PANEL)
+        f_tcell(tblTrig, 0, 5, "Mecha>cuerpo: " + (ifvgReciente ? (showIFVGQuality ? (lastIfvgWeak ? "SÍ (débil; observación NO CONFIRMADA)" : "no") : "— (toggle OFF)") : "—") + " · desplazamiento fuerte: " + (checkDisplacement ? (ifvgReciente ? (lastIfvgDisp ? "SÍ (heurístico)" : "no") : "—") : "— (check OFF)"), COL_TXT, COL_PANEL)
+        f_tcell(tblTrig, 0, 6, "Modo: " + triggerMode + " · ventana modo: " + (enVentanaModo ? "SÍ" : "NO") + " · ventana 9:30–10:30: " + (inEntryWindow ? "SÍ" : "NO") + " · bloqueo: " + (isBlocked ? "SÍ (" + blockReason + ")" : "no"), COL_TXT, COL_PANEL)
+        f_tcell(tblTrig, 0, 7, "Manipulation leg (manual): " + legTxt, COL_TXT, COL_PANEL)
+        f_tcell(tblTrig, 0, 8, "TP FVG sin tocar: " + tpFvgTxt, COL_TXT, COL_PANEL)
+        f_tcell(tblTrig, 0, 9, "Vela 10:00: " + (showLevels ? tenTxt : "activa XR Levels para leer la vela 10:00"), COL_TXT, COL_PANEL)
+        f_tcell(tblTrig, 0, 10, "CISD 1m: " + (showCISD ? (chartSec == 60 ? (lastCisdTime > 0 ? (lastCisdDir == 1 ? "alcista" : "bajista") + " @ " + f_timeHM(lastCisdTime) + " (residual)" : "sin CISD reciente") : "solo en gráfico de 1m") : "desactivado"), COL_TXT, COL_PANEL)
+        f_tcell(tblTrig, 0, 11, triggerMode == "Ninguno" ? "Plantillas: elige Judas / Open 10:00 / Continuación en Ajustes (ventanas orientativas)" : "Plantillas activas: " + triggerMode + " · ventana orientativa; la rutina la marcas tú", COL_TXT, COL_PANEL)
+        f_tcell(tblTrig, 0, 12, "Recordatorio: la manipulación de 9:29 no cuenta; si las 10 no manipulan el bajo, el bajo no queda protegido.", color.silver, COL_PANEL)
+        f_tcell(tblTrig, 0, 13, "La entrada la decides tú: esto no es una señal.", color.silver, COL_PANEL)
+
+    // ===================== PANEL SMT =====================
+    if showSMT and showSMTPanel
+        var table tblSmt = table.new(position.middle_left, 1, 8, bgcolor=COL_PANEL, border_color=COL_PANEL2, border_width=1, frame_color=COL_PANEL2, frame_width=1)
+        table.clear(tblSmt, 0, 0, 0, 7)
+        f_tcell(tblSmt, 0, 0, "XR SMT · NQ/ES — contexto, no señal", color.yellow, color.new(color.black, 0))
+        f_tcell(tblSmt, 0, 1, "Símbolo ES: " + smtSymbol + (na(esClose) ? " (sin datos)" : " · ES " + f_num(esClose)), COL_TXT, COL_PANEL)
+        int tmCount = (smtTrueManip1 ? 1 : 0) + (smtTrueManip2 ? 1 : 0) + (smtTrueManip3 ? 1 : 0) + (smtTrueManip4 ? 1 : 0)
+        f_tcell(tblSmt, 0, 2, "True manipulation (checklist manual " + str.tostring(tmCount) + "/4): 1 " + (smtTrueManip1 ? "✔" : "—") + " · 2 " + (smtTrueManip2 ? "✔" : "—") + " · 3 " + (smtTrueManip3 ? "✔" : "—") + " · 4 " + (smtTrueManip4 ? "✔" : "—") + " — no es un veredicto automático", COL_TXT, COL_PANEL)
+        f_tcell(tblSmt, 0, 3, "Precio actual en FVG 5m+: " + (enZona5m ? "SÍ" : "no") + " · recordatorio: revisa LRL en contra en el stop (XR Risk)", COL_TXT, COL_PANEL)
+        f_tcell(tblSmt, 0, 4, "SMT no es obligatorio; solo con true manipulation. Doble SMT: no se usa. Tensión: «siempre» vs «intuición» (dqls2omtc40 31:09), sin resolver.", color.silver, COL_PANEL)
+        f_tcell(tblSmt, 0, 5, "Salida SMT: " + smtExitTxt, COL_TXT, COL_PANEL)
+        f_tcell(tblSmt, 0, 6, "Pivotes simultáneos = heurístico; misma hora y nivel dentro de FVG/PD array (sTS-iWJvTf0 10:04–13:43). Ancla ES: manual o ES actual (aprox.).", color.silver, COL_PANEL)
+        f_tcell(tblSmt, 0, 7, "No es una señal.", color.silver, COL_PANEL)
+
